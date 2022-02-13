@@ -1,0 +1,88 @@
+package network.revolutions.app.coldcloud.module;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.CompoundButton;
+import android.widget.ProgressBar;
+import android.widget.Toast;
+
+import com.google.android.material.switchmaterial.SwitchMaterial;
+
+import org.json.JSONException;
+
+import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
+import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.object.Parser;
+
+public class DevMode extends Module implements CompoundButton.OnCheckedChangeListener {
+
+    private static final String KEY = "development_mode";
+
+    private ProgressBar progress;
+    private SwitchMaterial devMode;
+
+    public DevMode(FragmentDashboard parent) {
+        super(parent);
+    }
+
+    @Override
+    public void onDraw(LayoutInflater inflater, ViewGroup container) {
+        View view = inflater.inflate(R.layout.module_dev_mode, container, false);
+
+        this.progress = view.findViewById(R.id.dev_mode_loading);
+        this.devMode = view.findViewById(R.id.dev_mode_switch);
+
+        container.addView(view);
+    }
+
+    public void refresh(FragmentDashboard parent) {
+        this.parent = parent;
+        this.refresh();
+    }
+
+    @Override
+    public void refresh() {
+        progress.setVisibility(View.VISIBLE);
+
+        CFApi.getSetting(parent.getContext(), parent.zone.zoneId, KEY, (success, body) -> {
+            progress.setVisibility(View.INVISIBLE);
+            if (!success) {
+                //setError(true);
+                Toast.makeText(parent.getContext(), "Error getting dev mode", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            try {
+                devMode.setOnCheckedChangeListener(null);
+                boolean enable = Parser.parseBoolean(body.getString("value"));
+                devMode.setChecked(enable);
+                devMode.setOnCheckedChangeListener(this);
+            } catch (JSONException e) {
+                e.printStackTrace();
+                //setError(true);
+                Toast.makeText(parent.getContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    @Override
+    public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+        // avoid user being able to spam it
+        devMode.setOnCheckedChangeListener(null);
+        progress.setVisibility(View.VISIBLE);
+
+        CFApi.setSetting(parent.getContext(), parent.zone.zoneId, KEY, Parser.convertBoolean(isChecked), (success, body) -> {
+            progress.setVisibility(View.INVISIBLE);
+            if (!success) {
+                //setError(true);
+                Toast.makeText(parent.getContext(), "Error setting dev mode", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            devMode.setChecked(isChecked);
+            devMode.setOnCheckedChangeListener(DevMode.this);
+        }, "value");
+    }
+}

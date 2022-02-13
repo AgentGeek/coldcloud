@@ -1,0 +1,122 @@
+package network.revolutions.app.coldcloud.object;
+
+import android.annotation.SuppressLint;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.TimeZone;
+
+public class Parser {
+
+    public static final int BYTE = 0;
+    public static final int KB = 1;
+    public static final int MB = 2;
+    public static final int GB = 3;
+
+
+    public static ArrayList<String> parseStringList(JSONArray list) throws JSONException {
+        ArrayList<String> done = new ArrayList<>();
+        for (int i = 0; i < list.length(); i++) {
+            done.add(list.getString(i));
+        }
+        return done;
+    }
+
+    public static double parseByte(double size, int asked) {
+        double size_kb = size /1024;
+        double size_mb = size_kb / 1024;
+        double size_gb = size_mb / 1024 ;
+
+        switch (asked) {
+            case KB: return Math.round(size_kb * 100.0) / 100.0;
+            case MB: return Math.round(size_mb * 100.0) / 100.0;
+            case GB: return Math.round(size_gb * 100.0) / 100.0;
+            case BYTE:
+            default: return size;
+        }
+    }
+
+    public static String getByteLabel(int type) {
+        switch (type) {
+            case KB:
+                return "Kb";
+            case MB:
+                return "Mb";
+            case GB:
+                return "Gb";
+            case BYTE:
+            default:
+                return "Byte";
+        }
+    }
+
+    public static int findNiceByte(double size) {
+        size /= 1024;
+        if (size < 1000) return KB;
+        size /= 1024;
+        if (size < 1000) return MB;
+        size /= 1024;
+        if (size < 1000) return GB;
+        return BYTE;
+    }
+
+    public static boolean parseBoolean(String value) {
+        return value.equals("on");
+    }
+
+    public static String convertBoolean(boolean value) {
+        return value ? "on" : "off";
+    }
+
+    @SuppressLint("SimpleDateFormat")
+    public static String dateToString(Date date) {
+        SimpleDateFormat format = new SimpleDateFormat( "yyyy-MM-dd'T'HH:mm:ssz" );
+
+        TimeZone zone = TimeZone.getTimeZone( "ZULU" );
+        format.setTimeZone(zone);
+        String output = format.format(date);
+
+        int inset0 = 9;
+        int inset1 = 6;
+
+        String s0 = output.substring( 0, output.length() - inset0 );
+        String s1 = output.substring( output.length() - inset1);
+
+        //result = result.replaceAll( "UTC", "+00:00" );
+        return s0 + s1;
+    }
+
+    @SuppressLint("SimpleDateFormat")
+    public static Calendar parseDate(String date) {
+        SimpleDateFormat format = new SimpleDateFormat( "yyyy-MM-dd'T'HH:mm:ssz" );
+
+        //this is zero time so we need to add that TZ indicator for
+        if ( date.endsWith( "Z" ) ) {
+            date = date.substring( 0, date.length() - 1) + "GMT-00:00";
+        } else {
+            int inset = 6;
+
+            String s0 = date.substring( 0, date.length() - inset );
+            String s1 = date.substring( date.length() - inset);
+
+            date = s0 + "GMT" + s1;
+        }
+
+        try {
+            Date parsed = format.parse(date);
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(parsed);
+            return calendar;
+        } catch (ParseException e) {
+            e.printStackTrace();
+            return Calendar.getInstance();
+        }
+    }
+
+}

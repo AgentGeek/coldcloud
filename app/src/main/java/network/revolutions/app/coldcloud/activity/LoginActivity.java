@@ -1,0 +1,109 @@
+package network.revolutions.app.coldcloud.activity;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
+
+import android.content.ClipboardManager;
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.ProgressBar;
+import android.widget.Toast;
+
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+
+import network.revolutions.app.coldcloud.MainActivity;
+import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.dialog.DialogHelper;
+import network.revolutions.app.coldcloud.network.CFApi;
+
+public class LoginActivity extends AppCompatActivity {
+
+    private ProgressBar progress;
+    private TextInputEditText emailInput;
+    private TextInputEditText keyInput;
+    private TextInputLayout emailLayout;
+    private TextInputLayout keyLayout;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        setContentView(R.layout.activity_login);
+
+        progress = findViewById(R.id.progress);
+        emailInput = findViewById(R.id.email);
+        emailLayout = findViewById(R.id.email_layout);
+        keyInput = findViewById(R.id.apikey);
+        keyLayout = findViewById(R.id.apikey_layout);
+        keyLayout.setEndIconOnClickListener(v -> pastKey());
+
+        findViewById(R.id.login_btn).setOnClickListener(v -> textAndLogin());
+        findViewById(R.id.help_btn).setOnClickListener(view -> {
+            DialogHelper helper = new DialogHelper();
+            helper.show(getSupportFragmentManager(), DialogHelper.TAG);
+        });
+
+        setLoading(false);
+    }
+
+    private void pastKey() {
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        CharSequence key = clipboard.getPrimaryClip().getItemAt(0).getText();
+        keyInput.setText(key);
+    }
+
+    private void setLoading(boolean b) {
+        progress.setVisibility(b ? View.VISIBLE : View.INVISIBLE);
+    }
+
+    private void textAndLogin() {
+        if (!verify()) return;
+        setLoading(true);
+
+        String email = emailInput.getText().toString();
+        String apikey = keyInput.getText().toString();
+
+        CFApi.testAndSave(this, email, apikey, (connected, error) -> {
+            if (!connected) {
+                setLoading(false);
+                if (error != null) showError(error);
+                return;
+            }
+
+            Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+            startActivity(intent);
+        });
+    }
+
+    private void showError(Exception error) {
+        Log.d("HERE", "showError: error: "+error.getMessage());
+        String msg = error.getMessage().startsWith("400") ? getString(R.string.invalid_credential) : error.getMessage();
+        Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+    }
+
+    private boolean verify() {
+        boolean exit = true;
+        if (emailInput.getText().toString().isEmpty()) {
+            emailLayout.setErrorEnabled(true);
+            emailLayout.setError(getString(R.string.cant_be_empty));
+            exit = false;
+        } else {
+            emailLayout.setErrorEnabled(false);
+        }
+
+        if (keyInput.getText().toString().isEmpty()) {
+            keyLayout.setError(getString(R.string.cant_be_empty));
+            keyLayout.setErrorEnabled(true);
+            exit = false;
+        } else {
+            keyLayout.setErrorEnabled(false);
+        }
+
+        return exit;
+    }
+
+
+}

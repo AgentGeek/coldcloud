@@ -1,0 +1,456 @@
+package network.revolutions.app.coldcloud.network;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.util.Log;
+import android.widget.Toast;
+
+import androidx.annotation.Nullable;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.BasicNetwork;
+import com.android.volley.toolbox.HurlStack;
+import com.android.volley.toolbox.NoCache;
+import com.android.volley.toolbox.StringRequest;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+
+import network.revolutions.app.coldcloud.object.User;
+import network.revolutions.app.coldcloud.object.Certificate;
+import network.revolutions.app.coldcloud.object.DNSRecord;
+import network.revolutions.app.coldcloud.object.FirewallRule;
+import network.revolutions.app.coldcloud.object.Mode;
+import network.revolutions.app.coldcloud.object.Notification;
+import network.revolutions.app.coldcloud.object.Zone;
+
+public class CFApi {
+
+    public static final String API_URL = "https://api.cloudflare.com/client/v4";
+    public static final String STATUS_URL = "https://www.cloudflarestatus.com/";
+    public static final String BLOG_URL = "https://blog.cloudflare.com/page/";
+
+    private static final RequestQueue requestQ = initRequestQueue();
+
+    /*
+        Listener
+     */
+
+    public interface TestListener { void onResult(boolean connected, @Nullable Exception error); }
+    public interface ZoneListener { void onResult(boolean success, ArrayList<Zone> zones); }
+    public interface DNSListener { void onResult(boolean success, ArrayList<DNSRecord> records); }
+    public interface CertificateListener { void onResult(boolean success, ArrayList<Certificate> certificates); }
+    public interface ModeListener { void onResult(boolean success, Mode devMode); }
+    public interface RuleListener { void onResult(boolean success, ArrayList<FirewallRule> rules); }
+    public interface JSONListener { void onResult(boolean success, JSONObject body); }
+    public interface HTMLListener { void onResult(boolean success, String html); }
+    public interface NotificationListener { void onResult(boolean success, ArrayList<Notification> notifications); }
+    public interface StringListener { void onResult(boolean success, String result); }
+    /*
+        Core
+     */
+
+    private static RequestQueue initRequestQueue() {
+        RequestQueue rq = new RequestQueue(new NoCache(), new BasicNetwork(new HurlStack()));
+        rq.start();
+        return rq;
+    }
+
+    public static void testAndSave(Context context, String email, String apikey, TestListener listener) {
+        final String url = API_URL + "/zones";
+
+        // 350c603442f4d0e3b19b427016915a3566962
+
+        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+            Log.d("HERE", "onResult: final result");
+            if (!result) {
+                if (error != null) error.printStackTrace();
+                listener.onResult(false, error);
+                return;
+            }
+
+            try {
+                if (!body.getBoolean("success")) {
+                    if (body.getJSONArray("errors").length() > 0) listener.onResult(false, new Exception(body.getJSONArray("errors").getJSONObject(0).getString("message")));
+                    else listener.onResult(false, new Exception("Error reading cloudflare response"));
+                } else {
+                    saveCredential(context, email, apikey);
+                    listener.onResult(true, null);
+                }
+            } catch (JSONException e) {
+                e.printStackTrace();
+                listener.onResult(false, e);
+            }
+        });
+
+        r.email = email;
+        r.apikey = apikey;
+        requestQ.add(r);
+        Log.d("HERE", "testAndSave: added to queue");
+    }
+
+    private static void saveCredential(Context context, String email, String apikey) {
+        SharedPreferences.Editor editor = context.getSharedPreferences("USER", Context.MODE_PRIVATE).edit();
+        editor.putString("email", email);
+        editor.putString("apikey", apikey);
+        editor.apply();
+    }
+
+    /*
+        Account
+     */
+
+    public static void getAccountId(Context context, StringListener listener) {
+        final String url = API_URL + "/memberships";
+
+        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+            try {
+                String accountId = User.parseAccountId(body, context);
+                listener.onResult(true, accountId);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, "");
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    /*
+        Status
+    */
+
+    public static void getStatus(Context context, HTMLListener listener) {
+        StringRequest r = new StringRequest(Request.Method.GET, STATUS_URL, response -> listener.onResult(true, response), error -> {
+            error.printStackTrace();
+            listener.onResult(false, error.toString());
+        });
+
+        requestQ.add(r);
+    }
+
+    public static void getBlogPosts(int page, HTMLListener listener) {
+        String url = BLOG_URL + page;
+
+        StringRequest r = new StringRequest(Request.Method.GET, url, response -> listener.onResult(true, response), error -> {
+            error.printStackTrace();
+            listener.onResult(false, error.toString());
+        });
+
+        requestQ.add(r);
+    }
+
+    public static void getBlogPost(String url, HTMLListener listener) {
+        StringRequest r = new StringRequest(Request.Method.GET, url, response -> listener.onResult(true, response), error -> {
+            error.printStackTrace();
+            listener.onResult(false, error.toString());
+        });
+
+        requestQ.add(r);
+    }
+
+    /*
+        Zones
+     */
+
+    public static void getZones(Context context, ZoneListener listener) {
+        final String url = API_URL + "/zones?per_page=200";
+
+        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+            try {
+                ArrayList<Zone> zones = Zone.parse(body.getJSONArray("result"));
+                listener.onResult(true, zones);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, new ArrayList<>());
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+     /*
+        DNS Record
+     */
+
+    public static void getDNSRecords(Context context, String zoneId, DNSListener listener) {
+        final String url = String.format("%s/zones/%s/dns_records", API_URL, zoneId);
+
+        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+            try {
+                ArrayList<DNSRecord> records = DNSRecord.parse(body.getJSONArray("result"));
+                listener.onResult(true, records);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, new ArrayList<>());
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    public static void addDNSRecords(Context context, String zoneId, JSONObject record, JSONListener listener) {
+        final String url = String.format("%s/zones/%s/dns_records", API_URL, zoneId);
+
+        CFRequest r = new CFRequest(Request.Method.POST, url, record, (result, body, error) -> {
+            try {
+                listener.onResult(body.getBoolean("success"), body);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, new JSONObject());
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    public static void deleteDNSRecord(Context context, String zoneId, DNSRecord record, JSONListener listener) {
+        final String url = String.format("%s/zones/%s/dns_records/%s", API_URL, zoneId, record.recordId);
+
+        CFRequest r = new CFRequest(Request.Method.DELETE, url, null, (result, body, error) -> {
+            try {
+                listener.onResult(body.getBoolean("success"), body);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, new JSONObject());
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    /*
+        Notifications
+     */
+
+    public static void getNotifications(Context context, NotificationListener listener) {
+        final String url = String.format("%s/accounts/%s/alerting/v3/history?page=1&per_page=30", API_URL, User.getAccountId(context));
+        Log.d("DEBUG", "getNotifications: "+url);
+
+        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+            try {
+                if (body.isNull("result"))
+                    listener.onResult(true, new ArrayList<>());
+                else
+                    listener.onResult(true, Notification.parse(body.getJSONArray("result")));
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, new ArrayList<>());
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    /*
+        Graphql
+     */
+
+    public static void graphql(Context context, JSONObject data, JSONListener listener) {
+        final String url = API_URL+"/graphql";
+
+        CFRequest r = new CFRequest(Request.Method.POST, url, data, (result, body, error) -> {
+            try {
+                if (!body.getJSONObject("data").has("viewer")) {
+                    Toast.makeText(context, "No viewer body", Toast.LENGTH_LONG).show();
+                    listener.onResult(false, body);
+                    return;
+                }
+                listener.onResult(true, body);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, body);
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    /*
+        Firewall
+     */
+
+    public static void getFirewallRules(Context context, String zoneId, RuleListener listener) {
+        final String url = String.format("%s/zones/%s/firewall/rules?per_page=100", API_URL, zoneId);
+
+        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+            try {
+                ArrayList<FirewallRule> rules = FirewallRule.parse(body.getJSONArray("result"));
+                listener.onResult(true, rules);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, new ArrayList<>());
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    /*
+        Settings
+     */
+
+    public static void getSetting(Context context, String zoneId, String key, JSONListener listener) {
+        final String url = String.format("%s/zones/%s/settings/%s", API_URL, zoneId, key);
+
+        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+            try {
+                listener.onResult(true, body.getJSONObject("result"));
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, new JSONObject());
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    public static void setSetting(Context context, String zoneId, String key, String value, JSONListener listener, String valueKey) {
+        final String url = String.format("%s/zones/%s/settings/%s", API_URL, zoneId, key);
+
+        try {
+            JSONObject data = new JSONObject();
+            data.put(valueKey, value);
+
+            sendPatchSettings(context, url, data, listener);
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+            listener.onResult(false, new JSONObject());
+        }
+    }
+
+    public static void setSetting(Context context, String zoneId, String key, boolean value, JSONListener listener, String valueKey) {
+        final String url = String.format("%s/zones/%s/settings/%s", API_URL, zoneId, key);
+
+        try {
+            JSONObject data = new JSONObject();
+            data.put(valueKey, value);
+
+            sendPatchSettings(context, url, data, listener);
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+            listener.onResult(false, new JSONObject());
+        }
+    }
+
+    public static void setSetting(Context context, String zoneId, String key, JSONObject value, JSONListener listener, String valueKey) {
+        final String url = String.format("%s/zones/%s/settings/%s", API_URL, zoneId, key);
+
+        try {
+            JSONObject data = new JSONObject();
+            data.put(valueKey, value);
+
+            sendPatchSettings(context, url, data, listener);
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+            listener.onResult(false, new JSONObject());
+        }
+    }
+
+    public static void setSetting(Context context, String zoneId, String key, int value, JSONListener listener, String valueKey) {
+        final String url = String.format("%s/zones/%s/settings/%s", API_URL, zoneId, key);
+
+        try {
+            JSONObject data = new JSONObject();
+            data.put(valueKey, value);
+
+            sendPatchSettings(context, url, data, listener);
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+            listener.onResult(false, new JSONObject());
+        }
+    }
+
+    private static void sendPatchSettings(Context context, String url, JSONObject data, JSONListener listener) {
+        CFRequest r = new CFRequest(Request.Method.PATCH, url, data, (result, body, error) -> {
+            try {
+                listener.onResult(true, body.getJSONObject("result"));
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, new JSONObject());
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    /*
+        Cache
+     */
+
+    public static void purgeCache(Context context, String zoneId, JSONListener listener) {
+        final String url = String.format("%s/zones/%s/purge_cache", API_URL, zoneId);
+
+        try {
+            JSONObject data = new JSONObject();
+            data.put("purge_everything", true);
+
+            CFRequest r = new CFRequest(Request.Method.POST, url, data, (result, body, error) -> {
+                try {
+                    listener.onResult(true, body);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                    listener.onResult(false, new JSONObject());
+                }
+            });
+
+            r.load(context);
+            requestQ.add(r);
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+            listener.onResult(false, new JSONObject());
+        }
+    }
+
+    /*
+        Certificates
+     */
+
+    public static void getEdgeCertificates(Context context, String zoneId, CertificateListener listener) {
+        final String url = String.format("%s/zones/%s/ssl/certificate_packs", API_URL, zoneId);
+
+        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+            try {
+                ArrayList<Certificate> certificates = Certificate.parse(body.getJSONArray("result"));
+                listener.onResult(true, certificates);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, new ArrayList<>());
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+}

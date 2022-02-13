@@ -1,0 +1,82 @@
+package network.revolutions.app.coldcloud.params;
+
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.CompoundButton;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import com.google.android.material.switchmaterial.SwitchMaterial;
+
+import org.json.JSONException;
+
+import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.object.Param;
+import network.revolutions.app.coldcloud.object.Parser;
+import network.revolutions.app.coldcloud.object.Zone;
+
+public class ParamAuthenticateOrigin extends Param implements CompoundButton.OnCheckedChangeListener {
+
+    // GET https://api.cloudflare.com/client/v4/zones/ZONE-ID/settings/tls_client_auth
+    private static final String KEY = "tls_client_auth";
+    private static final String TAG = "Param-AuthenticateOrigin";
+    private SwitchMaterial paramSwitch;
+
+    @Override
+    public void onDraw(LayoutInflater inflater, LinearLayout parent, Zone zone) {
+        View root = inflater.inflate(R.layout.param_boolean, parent, false);
+        super.onDraw(root, zone);
+
+        ((TextView) root.findViewById(R.id.param_name)).setText(R.string.authenticate_origin_pulls);
+        ((TextView) root.findViewById(R.id.param_description)).setText(R.string.authenticate_origin_pulls_description);
+        paramSwitch = root.findViewById(R.id.param_switch);
+
+        parent.addView(root);
+    }
+
+    @Override
+    public void refresh() {
+        setLoading(true);
+
+        getSetting(KEY, (success, body) -> {
+            setLoading(false);
+            if (!success) {
+                setError(true);
+                return;
+            }
+
+            Log.d(TAG, "onResult: "+body.toString());
+            try {
+                paramSwitch.setOnCheckedChangeListener(null);
+                boolean enable = Parser.parseBoolean(body.getString("value"));
+                paramSwitch.setChecked(enable);
+                paramSwitch.setOnCheckedChangeListener(this);
+            } catch (JSONException e) {
+                e.printStackTrace();
+                setError(true);
+            }
+        });
+    }
+
+    @Override
+    public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+        // avoid user being able to spam it
+        paramSwitch.setOnCheckedChangeListener(null);
+        setLoading(true);
+
+        setSetting(KEY, Parser.convertBoolean(isChecked), (success, body) -> {
+            setLoading(false);
+            if (!success) {
+                setError(true);
+                return;
+            }
+
+            Log.d(TAG, "onChange: "+body.toString());
+            // arrived here it should be good;
+            paramSwitch.setChecked(isChecked);
+            paramSwitch.setOnCheckedChangeListener(ParamAuthenticateOrigin.this);
+        });
+    }
+
+}

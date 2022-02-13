@@ -1,0 +1,73 @@
+package network.revolutions.app.coldcloud.fragment;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+
+import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.adapter.ZoneAdapter;
+import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.object.Zone;
+
+public class FragmentZoneSelector extends FragmentCC {
+
+    private ArrayList<Zone> zones = new ArrayList<>();
+    private RecyclerView recycler;
+
+    private boolean refreshing = false;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View root = inflater.inflate(R.layout.fragment_zone_selector, container, false);
+        recycler = root.findViewById(R.id.recycler);
+        return root;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        if (!refreshing) updateList();
+    }
+
+    private void updateList() {
+        refreshing = true;
+        setLoading(true);
+        CFApi.getZones(getContext(), (success, zones) -> {
+            refreshing = false;
+            if (!success) {
+                Log.d("HERE", "updateList: failed");
+                Toast.makeText(getContext(), R.string.error_get_zones, Toast.LENGTH_LONG).show();
+                setLoading(false);
+                return;
+            }
+
+            FragmentZoneSelector.this.zones = zones;
+            displayList();
+        });
+    }
+
+    private void displayList() {
+        if (!isVisible()) return;
+        recycler.setLayoutManager(new LinearLayoutManager(getContext()));
+        ZoneAdapter adapter = new ZoneAdapter(getContext(), zones);
+        adapter.setListener(zone -> {
+            if (zone.status.equals("pending")) {
+                Toast.makeText(getContext(), R.string.please_wait_active, Toast.LENGTH_LONG).show();
+                return;
+            }
+            changeZone(zone);
+        });
+        recycler.setAdapter(adapter);
+        setLoading(false);
+    }
+}

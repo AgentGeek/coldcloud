@@ -1,0 +1,178 @@
+package network.revolutions.app.coldcloud.fragment;
+
+import android.annotation.SuppressLint;
+import android.os.Build;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ScrollView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.InputStream;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+
+import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.module.AttackMode;
+import network.revolutions.app.coldcloud.module.ChartBandwidth;
+import network.revolutions.app.coldcloud.module.ChartPerformance;
+import network.revolutions.app.coldcloud.module.ChartSecurity;
+import network.revolutions.app.coldcloud.module.ChartVisitors;
+import network.revolutions.app.coldcloud.module.DevMode;
+import network.revolutions.app.coldcloud.module.TimeRange;
+import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.object.ChartStat;
+import network.revolutions.app.coldcloud.object.Parser;
+
+public class FragmentDashboard extends FragmentCC {
+
+    private View view;
+
+    // Modules
+    private DevMode moduleDevMode;
+    private AttackMode moduleAttackMode;
+    public TimeRange moduleTimeRange;
+    public ChartBandwidth moduleBandwidth;
+    public ChartVisitors moduleVisitors;
+    private ChartSecurity moduleSecurity;
+    private ChartPerformance modulePerformance;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View root = inflater.inflate(R.layout.fragment_dashboard, container, false);
+        ScrollView scrollView = root.findViewById(R.id.dashboard_scroll);
+
+        container = root.findViewById(R.id.dashboard_container);
+        container.removeAllViews();
+
+        moduleDevMode = new DevMode(this);
+        moduleDevMode.onDraw(inflater, container);
+
+        moduleAttackMode = new AttackMode(this);
+        moduleAttackMode.onDraw(inflater, container);
+
+        moduleTimeRange = new TimeRange(this);
+        moduleTimeRange.onDraw(inflater, container);
+
+        moduleBandwidth = new ChartBandwidth(this, scrollView);
+        moduleBandwidth.onDraw(inflater, container);
+
+        moduleVisitors = new ChartVisitors(this, scrollView);
+        moduleVisitors.onDraw(inflater, container);
+
+        moduleSecurity = new ChartSecurity(this, scrollView);
+        moduleSecurity.onDraw(inflater, container);
+
+        modulePerformance = new ChartPerformance(this, scrollView);
+        modulePerformance.onDraw(inflater, container);
+
+        this.view = root;
+        return root;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        refresh();
+    }
+
+    private void refresh() {
+        moduleDevMode.refresh(this);
+        moduleAttackMode.refresh(this);
+        refreshAnalytic();
+        setLoading(false);
+    }
+
+    private void displayChart(ArrayList<ChartStat> stats) {
+        if (!isVisible()) return;
+
+        moduleBandwidth.update(stats);
+        moduleVisitors.update(stats);
+        moduleSecurity.update(stats);
+        modulePerformance.update(stats);
+    }
+
+    public void setModuleLoading(int id, boolean b) {
+        view.findViewById(id).setVisibility(b ? View.VISIBLE : View.INVISIBLE);
+    }
+
+    public void refreshAnalytic() {
+        try {
+            setModuleLoading(R.id.bandwidth_progress, true);
+            setModuleLoading(R.id.visitors_progress, true);
+            setModuleLoading(R.id.security_progress, true);
+            setModuleLoading(R.id.performance_progress, true);
+            JSONObject data = getDashboardData();
+
+            CFApi.graphql(getContext(), data, (success, body) -> {
+                try {
+                    if (!success) return;
+                    JSONArray values = body.getJSONObject("data").getJSONObject("viewer").getJSONArray("zones").getJSONObject(0).getJSONArray("zones");
+                    ArrayList<ChartStat> stats = ChartStat.parse(values);
+                    displayChart(stats);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    if (getContext() == null) return;
+                    Toast.makeText(getContext(), R.string.error_parsing_analytic, Toast.LENGTH_LONG).show();
+                }
+            });
+        } catch (Exception e) {
+            setLoading(false);
+            e.printStackTrace();
+            Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private JSONObject getDashboardData() throws Exception {
+        InputStream is = getResources().openRawResource(moduleTimeRange.selected == TimeRange.TIME_24HOURS ? R.raw.graphql_dashboard : R.raw.graphql_dashboard_day);
+        byte[] b = new byte[is.available()];
+        is.read(b);
+
+        String query = new String(b);
+
+        Log.d("DEBUG", "getDashboardData: "+query);
+
+        Date until = new Date();
+        Date since = new Date(until.getTime() - moduleTimeRange.getRange());
+
+        JSONObject variables = new JSONObject();
+        variables.put("zoneTag", zone.zoneId);
+        variables.put("until", getJSONDateForGraphQL(until));
+        variables.put("since", getJSONDateForGraphQL(since));
+
+        JSONObject data = new JSONObject();
+        data.put("variables", variables);
+        data.put("operationName", "GetZoneAnalytics");
+        data.put("query", query);
+
+        Log.d("HERE", "refreshAnalytic: "+data.toString());
+
+        return data;
+    }
+
+    @SuppressLint("DefaultLocale")
+    private String getJSONDateForGraphQL(Date date) {
+        if (moduleTimeRange.selected != TimeRange.TIME_24HOURS) {
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(date);
+            @SuppressLint("SimpleDateFormat") SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+            return format.format(date);
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            return date.toInstant().toString();
+        } else {
+            return Parser.dateToString(date);
+        }
+    }
+}

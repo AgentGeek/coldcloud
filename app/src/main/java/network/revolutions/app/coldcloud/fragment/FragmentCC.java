@@ -1,0 +1,55 @@
+package network.revolutions.app.coldcloud.fragment;
+
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.fragment.app.Fragment;
+
+import network.revolutions.app.coldcloud.MainActivity;
+import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.object.AppParameter;
+import network.revolutions.app.coldcloud.object.Zone;
+
+public class FragmentCC extends Fragment {
+
+    public ViewGroup root = null;
+    public Zone zone = null;
+
+    public boolean enableBackView = false;
+    public String lastView = "";
+
+    public void setLoading(boolean loading) {
+        if (!isVisible()) return;
+        ((MainActivity) getActivity()).setLoading(loading);
+    }
+
+    public void setZone(Zone zone) {
+        this.zone = zone;
+    }
+
+    public void changeZone(Zone zone) {
+        ((MainActivity) requireActivity()).zoneManager.setZone(zone);
+        this.zone = zone;
+        AppParameter.setLastZone(getContext(), zone);
+    }
+
+    public void drawError(int img, int str) {
+        drawError(img, getString(str));
+    }
+
+    public void drawError(int img, String str) {
+        if (root == null) return;
+
+        View error = getLayoutInflater().inflate(R.layout.fragment_error, root, false);
+
+        ((ImageView) error.findViewById(R.id.error_img)).setImageResource(img);
+        ((TextView) error.findViewById(R.id.error_text)).setText(str);
+
+        root.removeAllViews();
+        root.addView(error);
+        setLoading(false);
+    }
+
+}

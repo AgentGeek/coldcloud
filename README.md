@@ -1,0 +1,63 @@
+# RoadMap
+
+### Dashboard
+    - [x] [v0.1.0] Module Development Mode
+    - [x] [v0.1.2] Module Under Attack
+    - [x] [v0.1.0] Module Visitor
+    - [x] [v0.1.0] Module Bandwidth
+    - [x] [v0.1.2] Module Security
+    - [x] [v0.1.2] Module Performance
+### DNS
+    - [x] [v0.1.0] List DNS Record
+    - [x] [v0.1.1] Add DNS Record
+    - [x] [v0.1.1] Delete DNS Record
+### SSL/TLS
+    - [x] [v0.1.2] Change encryption mode
+    - [x] [v0.1.0] (Beta) SSL/TLS Recommender (don't even know what is that)
+    - [x] [v0.1.0] Always Use HTTPS
+    - [x] [v0.1.0] Opportunistic Encryption
+    - [x] [v0.1.0] TLS 1.3
+    - [x] [v0.1.0] Automatic HTTPS Rewrites
+    - [x] [v0.1.0] Minimum TLS  Version
+    - [x] [v0.1.0] Authenticated Origin Pulls
+    - [x] [v0.1.0] (Beta) Certificate Transparency Monitoring
+### Certificate
+    - [ ] Origin Certificates
+    - [ ] Client Certificates
+    - [x] [v0.1.0] Edge Certificates
+### Network
+    - [ ] (Premium) HTTP/2
+    - [ ] (Premium) HTTP/3 (with QUIC)
+    - [ ] (Premium) 0-RTT Connection Resumption
+    - [ ] (Premium) Pseudo IPv4
+    - [ ] (Premium) Maximum Upload Size
+    - [x] [v0.1.0] IPv6 Compatibility
+    - [x] [v0.1.0] WebSockets
+    - [x] [v0.1.0] Onion Routing
+    - [x] [v0.1.0] IP Geolocation
+### Firewall
+    - [x] [v0.1.0] Firewall Events
+    - [ ] Fire wall Rules
+    - [ ] IP Access Rules
+    - [ ] User Agent Blocking
+### Speed
+    - [x] [v0.1.2] Auto Minify
+    - [x] [v0.1.0] Brotli
+    - [x] [v0.1.0] Rocket Loader
+    - [ ] Mobile Redirect
+    - [x] [v0.1.2] Early Hints
+### Caching
+    - [x] [v0.1.2] Purge Cache
+    - [x] [v0.1.2] Caching Level
+    - [x] [v0.1.2] Browser Cache TTL
+    - [x] [v0.1.0] (Beta) Always Online
+    - [x] [v0.1.0] Development Mode
+### Scrape Shield
+    - [x] [v0.1.0] Email Address Obfuscation
+    - [x] [v0.1.0] Server-side Excludes
+    - [x] [v0.1.0] Hotlink Protection
+
+### App Settings
+    - [x] [v0.1.2] Chart Sync
+    - [x] [v0.1.3] Daily Stat
+    - [x] [v0.1.0] Remember Zone

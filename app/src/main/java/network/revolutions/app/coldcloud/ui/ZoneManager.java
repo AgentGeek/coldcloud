@@ -1,0 +1,52 @@
+package network.revolutions.app.coldcloud.ui;
+
+import android.view.View;
+
+import androidx.annotation.Nullable;
+
+import network.revolutions.app.coldcloud.MainActivity;
+import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.object.Zone;
+
+public class ZoneManager {
+
+    private final MainActivity activity;
+    public Zone selected = null;
+
+    public View.OnClickListener onShootListener = null;
+
+    public ZoneManager(MainActivity activity) {
+        this.activity = activity;
+
+
+        activity.toolbarIcon.setOnClickListener(v -> {
+            if (onShootListener != null) onShootListener.onClick(v);
+            onShootListener = null;
+        });
+
+        updateLabel();
+    }
+
+    public void updateLabel() {
+        if (selected == null) {
+            activity.getSupportActionBar().setTitle(R.string.no_zone_selected);
+            activity.getSupportActionBar().setIcon(null);
+            return;
+        }
+
+        activity.setTitle(selected.name);
+        activity.setToolbarIcon(selected.getStatusIcon(), null);
+    }
+
+    public void setZone(Zone zone) {
+        selected = zone;
+        updateLabel();
+        activity.bottomNav.setSelectedItemId(R.id.nav_dashboard);
+    }
+
+    public void setIcon(int iconId, @Nullable View.OnClickListener listener) {
+        activity.setToolbarIcon(iconId, null);
+        this.onShootListener = listener;
+    }
+
+}

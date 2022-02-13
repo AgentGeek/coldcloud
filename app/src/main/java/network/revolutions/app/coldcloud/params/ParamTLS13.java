@@ -1,0 +1,70 @@
+package network.revolutions.app.coldcloud.params;
+
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.CompoundButton;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.google.android.material.switchmaterial.SwitchMaterial;
+
+import org.json.JSONException;
+
+import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.object.Param;
+import network.revolutions.app.coldcloud.object.Parser;
+import network.revolutions.app.coldcloud.object.Zone;
+
+public class ParamTLS13 extends Param implements CompoundButton.OnCheckedChangeListener {
+
+    // GET https://api.cloudflare.com/client/v4/zones/a911edebbcfc226cd444ddd47a4e75ba/settings/tls_1_3
+    private static final String TAG = "Param-TLS1.3";
+    private SwitchMaterial paramSwitch;
+
+    @Override
+    public void onDraw(LayoutInflater inflater, LinearLayout parent, Zone zone) {
+        View root = inflater.inflate(R.layout.param_boolean, parent, false);
+        super.onDraw(root, zone);
+
+        ((TextView) root.findViewById(R.id.param_name)).setText(R.string.tls_13);
+        ((TextView) root.findViewById(R.id.param_description)).setText(R.string.tls_13_description);
+        paramSwitch = root.findViewById(R.id.param_switch);
+
+        parent.addView(root);
+    }
+
+    @Override
+    public void refresh() {
+        setLoading(true);
+
+        getSetting("tls_1_3", (success, body) -> {
+            setLoading(false);
+            if (!success) {
+                setError(true);
+                return;
+            }
+
+            Log.d(TAG, "onResult: "+body.toString());
+            try {
+                paramSwitch.setOnCheckedChangeListener(null);
+                boolean enable = Parser.parseBoolean(body.getString("value"));
+                paramSwitch.setChecked(enable);
+                paramSwitch.setOnCheckedChangeListener(this);
+            } catch (JSONException e) {
+                e.printStackTrace();
+                setError(true);
+            }
+        });
+    }
+
+    @Override
+    public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+        paramSwitch.setOnCheckedChangeListener(null);
+        paramSwitch.setChecked(!isChecked);
+        paramSwitch.setOnCheckedChangeListener(this);
+
+        Toast.makeText(context, context.getString(R.string.cannot_change_setting), Toast.LENGTH_SHORT).show();
+    }
+}
