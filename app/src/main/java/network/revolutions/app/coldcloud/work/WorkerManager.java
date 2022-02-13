@@ -27,7 +27,7 @@ public class WorkerManager {
         }
 
         // Daily Stat
-        PeriodicWorkRequest statsWork = new PeriodicWorkRequest.Builder(DailyStatsWorker.class, 15, TimeUnit.MINUTES).build();
+        PeriodicWorkRequest statsWork = new PeriodicWorkRequest.Builder(DailyStatsWorker.class, 1, TimeUnit.HOURS).build();
         manager.enqueueUniquePeriodicWork(STATS, ExistingPeriodicWorkPolicy.KEEP, statsWork);
     }
 
