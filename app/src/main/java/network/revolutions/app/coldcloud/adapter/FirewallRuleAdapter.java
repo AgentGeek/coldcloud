@@ -61,10 +61,10 @@ public class FirewallRuleAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
 
     public static class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
 
-        Chip priority;
-        Chip action;
-        TextView name;
-        SwitchMaterial paused;
+        final Chip priority;
+        final Chip action;
+        final TextView name;
+        final SwitchMaterial paused;
 
         ViewHolder(View itemView) {
             super(itemView);

@@ -17,7 +17,7 @@ public class TimeRange extends Module implements View.OnClickListener {
     public static final int TIME_7DAYS = 1;
     public static final int TIME_30DAYS = 2;
 
-    public ArrayList<Chip> chips = new ArrayList<>();
+    public final ArrayList<Chip> chips = new ArrayList<>();
     public int selected = 0;
 
     public TimeRange(FragmentDashboard parent) {

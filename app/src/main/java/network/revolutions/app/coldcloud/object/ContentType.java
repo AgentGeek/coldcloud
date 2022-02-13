@@ -3,8 +3,6 @@ package network.revolutions.app.coldcloud.object;
 import android.content.Context;
 import android.util.Log;
 
-import androidx.annotation.Nullable;
-
 import org.json.JSONException;
 import org.json.JSONObject;
 

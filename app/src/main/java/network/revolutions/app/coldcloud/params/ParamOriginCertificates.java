@@ -12,12 +12,13 @@ import java.util.ArrayList;
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Certificate;
+import network.revolutions.app.coldcloud.object.OriginCertificate;
 import network.revolutions.app.coldcloud.object.Zone;
 
-public class ParamEdgeCertificates extends network.revolutions.app.coldcloud.object.Param {
+public class ParamOriginCertificates extends network.revolutions.app.coldcloud.object.Param {
 
-    // GET https://api.cloudflare.com/client/v4/zones/ZONE-ID/ssl/certificate_packs
-    private static final String TAG = "Param-EdgeCertificates";
+    // GET https://api.cloudflare.com/client/v4/certificates
+    private static final String TAG = "Param-OriginCertificates";
     private LayoutInflater inflater;
     private LinearLayout container;
 
@@ -36,7 +37,7 @@ public class ParamEdgeCertificates extends network.revolutions.app.coldcloud.obj
     public void refresh() {
         setLoading(true);
 
-        CFApi.getEdgeCertificates(context, zone.zoneId, (success, certificates) -> {
+        CFApi.getOriginCertificates(context, zone.zoneId, (success, certificates) -> {
             setLoading(false);
             if (!success) {
                 setError(true);
@@ -47,21 +48,28 @@ public class ParamEdgeCertificates extends network.revolutions.app.coldcloud.obj
         });
     }
 
-    private void buildView(ArrayList<Certificate> certificates) {
+    private void buildView(ArrayList<OriginCertificate> certificates) {
         container.removeAllViews();
 
         TextView title = new TextView(context);
-        title.setText(R.string.edge_certificates);
+        title.setText(R.string.origin_certificates);
         title.setTextSize(16f);
         title.setTextColor(context.getColor(R.color.primary));
         container.addView(title);
 
-        for (Certificate cert : certificates) {
+        if (certificates.size() == 0) {
+            TextView empty = new TextView(context);
+            empty.setText(R.string.no_certificates);
+            container.addView(empty);
+            return;
+        }
+
+        for (OriginCertificate cert : certificates) {
             View view = inflater.inflate(R.layout.row_certificate, container, false);
 
-            ((Chip) view.findViewById(R.id.certificate_status)).setText(cert.status);
-            ((Chip) view.findViewById(R.id.certificate_status)).setTextColor(cert.getStatusColor(context));
-            ((TextView) view.findViewById(R.id.certificate_type)).setText(cert.type);
+            view.findViewById(R.id.certificate_status).setVisibility(View.GONE);
+            view.findViewById(R.id.certificate_status).setVisibility(View.GONE);
+            ((TextView) view.findViewById(R.id.certificate_type)).setText(cert.requestType);
 
             // build hosts
             ((LinearLayout) view.findViewById(R.id.certificate_hosts)).removeAllViews();

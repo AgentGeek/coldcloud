@@ -26,10 +26,10 @@ public class Zone {
     public ArrayList<String> nameServers = new ArrayList<>();
     public ArrayList<String> nameServersOrigin = new ArrayList<>();
 
-    public static String PLAN_FREE = "free";
-    public static String PLAN_PRO = "pro";
-    public static String PLAN_BUSINESS = "business";
-    public static String PLAN_ENTERPRISE = "enterprise";
+    public static final String PLAN_FREE = "free";
+    public static final String PLAN_PRO = "pro";
+    public static final String PLAN_BUSINESS = "business";
+    public static final String PLAN_ENTERPRISE = "enterprise";
 
     public static ArrayList<Zone> parse(JSONArray list) throws JSONException {
         ArrayList<Zone> done = new ArrayList<>();

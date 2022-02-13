@@ -15,11 +15,11 @@ import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Zone;
 
-public class ParamHTTP2 extends network.revolutions.app.coldcloud.object.Param implements CompoundButton.OnCheckedChangeListener {
+public class ParamHTTP3 extends network.revolutions.app.coldcloud.object.Param implements CompoundButton.OnCheckedChangeListener {
 
-    // GET https://api.cloudflare.com/client/v4/zones/ZONE-ID/settings/http2
-    private static final String KEY = "http2";
-    private static final String TAG = "Param-HTTP2";
+    // GET https://api.cloudflare.com/client/v4/zones/ZONE-ID/settings/http3
+    private static final String KEY = "http3";
+    private static final String TAG = "Param-HTTP3";
     private SwitchMaterial paramSwitch;
 
     @Override
@@ -27,8 +27,8 @@ public class ParamHTTP2 extends network.revolutions.app.coldcloud.object.Param i
         View root = inflater.inflate(R.layout.param_boolean, parent, false);
         super.onDraw(root, zone);
 
-        ((TextView) root.findViewById(R.id.param_name)).setText(R.string.http2);
-        ((TextView) root.findViewById(R.id.param_description)).setText(R.string.http2_description);
+        ((TextView) root.findViewById(R.id.param_name)).setText(R.string.http3);
+        ((TextView) root.findViewById(R.id.param_description)).setText(R.string.http3_description);
         paramSwitch = root.findViewById(R.id.param_switch);
 
         parent.addView(root);
@@ -74,7 +74,7 @@ public class ParamHTTP2 extends network.revolutions.app.coldcloud.object.Param i
             Log.d(TAG, "onChange: "+body.toString());
             // arrived here it should be good;
             paramSwitch.setChecked(isChecked);
-            paramSwitch.setOnCheckedChangeListener(ParamHTTP2.this);
+            paramSwitch.setOnCheckedChangeListener(ParamHTTP3.this);
         });
     }
 

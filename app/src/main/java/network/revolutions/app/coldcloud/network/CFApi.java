@@ -19,6 +19,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+import network.revolutions.app.coldcloud.object.OriginCertificate;
 import network.revolutions.app.coldcloud.object.User;
 import network.revolutions.app.coldcloud.object.Certificate;
 import network.revolutions.app.coldcloud.object.DNSRecord;
@@ -43,6 +44,7 @@ public class CFApi {
     public interface ZoneListener { void onResult(boolean success, ArrayList<Zone> zones); }
     public interface DNSListener { void onResult(boolean success, ArrayList<DNSRecord> records); }
     public interface CertificateListener { void onResult(boolean success, ArrayList<Certificate> certificates); }
+    public interface OriginCertificateListener { void onResult(boolean success, ArrayList<OriginCertificate> certificates); }
     public interface ModeListener { void onResult(boolean success, Mode devMode); }
     public interface RuleListener { void onResult(boolean success, ArrayList<FirewallRule> rules); }
     public interface JSONListener { void onResult(boolean success, JSONObject body); }
@@ -441,6 +443,24 @@ public class CFApi {
         CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 ArrayList<Certificate> certificates = Certificate.parse(body.getJSONArray("result"));
+                listener.onResult(true, certificates);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, new ArrayList<>());
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    public static void getOriginCertificates(Context context, String zoneId, OriginCertificateListener listener) {
+        final String url = String.format("%s/certificates?zone_id=%s", API_URL, zoneId);
+
+        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+            try {
+                ArrayList<OriginCertificate> certificates = OriginCertificate.parse(body.getJSONArray("result"));
                 listener.onResult(true, certificates);
             } catch (Exception e) {
                 e.printStackTrace();

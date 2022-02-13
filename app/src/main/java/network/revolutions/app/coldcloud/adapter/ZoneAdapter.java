@@ -62,9 +62,9 @@ public class ZoneAdapter extends RecyclerView.Adapter<ZoneAdapter.ViewHolder> {
 
     public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
 
-        TextView name;
-        TextView plan;
-        ImageView status;
+        final TextView name;
+        final TextView plan;
+        final ImageView status;
         ChipGroup nameservers;
 
         ViewHolder(View itemView) {

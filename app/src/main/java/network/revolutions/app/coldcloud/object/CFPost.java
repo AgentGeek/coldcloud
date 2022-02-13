@@ -30,7 +30,7 @@ public class CFPost {
     public String date;
     public ArrayList<String> tags = new ArrayList<>();
     public ArrayList<Author> writers = new ArrayList<>();
-    public ArrayList<Content> contents = new ArrayList<>();
+    public final ArrayList<Content> contents = new ArrayList<>();
 
     public static ArrayList<CFPost> parseMultiple(String html) {
         ArrayList<CFPost> done = new ArrayList<>();
@@ -165,7 +165,7 @@ public class CFPost {
         public static final int TYPE_VIDEO = 7;
         public static final int TYPE_TABLE = 8;
 
-        public int type;
+        public final int type;
         public int textAlign = View.TEXT_ALIGNMENT_TEXT_START;
         private String text;
         private String title;

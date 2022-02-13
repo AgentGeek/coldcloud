@@ -102,26 +102,6 @@ public class ChartStat {
         return s;
     }
 
-    public float getDateHour() {
-        //"2021-09-02T14:00:00Z";
-        try {
-            // alert : dumb
-            return Integer.parseInt(timestamp.split("T")[1].split(":")[0]);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return -1;
-        }
-
-
-        /*Date date = Parser.parseDate(timestamp);
-        if (date == null) return 0;
-
-        Calendar cal = Calendar.getInstance();
-        cal.setTime(date);
-
-        return cal.get(Calendar.HOUR_OF_DAY);*/
-    }
-
     @SuppressLint("DefaultLocale")
     public String getDateLabel(int range) {
         @SuppressLint("SimpleDateFormat") SimpleDateFormat df = new SimpleDateFormat( "yyyy-MM-dd'T'HH:mm:ssz" );

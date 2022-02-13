@@ -59,11 +59,11 @@ public class CFPostsAdapter extends RecyclerView.Adapter<CFPostsAdapter.ViewHold
 
     public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
 
-        TextView title;
-        TextView preview;
-        TextView date;
-        ChipGroup tags;
-        RecyclerView recycler;
+        final TextView title;
+        final TextView preview;
+        final TextView date;
+        final ChipGroup tags;
+        final RecyclerView recycler;
 
         ViewHolder(View itemView) {
             super(itemView);

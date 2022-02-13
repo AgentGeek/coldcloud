@@ -140,7 +140,7 @@ public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     public class ViewAuthors extends RecyclerView.ViewHolder {
 
-        RecyclerView recycler;
+        final RecyclerView recycler;
 
         ViewAuthors(View itemView) {
             super(itemView);
@@ -161,7 +161,7 @@ public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     public class ViewTags extends RecyclerView.ViewHolder {
 
-        ChipGroup tags;
+        final ChipGroup tags;
 
         ViewTags(View itemView) {
             super(itemView);
@@ -187,7 +187,7 @@ public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     public static class ViewText extends RecyclerView.ViewHolder {
 
-        TextView text;
+        final TextView text;
 
         ViewText(View itemView) {
             super(itemView);
@@ -207,7 +207,7 @@ public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     public static class ViewTitle extends RecyclerView.ViewHolder {
 
-        TextView title;
+        final TextView title;
 
         ViewTitle(View itemView) {
             super(itemView);
@@ -226,7 +226,7 @@ public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     public static class ViewImg extends RecyclerView.ViewHolder {
 
-        ImageView img;
+        final ImageView img;
 
         ViewImg(View itemView) {
             super(itemView);
@@ -244,7 +244,7 @@ public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     public static class ViewQuote extends RecyclerView.ViewHolder {
 
-        TextView quote;
+        final TextView quote;
 
         ViewQuote(View itemView) {
             super(itemView);
@@ -262,7 +262,7 @@ public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     public static class ViewCode extends RecyclerView.ViewHolder {
 
-        TextView code;
+        final TextView code;
 
         ViewCode(View itemView) {
             super(itemView);
@@ -280,7 +280,7 @@ public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     public class ViewButton extends RecyclerView.ViewHolder {
 
-        MaterialButton btn;
+        final MaterialButton btn;
 
         ViewButton(View itemView) {
             super(itemView);
@@ -302,7 +302,7 @@ public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     public static class ViewList extends RecyclerView.ViewHolder {
 
-        TextView list;
+        final TextView list;
 
         ViewList(View itemView) {
             super(itemView);
@@ -320,7 +320,7 @@ public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     public static class ViewVideo extends RecyclerView.ViewHolder {
 
-        WebView webView;
+        final WebView webView;
 
         ViewVideo(View itemView) {
             super(itemView);
@@ -340,7 +340,7 @@ public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     public class ViewTable extends RecyclerView.ViewHolder {
 
-        TableLayout table;
+        final TableLayout table;
 
         ViewTable(View itemView) {
             super(itemView);

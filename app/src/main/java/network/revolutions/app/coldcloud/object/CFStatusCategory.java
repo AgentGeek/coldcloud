@@ -5,6 +5,6 @@ import java.util.ArrayList;
 public class CFStatusCategory {
 
     public String name;
-    public ArrayList<CFStatus> status = new ArrayList<>();
+    public final ArrayList<CFStatus> status = new ArrayList<>();
 
 }

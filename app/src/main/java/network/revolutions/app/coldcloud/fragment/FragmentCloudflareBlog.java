@@ -128,37 +128,6 @@ public class FragmentCloudflareBlog extends FragmentCC implements CFPostsAdapter
 
         for (Element article : articles) {
             posts.add(CFPost.parse(article));
-            /*CFPost post = new CFPost();
-
-            post.title = article.select("h2").first().text();
-            post.preview = article.select(".lh-copy").first().text();
-            post.url = BASE_URL + article.select("a").first().attr("href");
-
-            post.date = article.select("p[datetime]").size() == 0 ? article.select("p[data-iso-date]").first().attr("data-iso-date") :  article.select("p[datetime]").first().attr("datetime");
-
-            // Authors
-            post.writers = new ArrayList<>();
-            Elements writers = article.select("ul").first().select("li");
-            for (Element writer : writers) {
-                CFPost.Author author = new CFPost.Author();
-
-                Element img = writer.select("img.author-profile-image").first();
-
-                if (img.hasAttr("src")) author.setAvatar(img.attr("src"));
-                else author.setAvatar(img.attr("data-cfsrc"));
-
-                author.name = img.attr("alt");
-                post.writers.add(author);
-            }
-
-            // tags
-            post.tags = new ArrayList<>();
-            Elements tags = article.select("a.dib");
-            for (Element tag : tags) {
-                post.tags.add(tag.text());
-            }
-
-            posts.add(post);*/
         }
     }
 }

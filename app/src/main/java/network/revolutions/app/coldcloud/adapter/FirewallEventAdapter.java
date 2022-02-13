@@ -64,12 +64,12 @@ public class FirewallEventAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
 
-        TextView action;
+        final TextView action;
         TextView date;
-        TextView ip;
-        Chip country;
-        ImageView toggle;
-        LinearLayout container;
+        final TextView ip;
+        final Chip country;
+        final ImageView toggle;
+        final LinearLayout container;
 
         ViewHolder(View itemView) {
             super(itemView);

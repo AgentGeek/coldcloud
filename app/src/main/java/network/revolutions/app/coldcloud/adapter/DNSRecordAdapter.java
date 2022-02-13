@@ -61,11 +61,11 @@ public class DNSRecordAdapter extends RecyclerView.Adapter<DNSRecordAdapter.View
 
     public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
 
-        TextView type;
-        TextView name;
-        TextView content;
-        TextView ttl;
-        ImageView proxied;
+        final TextView type;
+        final TextView name;
+        final TextView content;
+        final TextView ttl;
+        final ImageView proxied;
 
         ViewHolder(View itemView) {
             super(itemView);

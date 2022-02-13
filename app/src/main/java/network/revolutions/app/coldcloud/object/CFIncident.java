@@ -5,12 +5,12 @@ import java.util.ArrayList;
 public class CFIncident {
 
     public String date;
-    public ArrayList<Incident> incidents = new ArrayList<>();
+    public final ArrayList<Incident> incidents = new ArrayList<>();
 
     public static class Incident {
 
         public String title;
-        public ArrayList<Update> updates = new ArrayList<>();
+        public final ArrayList<Update> updates = new ArrayList<>();
 
         public String getUpdates() {
             StringBuilder str = new StringBuilder();

@@ -5,13 +5,9 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
-import androidx.work.OneTimeWorkRequest;
-import androidx.work.WorkManager;
-import androidx.work.WorkRequest;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -26,8 +22,6 @@ import network.revolutions.app.coldcloud.activity.LoginActivity;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflarePost;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflareStatus;
 import network.revolutions.app.coldcloud.object.AppParameter;
-import network.revolutions.app.coldcloud.work.BlogNotificationWorker;
-import network.revolutions.app.coldcloud.work.DailyStatsWorker;
 import network.revolutions.app.coldcloud.object.NotificationManager;
 import network.revolutions.app.coldcloud.object.User;
 import network.revolutions.app.coldcloud.object.Zone;
@@ -56,8 +50,6 @@ public class MainActivity extends AppCompatActivity {
         start();
 
         WorkerManager.init(this);
-        //DailyStatsWorker.start(this);
-        //BlogNotificationWorker.start(this);
     }
 
     private void start() {

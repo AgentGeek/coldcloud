@@ -24,19 +24,26 @@ import network.revolutions.app.coldcloud.params.ParamDevelopmentMode;
 import network.revolutions.app.coldcloud.params.ParamEarlyHints;
 import network.revolutions.app.coldcloud.params.ParamEdgeCertificates;
 import network.revolutions.app.coldcloud.params.ParamEncryptionMode;
+import network.revolutions.app.coldcloud.params.ParamHTTP2;
+import network.revolutions.app.coldcloud.params.ParamHTTP3;
 import network.revolutions.app.coldcloud.params.ParamHTTPSRewrites;
 import network.revolutions.app.coldcloud.params.ParamHotlinkProtection;
 import network.revolutions.app.coldcloud.params.ParamIPGeo;
 import network.revolutions.app.coldcloud.params.ParamIPv6;
 import network.revolutions.app.coldcloud.params.ParamMinimumTLS;
+import network.revolutions.app.coldcloud.params.ParamMirage;
 import network.revolutions.app.coldcloud.params.ParamOnionRouting;
 import network.revolutions.app.coldcloud.params.ParamOpportunisticEncryption;
+import network.revolutions.app.coldcloud.params.ParamOriginCertificates;
+import network.revolutions.app.coldcloud.params.ParamPolish;
+import network.revolutions.app.coldcloud.params.ParamPrivacyPass;
 import network.revolutions.app.coldcloud.params.ParamPseudoIPv4;
 import network.revolutions.app.coldcloud.params.ParamPurgeCache;
 import network.revolutions.app.coldcloud.params.ParamRocketLoader;
 import network.revolutions.app.coldcloud.params.ParamSSLRecommender;
 import network.revolutions.app.coldcloud.params.ParamServersideExcludes;
 import network.revolutions.app.coldcloud.params.ParamTLS13;
+import network.revolutions.app.coldcloud.params.ParamWebP;
 import network.revolutions.app.coldcloud.params.ParamWebSockets;
 
 public class Parameter {
@@ -53,7 +60,7 @@ public class Parameter {
 
     public static ArrayList<Integer> getCategories() {
         return new ArrayList<Integer>() {{
-            //add(ZONE);
+            add(ZONE);
             add(SSL_TLS);
             add(CERTIFICATES);
             add(NETWORK);
@@ -99,8 +106,15 @@ public class Parameter {
         ArrayList<Param> list = new ArrayList<>();
 
         switch (category) {
-            /*case ZONE:
-                return list;*/
+            case ZONE:
+                list.add(new ParamAlwaysOnline());
+                list.add(new ParamMirage());
+                list.add(new ParamPolish());
+                list.add(new ParamWebP());
+                list.add(new ParamPrivacyPass());
+                list.add(new ParamHTTP2());
+                list.add(new ParamHTTP3());
+                return list;
 
             case SSL_TLS:
                 list.add(new ParamEncryptionMode());
@@ -115,6 +129,7 @@ public class Parameter {
 
             case CERTIFICATES:
                 list.add(new ParamEdgeCertificates());
+                list.add(new ParamOriginCertificates());
                 return list;
 
             case NETWORK:

@@ -45,8 +45,8 @@ public class CFAuthorsAdapter extends RecyclerView.Adapter<CFAuthorsAdapter.View
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
 
-        ImageView img;
-        TextView name;
+        final ImageView img;
+        final TextView name;
 
         ViewHolder(View itemView) {
             super(itemView);

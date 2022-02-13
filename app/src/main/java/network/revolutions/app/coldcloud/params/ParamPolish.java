@@ -15,11 +15,11 @@ import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Zone;
 
-public class ParamMirage extends network.revolutions.app.coldcloud.object.Param implements CompoundButton.OnCheckedChangeListener {
+public class ParamPolish extends network.revolutions.app.coldcloud.object.Param implements CompoundButton.OnCheckedChangeListener {
 
-    // GET https://api.cloudflare.com/client/v4/zones/ZONE-ID/settings/mirage
-    private static final String KEY = "mirage";
-    private static final String TAG = "Param-Mirage";
+    // GET https://api.cloudflare.com/client/v4/zones/ZONE-ID/settings/polish
+    private static final String KEY = "polish";
+    private static final String TAG = "Param-Polish";
     private SwitchMaterial paramSwitch;
 
     @Override
@@ -27,8 +27,8 @@ public class ParamMirage extends network.revolutions.app.coldcloud.object.Param 
         View root = inflater.inflate(R.layout.param_boolean, parent, false);
         super.onDraw(root, zone);
 
-        ((TextView) root.findViewById(R.id.param_name)).setText(R.string.mirage);
-        ((TextView) root.findViewById(R.id.param_description)).setText(R.string.mirage_description);
+        ((TextView) root.findViewById(R.id.param_name)).setText(R.string.polish);
+        ((TextView) root.findViewById(R.id.param_description)).setText(R.string.polish_description);
         paramSwitch = root.findViewById(R.id.param_switch);
 
         parent.addView(root);
@@ -74,7 +74,7 @@ public class ParamMirage extends network.revolutions.app.coldcloud.object.Param 
             Log.d(TAG, "onChange: "+body.toString());
             // arrived here it should be good;
             paramSwitch.setChecked(isChecked);
-            paramSwitch.setOnCheckedChangeListener(ParamMirage.this);
+            paramSwitch.setOnCheckedChangeListener(ParamPolish.this);
         });
     }
 

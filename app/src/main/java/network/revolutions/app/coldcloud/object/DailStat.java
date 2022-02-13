@@ -35,7 +35,7 @@ public class DailStat {
 
     public static class DailyStatHandler {
 
-        public String zoneId;
+        public final String zoneId;
         public DailStat today;
         public DailStat yesterday;
 

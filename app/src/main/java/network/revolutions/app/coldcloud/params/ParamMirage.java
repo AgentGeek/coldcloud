@@ -15,11 +15,11 @@ import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Zone;
 
-public class ParamAlwaysOnline extends network.revolutions.app.coldcloud.object.Param implements CompoundButton.OnCheckedChangeListener {
+public class ParamMirage extends network.revolutions.app.coldcloud.object.Param implements CompoundButton.OnCheckedChangeListener {
 
-    // GET https://api.cloudflare.com/client/v4/zones/ZONE-ID/settings/always_online
-    private static final String KEY = "always_online";
-    private static final String TAG = "Param-AlwaysOnline";
+    // GET https://api.cloudflare.com/client/v4/zones/ZONE-ID/settings/mirage
+    private static final String KEY = "mirage";
+    private static final String TAG = "Param-Mirage";
     private SwitchMaterial paramSwitch;
 
     @Override
@@ -27,10 +27,9 @@ public class ParamAlwaysOnline extends network.revolutions.app.coldcloud.object.
         View root = inflater.inflate(R.layout.param_boolean, parent, false);
         super.onDraw(root, zone);
 
-        ((TextView) root.findViewById(R.id.param_name)).setText(R.string.always_online);
-        ((TextView) root.findViewById(R.id.param_description)).setText(R.string.always_online_description);
+        ((TextView) root.findViewById(R.id.param_name)).setText(R.string.mirage);
+        ((TextView) root.findViewById(R.id.param_description)).setText(R.string.mirage_description);
         paramSwitch = root.findViewById(R.id.param_switch);
-        setBeta(true);
 
         parent.addView(root);
     }
@@ -75,7 +74,7 @@ public class ParamAlwaysOnline extends network.revolutions.app.coldcloud.object.
             Log.d(TAG, "onChange: "+body.toString());
             // arrived here it should be good;
             paramSwitch.setChecked(isChecked);
-            paramSwitch.setOnCheckedChangeListener(ParamAlwaysOnline.this);
+            paramSwitch.setOnCheckedChangeListener(ParamMirage.this);
         });
     }
 

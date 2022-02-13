@@ -7,6 +7,13 @@
     - [x] [v0.1.0] Module Bandwidth
     - [x] [v0.1.2] Module Security
     - [x] [v0.1.2] Module Performance
+### Zone
+    - [x] [v0.1.4] Always Online
+    - [x] [v0.1.4] Mirage
+    - [x] [v0.1.4] Polish
+    - [x] [v0.1.4] WebP
+    - [x] [v0.1.4] Privacy Pass
+    - [x] [v0.1.4] HTTP2 & HTTP3
 ### DNS
     - [x] [v0.1.0] List DNS Record
     - [x] [v0.1.1] Add DNS Record
@@ -22,7 +29,7 @@
     - [x] [v0.1.0] Authenticated Origin Pulls
     - [x] [v0.1.0] (Beta) Certificate Transparency Monitoring
 ### Certificate
-    - [ ] Origin Certificates
+    - [x] [v0.1.4] Origin Certificates
     - [ ] Client Certificates
     - [x] [v0.1.0] Edge Certificates
 ### Network

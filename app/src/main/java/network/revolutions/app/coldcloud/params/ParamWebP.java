@@ -15,11 +15,11 @@ import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Zone;
 
-public class ParamPolish extends network.revolutions.app.coldcloud.object.Param implements CompoundButton.OnCheckedChangeListener {
+public class ParamWebP extends network.revolutions.app.coldcloud.object.Param implements CompoundButton.OnCheckedChangeListener {
 
-    // GET https://api.cloudflare.com/client/v4/zones/ZONE-ID/settings/polish
-    private static final String KEY = "polish";
-    private static final String TAG = "Param-Polish";
+    // GET https://api.cloudflare.com/client/v4/zones/ZONE-ID/settings/webp
+    private static final String KEY = "webp";
+    private static final String TAG = "Param-WebP";
     private SwitchMaterial paramSwitch;
 
     @Override
@@ -27,8 +27,8 @@ public class ParamPolish extends network.revolutions.app.coldcloud.object.Param 
         View root = inflater.inflate(R.layout.param_boolean, parent, false);
         super.onDraw(root, zone);
 
-        ((TextView) root.findViewById(R.id.param_name)).setText(R.string.polish);
-        ((TextView) root.findViewById(R.id.param_description)).setText(R.string.polish_description);
+        ((TextView) root.findViewById(R.id.param_name)).setText(R.string.webp);
+        ((TextView) root.findViewById(R.id.param_description)).setText(R.string.webp_description);
         paramSwitch = root.findViewById(R.id.param_switch);
 
         parent.addView(root);
@@ -74,7 +74,7 @@ public class ParamPolish extends network.revolutions.app.coldcloud.object.Param 
             Log.d(TAG, "onChange: "+body.toString());
             // arrived here it should be good;
             paramSwitch.setChecked(isChecked);
-            paramSwitch.setOnCheckedChangeListener(ParamPolish.this);
+            paramSwitch.setOnCheckedChangeListener(ParamWebP.this);
         });
     }
 
