@@ -12,20 +12,31 @@ public class AppParameter {
 
     private static final String KEY = "APP_PARAM";
 
+    public static final String THEME = "theme";
     public static final String SYNC_CHART = "sync_chart";
     public static final String REMEMBER_ZONE = "remember";
     public static final String LAST_ZONE = "last_zone";
     public static final String LAST_POST = "last_post";
     public static final String BLOG_NOTIFICATION = "blog_notification";
 
+    // BOOLEAN
     public static void setBoolean(Context context, String key, boolean value) {
         SharedPreferences.Editor editor = context.getSharedPreferences(KEY, Context.MODE_PRIVATE).edit();
         editor.putBoolean(key, value);
         editor.apply();
     }
-
     public static boolean getBoolean(Context context, String key, boolean def) {
         return context.getSharedPreferences(KEY, Context.MODE_PRIVATE).getBoolean(key, def);
+    }
+
+    // INTEGER
+    public static void setInt(Context context, String key, int value) {
+        SharedPreferences.Editor editor = context.getSharedPreferences(KEY, Context.MODE_PRIVATE).edit();
+        editor.putInt(key, value);
+        editor.apply();
+    }
+    public static int getInt(Context context, String key, int def) {
+        return context.getSharedPreferences(KEY, Context.MODE_PRIVATE).getInt(key, def);
     }
 
     /*
