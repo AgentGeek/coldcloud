@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <string-array name="available_theme">
+        <item>Dark</item>
+        <item>Dark Amoled</item>
+    </string-array>
+
     <string-array name="tls_version">
         <item>1.0</item>
         <item>1.1</item>

@@ -87,4 +87,25 @@
         <item name="android:backgroundDimEnabled">false</item>
     </style>
 
+
+    <!--
+        AMOLED VERSION
+    -->
+    <style name="Theme.ColdCloud.Amoled" parent="Theme.ColdCloud">
+        <item name="android:windowBackground">@color/black</item>
+
+        <item name="cardBackgroundColor">@color/background_card</item>
+        <item name="tabStyle">@style/Theme.ColdCloud.Amoled.Tab</item>
+        <item name="bottomNavigationStyle">@style/Theme.ColdCloud.Amoled.BottomNav</item>
+        <!--<item name="toolbarStyle">@style/Theme.ColdCloud.Amoled.Toolbar</item>-->
+    </style>
+
+    <style name="Theme.ColdCloud.Amoled.Tab" parent="Theme.ColdCloud.Tab">
+        <item name="tabBackground">@color/black</item>
+    </style>
+
+    <style name="Theme.ColdCloud.Amoled.BottomNav" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="backgroundTint">@color/black</item>
+    </style>
+
 </resources>

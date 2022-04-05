@@ -256,5 +256,7 @@
     <string name="no_data">No Data</string>
     <string name="back_for_exit">Press back for exit</string>
     <string name="delete">Delete</string>
+    <string name="app_theme">App Theme</string>
+    <string name="app_theme_description">Choose between different theme. Be aware some may be under development and may be glitchy</string>
 
 </resources>
