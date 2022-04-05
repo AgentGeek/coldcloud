@@ -1,4 +1,6 @@
 <resources>
+    <string name="mapbox_access_token">${{ MAPBOX_ACCESS_TOKEN }}</string>
+
     <string name="app_name">ColdCloud</string>
     <string name="dashboard">Dashboard</string>
     <string name="firewall">Firewall</string>
@@ -243,5 +245,15 @@
     <string name="http2_description">Enable HTTP2</string>
     <string name="http3">HTTP3</string>
     <string name="http3_description">Enable HTTP3</string>
+    <string name="world_map">World Map</string>
+    <string name="country">Country</string>
+    <string name="request">Request</string>
+    <string name="more">More</string>
+    <string name="wait_for_data">Please wait for data</string>
+    <string name="table">Table</string>
+    <string name="map">Map</string>
+    <string name="error_loading_country_name">Error loading country name</string>
+    <string name="no_data">No Data</string>
+    <string name="back_for_exit">Press back for exit</string>
 
 </resources>
