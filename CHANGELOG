@@ -10,6 +10,11 @@ All notable changes to this project will be documented in this file.
 - Add WebP
 - Add Privacy Pass
 - Add HTTP2 & HTTP3
+- Add History (you can now use back)
+- Add Country Table
+- Dashboard now keep data 5m before refreshing
+- Add view behind dns record when swiping it
+- Add Dark Amoled Theme
 
 ## [0.1.3] - 2022-02-13
 - Improve the chart for too recent domain
