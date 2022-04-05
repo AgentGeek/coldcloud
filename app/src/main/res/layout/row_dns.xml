@@ -35,7 +35,7 @@
     <!-- Foreground -->
     <LinearLayout
         android:id="@+id/dns_foreground"
-        android:background="@color/background"
+        android:background="?android:windowBackground"
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
