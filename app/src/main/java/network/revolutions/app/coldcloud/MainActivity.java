@@ -133,6 +133,9 @@ public class MainActivity extends AppCompatActivity {
     public boolean onCreateOptionsMenu(Menu menu) { return viewManager.onCreateOptionsMenu(menu); }
 
     @Override
+    public void onBackPressed() { viewManager.onBackPressed(); }
+
+    @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.swap_zone) {
             viewManager.setView(ViewManager.VIEW_ZONE_SELECTOR, null);
