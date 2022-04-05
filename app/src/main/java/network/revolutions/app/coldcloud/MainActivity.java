@@ -25,6 +25,7 @@ import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.object.NotificationManager;
 import network.revolutions.app.coldcloud.object.User;
 import network.revolutions.app.coldcloud.object.Zone;
+import network.revolutions.app.coldcloud.params.AppParamTheme;
 import network.revolutions.app.coldcloud.ui.ViewManager;
 import network.revolutions.app.coldcloud.ui.ZoneManager;
 import network.revolutions.app.coldcloud.work.WorkerManager;
@@ -44,6 +45,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(null);
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        setTheme(AppParamTheme.getTheme(AppParameter.getInt(this, AppParameter.THEME, 0)));
         setContentView(R.layout.activity_main);
 
         NotificationManager.verifyChannel(this);
