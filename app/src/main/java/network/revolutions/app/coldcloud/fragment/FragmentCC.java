@@ -35,6 +35,10 @@ public class FragmentCC extends Fragment {
         AppParameter.setLastZone(getContext(), zone);
     }
 
+    public void setView(String view, Object data) {
+        ((MainActivity) requireActivity()).viewManager.setView(view, data);
+    }
+
     public void drawError(int img, int str) {
         drawError(img, getString(str));
     }
