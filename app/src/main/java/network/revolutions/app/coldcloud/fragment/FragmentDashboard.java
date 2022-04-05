@@ -30,8 +30,10 @@ import network.revolutions.app.coldcloud.module.ChartSecurity;
 import network.revolutions.app.coldcloud.module.ChartVisitors;
 import network.revolutions.app.coldcloud.module.DevMode;
 import network.revolutions.app.coldcloud.module.TimeRange;
+import network.revolutions.app.coldcloud.module.WorldMap;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.ChartStat;
+import network.revolutions.app.coldcloud.object.CountryStat;
 import network.revolutions.app.coldcloud.object.Parser;
 
 public class FragmentDashboard extends FragmentCC {
@@ -46,6 +48,12 @@ public class FragmentDashboard extends FragmentCC {
     public ChartVisitors moduleVisitors;
     private ChartSecurity moduleSecurity;
     private ChartPerformance modulePerformance;
+    private WorldMap moduleMap;
+
+    // data
+    private ArrayList<ChartStat> chartStats = null;
+    private CountryStat worldStat = null;
+    private Date lastUpdate = null;
 
     @Nullable
     @Override
@@ -77,6 +85,9 @@ public class FragmentDashboard extends FragmentCC {
         modulePerformance = new ChartPerformance(this, scrollView);
         modulePerformance.onDraw(inflater, container);
 
+        moduleMap = new WorldMap(this, scrollView);
+        moduleMap.onDraw(inflater, container);
+
         this.view = root;
         return root;
     }
@@ -89,8 +100,25 @@ public class FragmentDashboard extends FragmentCC {
     private void refresh() {
         moduleDevMode.refresh(this);
         moduleAttackMode.refresh(this);
-        refreshAnalytic();
+
+        if (chartStats != null && worldStat != null && !needUpdate()) {
+            displayChart(chartStats);
+            displayMap(worldStat);
+        } else {
+            refreshAnalytic();
+        }
         setLoading(false);
+    }
+
+    private boolean needUpdate() {
+        if (lastUpdate == null) return true;
+        long diff = new Date().getTime() - lastUpdate.getTime();
+        long minute = diff / 1000 / 60;
+
+        Log.d("HERE", "compareDate: "+ diff);
+        Log.d("HERE", "compareDate: s: "+ diff/1000);
+        Log.d("HERE", "compareDate: m: "+ diff/1000/60);
+        return (minute >= 5);
     }
 
     private void displayChart(ArrayList<ChartStat> stats) {
@@ -100,6 +128,12 @@ public class FragmentDashboard extends FragmentCC {
         moduleVisitors.update(stats);
         moduleSecurity.update(stats);
         modulePerformance.update(stats);
+    }
+
+    private void displayMap(CountryStat stat) {
+        if (!isVisible()) return;
+
+        moduleMap.update(stat);
     }
 
     public void setModuleLoading(int id, boolean b) {
@@ -117,9 +151,13 @@ public class FragmentDashboard extends FragmentCC {
             CFApi.graphql(getContext(), data, (success, body) -> {
                 try {
                     if (!success) return;
+                    lastUpdate = new Date();
                     JSONArray values = body.getJSONObject("data").getJSONObject("viewer").getJSONArray("zones").getJSONObject(0).getJSONArray("zones");
-                    ArrayList<ChartStat> stats = ChartStat.parse(values);
-                    displayChart(stats);
+                    chartStats = ChartStat.parse(values);
+                    worldStat = CountryStat.parse(values);
+
+                    displayChart(chartStats);
+                    displayMap(worldStat);
                 } catch (Exception e) {
                     e.printStackTrace();
                     if (getContext() == null) return;
