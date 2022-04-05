@@ -146,6 +146,7 @@ public class FragmentDashboard extends FragmentCC {
             setModuleLoading(R.id.visitors_progress, true);
             setModuleLoading(R.id.security_progress, true);
             setModuleLoading(R.id.performance_progress, true);
+            setModuleLoading(R.id.map_progress, true);
             JSONObject data = getDashboardData();
 
             CFApi.graphql(getContext(), data, (success, body) -> {
