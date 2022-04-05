@@ -24,8 +24,10 @@ import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
 import network.revolutions.app.coldcloud.fragment.FragmentFirewall;
 import network.revolutions.app.coldcloud.fragment.FragmentNotifications;
 import network.revolutions.app.coldcloud.fragment.FragmentSettings;
+import network.revolutions.app.coldcloud.fragment.FragmentWorld;
 import network.revolutions.app.coldcloud.fragment.FragmentZoneSelector;
 import network.revolutions.app.coldcloud.object.CFPost;
+import network.revolutions.app.coldcloud.object.CountryStat;
 
 public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
@@ -39,14 +41,18 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     public static final String VIEW_CLOUDFLARE_BLOG = "cloudflare-blog";
     public static final String VIEW_CLOUDFLARE_POST = "cloudflare-post";
     public static final String VIEW_NOTIFICATION = "notifications";
+    public static final String VIEW_WORLD = "world";
 
     private final MainActivity activity;
     private final ZoneManager zoneManager;
+    private final HistoryManager historyManager;
     public String actualView = "";
+    private Object actualData = null;
     public FragmentCC actualFragment = null;
 
     private FragmentDNS fragmentDNS = new FragmentDNS();
     private FragmentAddDNS fragmentAddDNS = new FragmentAddDNS();
+    private FragmentWorld fragmentWorld = new FragmentWorld();
     private FragmentFirewall fragmentFirewall = new FragmentFirewall();
     private FragmentSettings fragmentSettings = new FragmentSettings();
     private FragmentDashboard fragmentDashboard = new FragmentDashboard();
@@ -61,9 +67,14 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
         this.activity.bottomNav.setOnItemSelectedListener(this);
         this.activity.bottomNav.setOnItemReselectedListener(this::onNavigationItemSelected);
         this.zoneManager = zoneManager;
+        this.historyManager = new HistoryManager(this);
     }
 
     public void setView(String view, @Nullable Object data) {
+        setView(view, data, true);
+    }
+
+    public void setView(String view, @Nullable Object data, boolean addToHistory) {
         zoneManager.updateLabel();
         FragmentManager fragmentManager = activity.getSupportFragmentManager();
 
@@ -72,6 +83,8 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
         fragmentManager.beginTransaction()
                 .replace(R.id.main_frame, fragment, view)
                 .commit();
+
+        if (!actualView.isEmpty() && addToHistory) historyManager.push(new HistoryManager.History(actualView, actualData));
 
         this.actualView = view;
         this.actualFragment = fragment;
@@ -85,10 +98,17 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
             case VIEW_DASHBOARD:
                 fragmentDashboard.setZone(zoneManager.selected);
+                setBottomNavSelection(R.id.nav_dashboard);
                 return fragmentDashboard;
+
+            case VIEW_WORLD:
+                activity.setToolbarIcon(R.drawable.ic_arrow_left, view1 -> setView(VIEW_DASHBOARD, null));
+                if (data != null) fragmentWorld.setStat((CountryStat) data);
+                return fragmentWorld;
 
             case VIEW_DNS:
                 fragmentDNS.setZone(zoneManager.selected);
+                setBottomNavSelection(R.id.nav_dns);
                 return fragmentDNS;
 
             case VIEW_ADD_DNS_RECORD:
@@ -98,15 +118,18 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
             case VIEW_FIREWALL:
                 fragmentFirewall.setZone(zoneManager.selected);
+                setBottomNavSelection(R.id.nav_firewall);
                 return fragmentFirewall;
 
             case VIEW_SETTINGS:
                 fragmentSettings.setZone(zoneManager.selected);
                 fragmentSettings.actualView = FragmentSettings.VIEW_MENU;
+                setBottomNavSelection(R.id.nav_settings);
                 return fragmentSettings;
 
             case VIEW_NOTIFICATION:
                 //fragmentNotifications.setZone(zoneManager.selected);
+                setBottomNavSelection(R.id.nav_notifications);
                 return fragmentNotifications;
 
             case VIEW_ZONE_SELECTOR:
@@ -144,6 +167,14 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
             default:
                 return new FragmentCC();
         }
+    }
+
+    private void setBottomNavSelection(int id) {
+        activity.bottomNav.setOnItemSelectedListener(null);
+        activity.bottomNav.setOnItemReselectedListener(null);
+        activity.bottomNav.setSelectedItemId(id);
+        activity.bottomNav.setOnItemSelectedListener(this);
+        activity.bottomNav.setOnItemReselectedListener(this::onNavigationItemSelected);
     }
 
     @Override
@@ -209,5 +240,9 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
         zoneSelector = new FragmentZoneSelector();
         cloudflareStatus = new FragmentCloudflareStatus();
         fragmentNotifications = new FragmentNotifications();
+    }
+
+    public void onBackPressed() {
+        historyManager.back(activity);
     }
 }
