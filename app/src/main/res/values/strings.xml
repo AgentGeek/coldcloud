@@ -255,5 +255,6 @@
     <string name="error_loading_country_name">Error loading country name</string>
     <string name="no_data">No Data</string>
     <string name="back_for_exit">Press back for exit</string>
+    <string name="delete">Delete</string>
 
 </resources>

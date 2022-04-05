@@ -67,6 +67,9 @@ public class DNSRecordAdapter extends RecyclerView.Adapter<DNSRecordAdapter.View
         final TextView ttl;
         final ImageView proxied;
 
+        public final View foreground;
+        final View background;
+
         ViewHolder(View itemView) {
             super(itemView);
             ttl = itemView.findViewById(R.id.dns_ttl);
@@ -74,6 +77,8 @@ public class DNSRecordAdapter extends RecyclerView.Adapter<DNSRecordAdapter.View
             name = itemView.findViewById(R.id.dns_name);
             content = itemView.findViewById(R.id.dns_content);
             proxied = itemView.findViewById(R.id.dns_proxied);
+            foreground = itemView.findViewById(R.id.dns_foreground);
+            background = itemView.findViewById(R.id.dns_background);
             //itemView.findViewById(R.id.zone_select).setOnClickListener(this);
         }
 
