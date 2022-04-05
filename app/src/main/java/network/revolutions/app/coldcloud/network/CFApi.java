@@ -328,14 +328,14 @@ public class CFApi {
         requestQ.add(r);
     }
 
-    public static void setSetting(Context context, String zoneId, String key, String value, JSONListener listener, String valueKey) {
-        final String url = String.format("%s/zones/%s/settings/%s", API_URL, zoneId, key);
+    public static void setSetting(Context context, Zone zone, String key, String value, JSONListener listener, String valueKey, String requiredPlan) {
+        final String url = String.format("%s/zones/%s/settings/%s", API_URL, zone.zoneId, key);
 
         try {
             JSONObject data = new JSONObject();
             data.put(valueKey, value);
 
-            sendPatchSettings(context, url, data, listener);
+            sendPatchSettings(context, url, data, listener, zone, requiredPlan);
         } catch (JSONException e) {
             e.printStackTrace();
             Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
@@ -343,14 +343,14 @@ public class CFApi {
         }
     }
 
-    public static void setSetting(Context context, String zoneId, String key, boolean value, JSONListener listener, String valueKey) {
-        final String url = String.format("%s/zones/%s/settings/%s", API_URL, zoneId, key);
+    public static void setSetting(Context context, Zone zone, String key, boolean value, JSONListener listener, String valueKey, String requiredPlan) {
+        final String url = String.format("%s/zones/%s/settings/%s", API_URL, zone.zoneId, key);
 
         try {
             JSONObject data = new JSONObject();
             data.put(valueKey, value);
 
-            sendPatchSettings(context, url, data, listener);
+            sendPatchSettings(context, url, data, listener, zone, requiredPlan);
         } catch (JSONException e) {
             e.printStackTrace();
             Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
@@ -358,14 +358,14 @@ public class CFApi {
         }
     }
 
-    public static void setSetting(Context context, String zoneId, String key, JSONObject value, JSONListener listener, String valueKey) {
-        final String url = String.format("%s/zones/%s/settings/%s", API_URL, zoneId, key);
+    public static void setSetting(Context context, Zone zone, String key, JSONObject value, JSONListener listener, String valueKey, String requiredPlan) {
+        final String url = String.format("%s/zones/%s/settings/%s", API_URL, zone.zoneId, key);
 
         try {
             JSONObject data = new JSONObject();
             data.put(valueKey, value);
 
-            sendPatchSettings(context, url, data, listener);
+            sendPatchSettings(context, url, data, listener, zone, requiredPlan);
         } catch (JSONException e) {
             e.printStackTrace();
             Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
@@ -373,14 +373,14 @@ public class CFApi {
         }
     }
 
-    public static void setSetting(Context context, String zoneId, String key, int value, JSONListener listener, String valueKey) {
-        final String url = String.format("%s/zones/%s/settings/%s", API_URL, zoneId, key);
+    public static void setSetting(Context context, Zone zone, String key, int value, JSONListener listener, String valueKey, String requiredPlan) {
+        final String url = String.format("%s/zones/%s/settings/%s", API_URL, zone.zoneId, key);
 
         try {
             JSONObject data = new JSONObject();
             data.put(valueKey, value);
 
-            sendPatchSettings(context, url, data, listener);
+            sendPatchSettings(context, url, data, listener, zone, requiredPlan);
         } catch (JSONException e) {
             e.printStackTrace();
             Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
@@ -388,7 +388,12 @@ public class CFApi {
         }
     }
 
-    private static void sendPatchSettings(Context context, String url, JSONObject data, JSONListener listener) {
+    private static void sendPatchSettings(Context context, String url, JSONObject data, JSONListener listener, Zone zone, String requiredPlan) {
+        if (!zone.hasRequiredPlan(requiredPlan, context)) {
+            listener.onResult(false, new JSONObject());
+            return;
+        }
+
         CFRequest r = new CFRequest(Request.Method.PATCH, url, data, (result, body, error) -> {
             try {
                 listener.onResult(true, body.getJSONObject("result"));

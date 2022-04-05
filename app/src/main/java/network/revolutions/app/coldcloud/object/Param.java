@@ -8,6 +8,7 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 
 import com.google.android.material.chip.Chip;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 
 import org.json.JSONObject;
 
@@ -20,7 +21,7 @@ public class Param {
     public ImageView errorIcon = null;
     public Chip beta = null;
 
-    public String requiredPlan = "free";
+    public String requiredPlan = Zone.PLAN_FREE;
 
     public Context context;
     public Zone zone = null;
@@ -64,18 +65,24 @@ public class Param {
     }
 
     public void setSetting(String key, String value, CFApi.JSONListener listener) {
-        CFApi.setSetting(context, zone.zoneId, key, value, listener, "value");
+        CFApi.setSetting(context, zone, key, value, listener, "value", requiredPlan);
     }
     public void setSetting(String key, int value, CFApi.JSONListener listener) {
-        CFApi.setSetting(context, zone.zoneId, key, value, listener, "value");
+        CFApi.setSetting(context, zone, key, value, listener, "value", requiredPlan);
     }
     public void setSetting(String key, JSONObject value, CFApi.JSONListener listener) {
-        CFApi.setSetting(context, zone.zoneId, key, value, listener, "value");
+        CFApi.setSetting(context, zone, key, value, listener, "value", requiredPlan);
     }
     public void setSetting(String key, String value, CFApi.JSONListener listener, String dataKey) {
-        CFApi.setSetting(context, zone.zoneId, key, value, listener, dataKey);
+        CFApi.setSetting(context, zone, key, value, listener, dataKey, requiredPlan);
     }
     public void setSetting(String key, boolean value, CFApi.JSONListener listener, String dataKey) {
-        CFApi.setSetting(context, zone.zoneId, key, value, listener, dataKey);
+        CFApi.setSetting(context, zone, key, value, listener, dataKey, requiredPlan);
+    }
+
+    public void reverse(SwitchMaterial sw, SwitchMaterial.OnCheckedChangeListener listener) {
+        sw.setOnCheckedChangeListener(null);
+        sw.setChecked(!sw.isChecked());
+        sw.setOnCheckedChangeListener(listener);
     }
 }
