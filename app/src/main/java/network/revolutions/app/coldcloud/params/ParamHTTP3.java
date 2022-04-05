@@ -24,6 +24,7 @@ public class ParamHTTP3 extends network.revolutions.app.coldcloud.object.Param i
 
     @Override
     public void onDraw(LayoutInflater inflater, LinearLayout parent, Zone zone) {
+        requiredPlan = Zone.PLAN_PRO;
         View root = inflater.inflate(R.layout.param_boolean, parent, false);
         super.onDraw(root, zone);
 
@@ -67,6 +68,7 @@ public class ParamHTTP3 extends network.revolutions.app.coldcloud.object.Param i
         setSetting(KEY, Parser.convertBoolean(isChecked), (success, body) -> {
             setLoading(false);
             if (!success) {
+                reverse(paramSwitch, this);
                 setError(true);
                 return;
             }
