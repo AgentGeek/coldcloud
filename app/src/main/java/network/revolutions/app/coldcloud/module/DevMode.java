@@ -15,6 +15,7 @@ import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Parser;
+import network.revolutions.app.coldcloud.object.Zone;
 
 public class DevMode extends Module implements CompoundButton.OnCheckedChangeListener {
 
@@ -73,7 +74,7 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
         devMode.setOnCheckedChangeListener(null);
         progress.setVisibility(View.VISIBLE);
 
-        CFApi.setSetting(parent.getContext(), parent.zone.zoneId, KEY, Parser.convertBoolean(isChecked), (success, body) -> {
+        CFApi.setSetting(parent.getContext(), parent.zone, KEY, Parser.convertBoolean(isChecked), (success, body) -> {
             progress.setVisibility(View.INVISIBLE);
             if (!success) {
                 //setError(true);
@@ -83,6 +84,6 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
 
             devMode.setChecked(isChecked);
             devMode.setOnCheckedChangeListener(DevMode.this);
-        }, "value");
+        }, "value", Zone.PLAN_FREE);
     }
 }

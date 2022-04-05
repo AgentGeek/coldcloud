@@ -16,6 +16,7 @@ import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.AppParameter;
+import network.revolutions.app.coldcloud.object.Zone;
 
 public class AttackMode extends Module implements CompoundButton.OnCheckedChangeListener {
 
@@ -84,7 +85,7 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
         String newStatus = actualStatus.equals("under_attack") ? savedStatus : "under_attack";
 
 
-        CFApi.setSetting(parent.getContext(), parent.zone.zoneId, KEY, newStatus, (success, body) -> {
+        CFApi.setSetting(parent.getContext(), parent.zone, KEY, newStatus, (success, body) -> {
             progress.setVisibility(View.INVISIBLE);
             if (!success) {
                 Toast.makeText(parent.getContext(), "Error setting dev mode", Toast.LENGTH_SHORT).show();
@@ -97,6 +98,6 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
 
             attackMode.setChecked(isChecked);
             attackMode.setOnCheckedChangeListener(this);
-        }, "value");
+        }, "value", Zone.PLAN_FREE);
     }
 }
