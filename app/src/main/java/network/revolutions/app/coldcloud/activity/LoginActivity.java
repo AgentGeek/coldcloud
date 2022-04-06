@@ -51,6 +51,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private void pastKey() {
         ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        if (clipboard.getPrimaryClip() == null) return;
         CharSequence key = clipboard.getPrimaryClip().getItemAt(0).getText();
         keyInput.setText(key);
     }
