@@ -60,7 +60,8 @@ public class FragmentCloudflarePost extends FragmentCC {
     }
 
     public void showPost() {
-        CFPostContentAdapter adapter = new CFPostContentAdapter(getContext(), post);
+        if (!isAdded()) return;
+        CFPostContentAdapter adapter = new CFPostContentAdapter(requireActivity(), post);
         recycler.setLayoutManager(new LinearLayoutManager(getContext()));
         recycler.setAdapter(adapter);
         MainActivity activity = (MainActivity) getActivity();
