@@ -28,6 +28,14 @@ public class Parser {
         return done;
     }
 
+    public static ArrayList<Integer> parseIntList(JSONArray list) throws JSONException {
+        ArrayList<Integer> done = new ArrayList<>();
+        for (int i = 0; i < list.length(); i++) {
+            done.add(list.getInt(i));
+        }
+        return done;
+    }
+
     public static double parseByte(double size, int asked) {
         double size_kb = size /1024;
         double size_mb = size_kb / 1024;

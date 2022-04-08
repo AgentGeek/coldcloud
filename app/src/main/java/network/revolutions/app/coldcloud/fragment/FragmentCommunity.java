@@ -1,0 +1,193 @@
+package network.revolutions.app.coldcloud.fragment;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.tabs.TabLayout;
+
+import java.util.ArrayList;
+
+import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.adapter.CategoryAdapter;
+import network.revolutions.app.coldcloud.adapter.TopicAdapter;
+import network.revolutions.app.coldcloud.network.CFCommunity;
+import network.revolutions.app.coldcloud.object.AppParameter;
+import network.revolutions.app.coldcloud.object.Category;
+import network.revolutions.app.coldcloud.object.Topic;
+
+public class FragmentCommunity extends FragmentCC {
+
+    private RecyclerView recycler;
+    private TabLayout tabs;
+
+    // data
+    int pageLatest = 0;
+    int pageTop = 0;
+    private ArrayList<Topic> latest = null;
+    private TopicAdapter adapterLatest = null;
+    private ArrayList<Category> categories = null;
+    private ArrayList<Topic> tops = null;
+    private TopicAdapter adapterTop = null;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View root = inflater.inflate(R.layout.fragment_community, container, false);
+        recycler = root.findViewById(R.id.recycler);
+        recycler.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+
+                if (!recyclerView.canScrollVertically(1)) {
+                    if (tabs.getSelectedTabPosition() == 0) {
+                        pageLatest++;
+                        refreshLatest();
+                    }
+                    if (tabs.getSelectedTabPosition() == 2) {
+                        pageTop++;
+                        refreshTop();
+                    }
+                }
+            }
+        });
+
+        tabs = root.findViewById(R.id.tabs_community);
+        tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override public void onTabSelected(TabLayout.Tab tab) { updateView(); }
+            @Override public void onTabUnselected(TabLayout.Tab tab) {}
+            @Override public void onTabReselected(TabLayout.Tab tab) {}
+        });
+
+        return root;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        updateView();
+    }
+
+    private void updateView() {
+        if (categories == null) {
+            refreshCategories();
+            return;
+        }
+
+        if (tabs.getSelectedTabPosition() == 0) {
+            if (latest == null) {
+                refreshLatest();
+                return;
+            }
+            showLatest(null);
+        } else if (tabs.getSelectedTabPosition() == 1) {
+            showCategories();
+        } else if (tabs.getSelectedTabPosition() == 2) {
+            if (tops == null) {
+                refreshTop();
+                return;
+            }
+            showTop(null);
+        }
+    }
+
+    /*
+        Latest
+     */
+
+    private void refreshLatest() {
+        setLoading(true);
+        CFCommunity.getLatest(getContext(), pageLatest, (success, topics) -> {
+            setLoading(false);
+            if (!success) return;
+            showLatest(topics);
+        });
+    }
+
+    private void showLatest(ArrayList<Topic> topics) {
+        if (!isVisible()) return;
+
+        if (topics == null) {
+            recycler.setAdapter(adapterLatest);
+            return;
+        }
+
+        if (pageLatest == 0) {
+            latest = topics;
+            adapterLatest = new TopicAdapter(getContext(), latest);
+            recycler.setLayoutManager(new LinearLayoutManager(getContext()));
+            recycler.setAdapter(adapterLatest);
+        } else {
+            int begin = latest.size();
+            latest.addAll(topics);
+            int end = latest.size();
+            adapterLatest.notifyItemRangeInserted(begin, end);
+        }
+        setLoading(false);
+    }
+
+    /*
+        Categories
+     */
+
+    private void refreshCategories() {
+        setLoading(true);
+        CFCommunity.getCategories(getContext(), (success, categories) -> {
+            setLoading(false);
+            if (!success) return;
+            FragmentCommunity.this.categories = categories;
+            updateView();
+        });
+    }
+
+    private void showCategories() {
+        if (!isVisible()) return;
+        recycler.setLayoutManager(new LinearLayoutManager(getContext()));
+        CategoryAdapter adapter = new CategoryAdapter(getContext(), categories);
+        recycler.setAdapter(adapter);
+        setLoading(false);
+    }
+
+    /*
+        Top
+     */
+
+    private void refreshTop() {
+        setLoading(true);
+        CFCommunity.getTop(getContext(), pageTop, (success, topics) -> {
+            setLoading(false);
+            if (!success) return;
+            showTop(topics);
+        });
+    }
+
+    private void showTop(ArrayList<Topic> topics) {
+        if (!isVisible()) return;
+
+        if (topics == null) {
+            recycler.setAdapter(adapterTop);
+            return;
+        }
+
+        if (pageTop == 0) {
+            tops = topics;
+            adapterTop = new TopicAdapter(getContext(), tops);
+            recycler.setLayoutManager(new LinearLayoutManager(getContext()));
+            recycler.setAdapter(adapterTop);
+        } else {
+            int begin = tops.size();
+            tops.addAll(topics);
+            int end = tops.size();
+            adapterTop.notifyItemRangeInserted(begin, end);
+        }
+        setLoading(false);
+    }
+
+}

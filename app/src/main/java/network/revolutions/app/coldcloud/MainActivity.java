@@ -145,7 +145,10 @@ public class MainActivity extends AppCompatActivity {
         } else if (item.getItemId() == R.id.nav_add_dns_record) {
             viewManager.setView(ViewManager.VIEW_ADD_DNS_RECORD, null);
             return true;
-        } else if (item.getItemId() == R.id.nav_cloudflare_status) {
+        }/* else if (item.getItemId() == R.id.nav_add_firewall_rule) {
+            viewManager.setView(ViewManager.VIEW_ADD_FIREWALL, null);
+            return true;
+        } */else if (item.getItemId() == R.id.nav_cloudflare_status) {
             viewManager.setView(ViewManager.VIEW_CLOUDFLARE_STATUS, null);
             return true;
         } else if (item.getItemId() == R.id.nav_blog) {

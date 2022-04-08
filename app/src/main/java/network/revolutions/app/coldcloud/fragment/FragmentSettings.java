@@ -8,7 +8,6 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -65,7 +64,7 @@ public class FragmentSettings extends FragmentCC  {
         container.removeAllViews();
         buildHeader();
         for (int cat : categories) {
-            View view = getLayoutInflater().inflate(R.layout.row_category, container, false);
+            View view = getLayoutInflater().inflate(R.layout.row_setting_category, container, false);
             ((TextView) view.findViewById(R.id.category_name)).setText(Parameter.getName(cat));
             ((ImageView) view.findViewById(R.id.category_icon)).setImageResource(Parameter.getIcon(cat));
 
@@ -103,7 +102,7 @@ public class FragmentSettings extends FragmentCC  {
 
 
     private void buildSwapZone() {
-        View view = getLayoutInflater().inflate(R.layout.row_category, container, false);
+        View view = getLayoutInflater().inflate(R.layout.row_setting_category, container, false);
         ((TextView) view.findViewById(R.id.category_name)).setText(getString(R.string.swap_zone));
         ((ImageView) view.findViewById(R.id.category_icon)).setImageResource(R.drawable.ic_swap);
 
