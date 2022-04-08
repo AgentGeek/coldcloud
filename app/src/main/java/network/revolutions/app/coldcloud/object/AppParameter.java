@@ -39,6 +39,16 @@ public class AppParameter {
         return context.getSharedPreferences(KEY, Context.MODE_PRIVATE).getInt(key, def);
     }
 
+    // String
+    public static void setString(Context context, String key, String value) {
+        SharedPreferences.Editor editor = context.getSharedPreferences(KEY, Context.MODE_PRIVATE).edit();
+        editor.putString(key, value);
+        editor.apply();
+    }
+    public static String getString(Context context, String key, String def) {
+        return context.getSharedPreferences(KEY, Context.MODE_PRIVATE).getString(key, def);
+    }
+
     /*
         Blog
      */
