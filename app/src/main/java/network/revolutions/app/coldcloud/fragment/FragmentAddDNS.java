@@ -5,7 +5,6 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.Spinner;
@@ -22,9 +21,10 @@ import org.json.JSONObject;
 
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.object.DNSRecord;
 import network.revolutions.app.coldcloud.ui.ViewManager;
 
-public class FragmentAddDNS extends FragmentCC implements AdapterView.OnItemSelectedListener {
+public class FragmentAddDNS extends FragmentCC {
 
     private static final int A = 0;
     private static final int AAAA = 1;
@@ -49,21 +49,14 @@ public class FragmentAddDNS extends FragmentCC implements AdapterView.OnItemSele
 
     private Spinner ttl;
     private Spinner type;
-    private Spinner tag;
+    private ArrayAdapter<CharSequence> adapterType;
     private ImageView proxy;
     private TextInputEditText content;
     private TextInputLayout contentLayout;
     private TextInputEditText name;
     private TextInputLayout nameLayout;
-    private TextInputEditText caDomain;
-    private TextInputLayout caDomainLayout;
-    private TextInputEditText certType;
-    private TextInputLayout certTypeLayout;
-    private TextInputEditText keyTag;
-    private TextInputLayout keyTagLayout;
-    private TextInputEditText algorithm;
-    private TextInputLayout algorithmLayout;
     private MaterialButton addBtn;
+    public DNSRecord record = null;
 
     private boolean proxied = true;
 
@@ -80,11 +73,10 @@ public class FragmentAddDNS extends FragmentCC implements AdapterView.OnItemSele
         View root = inflater.inflate(R.layout.fragment_add_dns, container, false);
 
         // spinner type
-        ArrayAdapter<CharSequence> adapterType = ArrayAdapter.createFromResource(getContext(), R.array.dns_records, android.R.layout.simple_spinner_item);
+        adapterType = ArrayAdapter.createFromResource(getContext(), R.array.dns_records, android.R.layout.simple_spinner_item);
         adapterType.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         type = root.findViewById(R.id.record_type);
         type.setAdapter(adapterType);
-        type.setOnItemSelectedListener(this);
 
         // spinner ttl
         ArrayAdapter<CharSequence> adapterTTL = ArrayAdapter.createFromResource(getContext(), R.array.ttl, android.R.layout.simple_spinner_item);
@@ -104,32 +96,27 @@ public class FragmentAddDNS extends FragmentCC implements AdapterView.OnItemSele
         addBtn = root.findViewById(R.id.record_add);
         addBtn.setOnClickListener(v -> createDNSRecord());
 
-        /* Other
-        ArrayAdapter<CharSequence> adapterTag = ArrayAdapter.createFromResource(getContext(), R.array.caa_tag, android.R.layout.simple_spinner_item);
-        adapterTTL.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        tag = root.findViewById(R.id.record_tag_spinner);
-        tag.setAdapter(adapterTag);
-
-        caDomain = root.findViewById(R.id.record_ca_domain);
-        caDomainLayout = root.findViewById(R.id.record_ca_domain_layout);
-        certType = root.findViewById(R.id.record_cert_type);
-        certTypeLayout = root.findViewById(R.id.record_cert_type_layout);
-        keyTag = root.findViewById(R.id.record_key_tag);
-        keyTagLayout = root.findViewById(R.id.record_key_tag_layout);
-        algorithm = root.findViewById(R.id.record_algorithm);
-        algorithmLayout = root.findViewById(R.id.record_algorithm_layout);*/
-
         return root;
     }
 
     @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) { }
+    public void onResume() {
+        super.onResume();
+        loadRecord();
+    }
 
-    @Override
-    public void onItemSelected(AdapterView<?> parent, View view, int position, long id) { updateView(position); }
-
-    @Override
-    public void onNothingSelected(AdapterView<?> parent) {}
+    private void loadRecord() {
+        name.setText(record == null ? "" : record.name);
+        content.setText(record == null ? "" : record.content);
+        type.setSelection(record == null ? 0 : adapterType.getPosition(record.type));
+        addBtn.setText(record == null ? R.string.add : R.string.edit);
+        ttl.setSelection(record == null ? 0 : getTTLPosition(record.ttl));
+        if (record != null) {
+            if (proxied != record.proxied) proxy.callOnClick();
+        } else if (!proxied) {
+            proxy.callOnClick();
+        }
+    }
 
     private void createDNSRecord() {
         if (!verify()) return;
@@ -151,21 +138,25 @@ public class FragmentAddDNS extends FragmentCC implements AdapterView.OnItemSele
         }
     }
 
-    private void send(JSONObject record) {
-        CFApi.addDNSRecords(getContext(), zone.zoneId, record, (success, body) -> {
+    private void send(JSONObject data) {
+        CFApi.JSONListener listener = (success, body) -> {
             Log.d("HERE", "onResult: "+ body.toString());
             setLoading(false);
             if (success) {
-                Toast.makeText(getContext(), R.string.dns_record_added, Toast.LENGTH_LONG).show();
+                Toast.makeText(getContext(), record == null ? R.string.dns_record_added : R.string.dns_record_edited, Toast.LENGTH_LONG).show();
             } else {
                 Toast.makeText(getContext(), "Error", Toast.LENGTH_LONG).show();
                 Log.d("HERE", "onResult: error: "+body.toString());
             }
-        });
+        };
+
+        if (record == null)
+            CFApi.addDNSRecords(getContext(), zone.zoneId, data, listener);
+        else
+            CFApi.editDNSRecord(requireContext(), zone.zoneId, data, record.recordId, listener);
     }
 
     private int getTTLValue() {
-        //Log.d("HERE", "getTTLValue: "+ ttl.getSelectedItem().toString());
         String value = ttl.getSelectedItem().toString().toLowerCase();
         if (value.equals("auto")) return 1;
 
@@ -181,6 +172,24 @@ public class FragmentAddDNS extends FragmentCC implements AdapterView.OnItemSele
         }
 
         return base;
+    }
+
+    private int getTTLPosition(int ttl) {
+        switch (ttl) {
+            case 1800: return 1; // 30m
+            case 3600: return 2; // 1h
+            case 7200: return 3; // 2h
+            case 10800: return 4; // 3h
+            case 14400: return 5; // 4h
+            case 18000: return 6; // 5h
+            case 21600: return 7; // 6h
+            case 28800: return 8; // 8h
+            case 43200: return 9; // 12h
+            case 57600: return 10; // 16h
+            case 72000: return 11; // 20h
+            case 86400: return 12; // 1d
+            case 1: default: return 0; // auto
+        }
     }
 
     private boolean verify() {
@@ -207,51 +216,5 @@ public class FragmentAddDNS extends FragmentCC implements AdapterView.OnItemSele
         }
 
         return exit;
-    }
-
-
-    private void updateView(int position) {
-        // reset the view first
-        resetView();
-
-        /*switch (position) {
-            case A:
-            case AAAA:
-            case CNAME:
-                ttl.setVisibility(View.VISIBLE);
-                proxy.setVisibility(View.VISIBLE);
-                contentLayout.setVisibility(View.VISIBLE);
-                return;
-
-            case CAA:
-                ttl.setVisibility(View.VISIBLE);
-                tag.setVisibility(View.VISIBLE);
-                caDomainLayout.setVisibility(View.VISIBLE);
-                return;
-
-            case CERT:
-                ttl.setVisibility(View.VISIBLE);
-                certTypeLayout.setVisibility(View.VISIBLE);
-                keyTagLayout.setVisibility(View.VISIBLE);
-                algorithmLayout.setVisibility(View.VISIBLE);
-                contentLayout.setVisibility(View.VISIBLE);
-                contentLayout.setHint(getString(R.string.certificate));
-                return;
-
-
-            default:
-                addBtn.setVisibility(View.GONE);
-                return;
-        }*/
-    }
-
-    private void resetView() {
-        // name + type are always visible
-        ttl.setVisibility(View.VISIBLE);
-        proxy.setVisibility(View.VISIBLE);
-        contentLayout.setVisibility(View.VISIBLE);
-        contentLayout.setHint(getString(R.string.content));
-
-        addBtn.setVisibility(View.VISIBLE);
     }
 }

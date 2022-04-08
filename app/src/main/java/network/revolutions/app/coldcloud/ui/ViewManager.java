@@ -28,6 +28,7 @@ import network.revolutions.app.coldcloud.fragment.FragmentWorld;
 import network.revolutions.app.coldcloud.fragment.FragmentZoneSelector;
 import network.revolutions.app.coldcloud.object.CFPost;
 import network.revolutions.app.coldcloud.object.CountryStat;
+import network.revolutions.app.coldcloud.object.DNSRecord;
 
 public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
@@ -114,6 +115,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
             case VIEW_ADD_DNS_RECORD:
                 fragmentAddDNS.setZone(zoneManager.selected);
                 activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
+                fragmentAddDNS.record = (DNSRecord) data;
                 return fragmentAddDNS;
 
             case VIEW_FIREWALL:

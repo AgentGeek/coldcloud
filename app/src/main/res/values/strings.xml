@@ -258,5 +258,16 @@
     <string name="delete">Delete</string>
     <string name="app_theme">App Theme</string>
     <string name="app_theme_description">Choose between different theme. Be aware some may be under development and may be glitchy</string>
+    <string name="add_firewall_rule">Add Firewall rule</string>
+    <string name="mode">Mode</string>
+    <string name="note">Note</string>
+    <string name="target">Target</string>
+    <string name="value">Value</string>
+    <string name="firewall_rule_added">Firewall Rule Added</string>
+    <string name="and">And</string>
+    <string name="or">Or</string>
+    <string name="expression">Expression</string>
+    <string name="edit">Edit</string>
+    <string name="dns_record_edited">DNS Record Edited</string>
 
 </resources>

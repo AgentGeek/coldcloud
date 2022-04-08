@@ -217,6 +217,23 @@ public class CFApi {
         requestQ.add(r);
     }
 
+    public static void editDNSRecord(Context context, String zoneId, JSONObject record, String recordId, JSONListener listener) {
+        final String url = String.format("%s/zones/%s/dns_records/%s", API_URL, zoneId, recordId);
+
+        CFRequest r = new CFRequest(Request.Method.PATCH, url, record, (result, body, error) -> {
+            try {
+                listener.onResult(body.getBoolean("success"), body);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, new JSONObject());
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
     public static void deleteDNSRecord(Context context, String zoneId, DNSRecord record, JSONListener listener) {
         final String url = String.format("%s/zones/%s/dns_records/%s", API_URL, zoneId, record.recordId);
 
@@ -300,6 +317,23 @@ public class CFApi {
                 e.printStackTrace();
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
                 listener.onResult(false, new ArrayList<>());
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    public static void addFirewallRule(Context context, String zoneId, JSONObject rule, JSONListener listener) {
+        final String url = String.format("%s/zones/%s/firewall/access_rules/rules", API_URL, zoneId);
+
+        CFRequest r = new CFRequest(Request.Method.POST, url, rule, (result, body, error) -> {
+            try {
+                listener.onResult(body.getBoolean("success"), body);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, new JSONObject());
             }
         });
 

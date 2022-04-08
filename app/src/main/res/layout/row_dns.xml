@@ -5,9 +5,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <!-- Background -->
+    <!-- Background Right -->
     <RelativeLayout
-        android:id="@+id/dns_background"
+        android:id="@+id/dns_background_right"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/cf_status_red">
@@ -29,6 +29,32 @@
             android:textStyle="bold"
             android:textSize="15sp"
             android:text="@string/delete"/>
+
+    </RelativeLayout>
+
+    <!-- Background Left -->
+    <RelativeLayout
+        android:id="@+id/dns_background_left"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/secondary">
+
+        <ImageView
+            android:id="@+id/dns_edit_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_centerVertical="true"
+            android:layout_margin="12dp"
+            android:src="@drawable/ic_edit" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toEndOf="@id/dns_edit_icon"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            android:text="@string/edit"/>
 
     </RelativeLayout>
 

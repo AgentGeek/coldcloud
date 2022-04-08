@@ -20,6 +20,7 @@ import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.adapter.DNSRecordAdapter;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.DNSRecord;
+import network.revolutions.app.coldcloud.ui.ViewManager;
 
 public class FragmentDNS extends FragmentCC {
 
@@ -33,7 +34,7 @@ public class FragmentDNS extends FragmentCC {
         View root = inflater.inflate(R.layout.fragment_dns, container, false);
         recycler = root.findViewById(R.id.recycler);
 
-        ItemTouchHelper.SimpleCallback simpleCallback = new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT) {
+        ItemTouchHelper.SimpleCallback simpleCallback = new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT|ItemTouchHelper.RIGHT) {
             @Override
             public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) {
                 return false;
@@ -41,12 +42,15 @@ public class FragmentDNS extends FragmentCC {
 
             @Override
             public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
-                setLoading(true);
                 int position = viewHolder.getAdapterPosition();
 
-                Log.d("HERE", "onSwiped: direction " + direction);
-                Log.d("HERE", "onSwiped: position " + position);
-                deleteDNSRecord(position);
+                Log.d("DNS_SWIPE", "onSwiped: direction " + direction);
+                Log.d("DNS_SWIPE", "onSwiped: position " + position);
+                if (direction == ItemTouchHelper.LEFT) {
+                    deleteDNSRecord(position);
+                } else if (direction == ItemTouchHelper.RIGHT) {
+                    editDNSRecord(position);
+                }
             }
 
             @Override
@@ -59,6 +63,7 @@ public class FragmentDNS extends FragmentCC {
 
             @Override
             public void onChildDrawOver(Canvas c, RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive) {
+                updateBackground(viewHolder, dX);
                 final View foregroundView = ((DNSRecordAdapter.ViewHolder) viewHolder).foreground;
                 getDefaultUIUtil().onDrawOver(c, recyclerView, foregroundView, dX, dY, actionState, isCurrentlyActive);
             }
@@ -71,6 +76,7 @@ public class FragmentDNS extends FragmentCC {
 
             @Override
             public void onChildDraw(Canvas c, RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive) {
+                updateBackground(viewHolder, dX);
                 final View foregroundView = ((DNSRecordAdapter.ViewHolder) viewHolder).foreground;
                 getDefaultUIUtil().onDraw(c, recyclerView, foregroundView, dX, dY, actionState, isCurrentlyActive);
             }
@@ -78,6 +84,11 @@ public class FragmentDNS extends FragmentCC {
             @Override
             public int convertToAbsoluteDirection(int flags, int layoutDirection) {
                 return super.convertToAbsoluteDirection(flags, layoutDirection);
+            }
+
+            private void updateBackground(RecyclerView.ViewHolder viewHolder, float dX) {
+                ((DNSRecordAdapter.ViewHolder) viewHolder).backgroundRight.setVisibility(dX < 0 ? View.VISIBLE : View.GONE);
+                ((DNSRecordAdapter.ViewHolder) viewHolder).backgroundLeft.setVisibility(dX > 0 ? View.VISIBLE : View.GONE);
             }
 
         };
@@ -88,7 +99,13 @@ public class FragmentDNS extends FragmentCC {
         return root;
     }
 
+    private void editDNSRecord(int position) {
+        DNSRecord record = records.get(position);
+        setView(ViewManager.VIEW_ADD_DNS_RECORD, record);
+    }
+
     private void deleteDNSRecord(int position) {
+        setLoading(true);
         DNSRecord record = records.get(position);
 
         CFApi.deleteDNSRecord(getContext(), zone.zoneId, record, (success, body) -> {
