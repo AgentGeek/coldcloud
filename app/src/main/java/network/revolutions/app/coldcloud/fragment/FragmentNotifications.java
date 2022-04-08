@@ -18,12 +18,20 @@ import network.revolutions.app.coldcloud.object.User;
 import network.revolutions.app.coldcloud.adapter.DNSRecordAdapter;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Notification;
+import network.revolutions.app.coldcloud.ui.ViewManager;
 
 public class FragmentNotifications extends FragmentCC {
 
     private RecyclerView recycler;
     private LinearLayout emptyContainer;
     private DNSRecordAdapter adapter;
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        this.enableBackView = true;
+        this.lastView = ViewManager.VIEW_SETTINGS;
+    }
 
     @Nullable
     @Override

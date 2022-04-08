@@ -70,8 +70,8 @@ public class FragmentSettings extends FragmentCC  {
             ((ImageView) view.findViewById(R.id.category_icon)).setImageResource(Parameter.getIcon(cat));
 
             view.setOnClickListener(v -> {
-                if (cat == Parameter.FIREWALL) {
-                    Toast.makeText(getActivity(), getString(R.string.setting_not_available), Toast.LENGTH_SHORT).show();
+                if (cat == Parameter.NOTIFICATIONS) {
+                    setView(ViewManager.VIEW_NOTIFICATION, null);
                     return;
                 }
 

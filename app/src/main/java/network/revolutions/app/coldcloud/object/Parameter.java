@@ -53,10 +53,10 @@ public class Parameter {
     public static final int SSL_TLS = 1;
     public static final int CERTIFICATES = 2;
     public static final int NETWORK = 3;
-    public static final int FIREWALL = 4;
-    public static final int CACHING = 5;
-    public static final int SPEED = 6;
-    public static final int SCRAPE_SHIELD = 7;
+    public static final int CACHING = 4;
+    public static final int SPEED = 5;
+    public static final int SCRAPE_SHIELD = 6;
+    public static final int NOTIFICATIONS = 7;
     public static final int APP = 99;
 
     public static ArrayList<Integer> getCategories() {
@@ -65,10 +65,10 @@ public class Parameter {
             add(SSL_TLS);
             add(CERTIFICATES);
             add(NETWORK);
-            add(FIREWALL);
             add(CACHING);
             add(SPEED);
             add(SCRAPE_SHIELD);
+            add(NOTIFICATIONS);
             add(APP);
         }};
     }
@@ -79,10 +79,10 @@ public class Parameter {
             case SSL_TLS: return R.string.ssl_tls;
             case CERTIFICATES: return R.string.certificates;
             case NETWORK: return R.string.network;
-            case FIREWALL: return R.string.firewall;
             case CACHING: return R.string.caching;
             case SPEED:  return R.string.speed;
             case SCRAPE_SHIELD: return R.string.scrape_shield;
+            case NOTIFICATIONS: return R.string.notifications;
             case APP: return R.string.coldcloud;
             default: return R.string.question;
         }
@@ -94,10 +94,10 @@ public class Parameter {
             case SSL_TLS: return R.drawable.ic_lock;
             case CERTIFICATES: return R.drawable.ic_certificate;
             case NETWORK: return R.drawable.ic_network;
-            case FIREWALL: return R.drawable.ic_firewall;
             case CACHING: return R.drawable.ic_cache;
             case SPEED: return R.drawable.ic_speed;
             case SCRAPE_SHIELD: return R.drawable.ic_scrape_shield;
+            case NOTIFICATIONS: return R.drawable.ic_bell;
             case APP: return R.drawable.ic_cog;
             default: return R.string.question;
         }
