@@ -27,7 +27,7 @@
         <item name="hintTextColor">@color/white</item>
         <item name="endIconTint">@color/white</item>
         <item name="colorControlActivated">@color/white</item>
-
+        <item name="boxStrokeErrorColor">@color/error</item>
     </style>
 
     <!-- Tabs -->
