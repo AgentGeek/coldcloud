@@ -4,12 +4,14 @@ import android.app.Application;
 import android.content.Intent;
 import android.util.Log;
 
+import network.revolutions.app.coldcloud.work.ImageManager;
+
 public class ColdCloud extends Application {
 
     @Override
     public void onCreate() {
         super.onCreate();
-
+        ImageManager.verify(this);
         //Thread.setDefaultUncaughtExceptionHandler((thread, e) -> handleUncaughtException (thread, e));
     }
 
