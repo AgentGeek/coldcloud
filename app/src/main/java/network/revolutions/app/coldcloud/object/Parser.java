@@ -12,6 +12,8 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.TimeZone;
 
+import network.revolutions.app.coldcloud.network.CFCommunity;
+
 public class Parser {
 
     public static final int BYTE = 0;
@@ -127,4 +129,21 @@ public class Parser {
         }
     }
 
+    public static ArrayList<String> parseUserAvatar(JSONArray posters, JSONArray users) throws JSONException {
+        ArrayList<String> done = new ArrayList<>();
+        for (int i = 0; i < posters.length(); i++) {
+            int userId = posters.getJSONObject(i).getInt("user_id");
+
+            for (int j = 0; j < users.length(); j++) {
+                if (users.getJSONObject(j).getInt("id") == userId) {
+                    String avatar = users.getJSONObject(j).getString("avatar_template");
+                    avatar = avatar.replace("{size}", "45");
+                    if (avatar.startsWith("/")) avatar = CFCommunity.BASE_URL + avatar;
+                    done.add(avatar);
+                    break;
+                }
+            }
+        }
+        return done;
+    }
 }

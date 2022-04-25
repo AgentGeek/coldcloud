@@ -1,7 +1,6 @@
 package network.revolutions.app.coldcloud.fragment;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,14 +18,19 @@ import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.adapter.CategoryAdapter;
 import network.revolutions.app.coldcloud.adapter.TopicAdapter;
 import network.revolutions.app.coldcloud.network.CFCommunity;
-import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.object.Category;
 import network.revolutions.app.coldcloud.object.Topic;
+import network.revolutions.app.coldcloud.ui.ViewManager;
 
-public class FragmentCommunity extends FragmentCC {
+public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicListener {
 
     private RecyclerView recycler;
     private TabLayout tabs;
+    private int actualView = LATEST;
+
+    private static final int LATEST = 0;
+    private static final int CATEGORIES = 1;
+    private static final int TOP = 2;
 
     // data
     int pageLatest = 0;
@@ -62,7 +66,10 @@ public class FragmentCommunity extends FragmentCC {
 
         tabs = root.findViewById(R.id.tabs_community);
         tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-            @Override public void onTabSelected(TabLayout.Tab tab) { updateView(); }
+            @Override public void onTabSelected(TabLayout.Tab tab) {
+                actualView = tabs.getSelectedTabPosition();
+                updateView();
+            }
             @Override public void onTabUnselected(TabLayout.Tab tab) {}
             @Override public void onTabReselected(TabLayout.Tab tab) {}
         });
@@ -75,21 +82,34 @@ public class FragmentCommunity extends FragmentCC {
         updateView();
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        TabLayout.Tab tab = tabs.getTabAt(actualView);
+        if (tab != null) tab.select();
+        updateView();
+    }
+
+    @Override
+    public void onTopicSelected(Topic topic) {
+        setView(ViewManager.VIEW_COMMUNITY_TOPIC, topic);
+    }
+
     private void updateView() {
         if (categories == null) {
             refreshCategories();
             return;
         }
 
-        if (tabs.getSelectedTabPosition() == 0) {
+        if (actualView == LATEST) {
             if (latest == null) {
                 refreshLatest();
                 return;
             }
             showLatest(null);
-        } else if (tabs.getSelectedTabPosition() == 1) {
+        } else if (actualView == CATEGORIES) {
             showCategories();
-        } else if (tabs.getSelectedTabPosition() == 2) {
+        } else if (actualView == TOP) {
             if (tops == null) {
                 refreshTop();
                 return;
@@ -115,6 +135,7 @@ public class FragmentCommunity extends FragmentCC {
         if (!isVisible()) return;
 
         if (topics == null) {
+            recycler.setLayoutManager(new LinearLayoutManager(getContext()));
             recycler.setAdapter(adapterLatest);
             return;
         }
@@ -122,6 +143,7 @@ public class FragmentCommunity extends FragmentCC {
         if (pageLatest == 0) {
             latest = topics;
             adapterLatest = new TopicAdapter(getContext(), latest);
+            adapterLatest.setListener(this);
             recycler.setLayoutManager(new LinearLayoutManager(getContext()));
             recycler.setAdapter(adapterLatest);
         } else {
@@ -172,6 +194,7 @@ public class FragmentCommunity extends FragmentCC {
         if (!isVisible()) return;
 
         if (topics == null) {
+            recycler.setLayoutManager(new LinearLayoutManager(getContext()));
             recycler.setAdapter(adapterTop);
             return;
         }
@@ -179,6 +202,7 @@ public class FragmentCommunity extends FragmentCC {
         if (pageTop == 0) {
             tops = topics;
             adapterTop = new TopicAdapter(getContext(), tops);
+            adapterTop.setListener(this);
             recycler.setLayoutManager(new LinearLayoutManager(getContext()));
             recycler.setAdapter(adapterTop);
         } else {
