@@ -25,6 +25,7 @@ public class CFRequest extends JsonObjectRequest {
     private final Listener listener;
     public String apikey = "";
     public String email = "";
+    public HashMap<String, String> addedHeader = new HashMap<>();
 
     public interface Listener {
         void onResult(boolean result, JSONObject body, @Nullable Exception error);
@@ -100,6 +101,7 @@ public class CFRequest extends JsonObjectRequest {
         Map<String, String>  headers = new HashMap<>();
         headers.put("User-Agent", "ColdCloud/O.1.1-beta1");
         headers.put("Content-Type", "application/json");
+        headers.putAll(addedHeader);
 
         if (!apikey.isEmpty()) headers.put("X-Auth-Key", apikey);
         if (!email.isEmpty()) headers.put("X-Auth-Email", email);
