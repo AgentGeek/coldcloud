@@ -91,6 +91,7 @@ public class FragmentCloudflareStatus extends FragmentCC {
     }
 
     private void showStatus() {
+        if (!isVisible()) return;
         recycler.setLayoutManager(new LinearLayoutManager(getContext()));
         CFStatusAdapter statusAdapter = new CFStatusAdapter(getContext(), statusList);
         statusAdapter.drawGreenHeader = drawGreenHeader;
@@ -99,6 +100,7 @@ public class FragmentCloudflareStatus extends FragmentCC {
     }
 
     private void showIncidents() {
+        if (!isVisible()) return;
         recycler.setLayoutManager(new LinearLayoutManager(getContext()));
         IncidentAdapter incidentAdapter = new IncidentAdapter(getContext(), incidentsList);
         recycler.setAdapter(incidentAdapter);
