@@ -59,6 +59,7 @@ public class Zone {
         if (paused) return R.drawable.ic_status_pause;
         else if (status.equals("active")) return R.drawable.ic_status_ok;
         else if (status.equals("pending")) return R.drawable.ic_status_pending;
+        else if (status.equals("moved")) return R.drawable.ic_status_moved;
 
         Log.d("HERE", "getStatusIcon: "+status);
 
