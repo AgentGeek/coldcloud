@@ -158,4 +158,24 @@ public class CFCommunity {
         return arg.toString();
     }
 
+    /*
+        Search
+
+    public static void search(Context context, String search, TopicListener listener) {
+        @SuppressLint("DefaultLocale") final String url = String.format("%s/search?q=%s&page=1", BASE_URL, search);
+
+        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+            try {
+                ArrayList<Topic> topics = Topic.parse(body.getJSONArray("topics"), body.getJSONArray("users"), context);
+                listener.onResult(true, topics);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false, new ArrayList<>());
+            }
+        });
+        r.addedHeader.put("Accept", "application/json");
+        requestQ.add(r);
+    }
+     */
 }
