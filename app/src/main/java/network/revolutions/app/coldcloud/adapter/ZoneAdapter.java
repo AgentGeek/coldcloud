@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -85,6 +86,7 @@ public class ZoneAdapter extends RecyclerView.Adapter<ZoneAdapter.ViewHolder> {
             name.setText(zone.name);
             plan.setText(zone.plan);
             status.setImageResource(zone.getStatusIcon());
+            status.setOnClickListener(view -> Toast.makeText(context, zone.status, Toast.LENGTH_SHORT).show());
             //buildNameServers(zone.nameServers);
         }
 
