@@ -27,6 +27,7 @@ import network.revolutions.app.coldcloud.object.FirewallRule;
 import network.revolutions.app.coldcloud.object.Mode;
 import network.revolutions.app.coldcloud.object.Notification;
 import network.revolutions.app.coldcloud.object.OriginCertificate;
+import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Topic;
 import network.revolutions.app.coldcloud.object.User;
 import network.revolutions.app.coldcloud.object.Zone;
@@ -43,6 +44,7 @@ public class CFCommunity {
 
     public interface TopicListener { void onResult(boolean success, ArrayList<Topic> topics); }
     public interface CategoryListener { void onResult(boolean success, ArrayList<Category> categories); }
+    public interface ResultListener { void onResult(boolean success); }
 
     /*
         Core
@@ -63,7 +65,7 @@ public class CFCommunity {
 
         CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
             try {
-                ArrayList<Topic> topics = Topic.parse(body.getJSONObject("topic_list").getJSONArray("topics"), context);
+                ArrayList<Topic> topics = Topic.parse(body.getJSONObject("topic_list").getJSONArray("topics"), body.getJSONArray("users"), context);
                 listener.onResult(true, topics);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -79,7 +81,7 @@ public class CFCommunity {
 
         CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
             try {
-                ArrayList<Topic> topics = Topic.parse(body.getJSONObject("topic_list").getJSONArray("topics"), context);
+                ArrayList<Topic> topics = Topic.parse(body.getJSONObject("topic_list").getJSONArray("topics"), body.getJSONArray("users"), context);
                 listener.onResult(true, topics);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -104,6 +106,56 @@ public class CFCommunity {
             }
         });
         requestQ.add(r);
+    }
+
+    @SuppressLint("DefaultLocale")
+    public static void getContent(Context context, Topic topic, ResultListener listener) {
+        final String url = String.format("%s/t/%d.json?track_visit=false", BASE_URL, topic.id);
+
+        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+            try {
+                topic.streams = Parser.parseIntList(body.getJSONObject("post_stream").getJSONArray("stream"));
+                topic.posts = Topic.Post.parse(body.getJSONObject("post_stream").getJSONArray("posts"));
+                if (body.has("accepted_answer") && !body.isNull("accepted_answer")) topic.solution = body.getJSONObject("accepted_answer").getInt("post_number");
+                listener.onResult(true);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false);
+            }
+        });
+        requestQ.add(r);
+    }
+
+    @SuppressLint("DefaultLocale")
+    public static void getNextContent(Context context, Topic topic, ResultListener listener) {
+        final String url = String.format("%s/t/%d/posts.json?%s", BASE_URL, topic.id, createUrlArgument(topic));
+        Log.d("HERE", "getNextContent: "+url);
+
+        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+            try {
+                topic.posts.addAll(Topic.Post.parse(body.getJSONObject("post_stream").getJSONArray("posts")));
+                listener.onResult(true);
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onResult(false);
+            }
+        });
+        requestQ.add(r);
+    }
+
+    private static String createUrlArgument(Topic topic) {
+        StringBuilder arg = new StringBuilder();
+        int step = topic.posts.size();
+        while (step < topic.streams.size()) {
+            arg.append("post_ids[]=").append(topic.streams.get(step));
+            arg.append("&");
+            step++;
+            if (step > topic.posts.size()+10) break;
+        }
+        arg.delete(arg.length()-1, arg.length());
+        return arg.toString();
     }
 
 }

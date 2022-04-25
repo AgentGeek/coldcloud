@@ -274,5 +274,9 @@
     <string name="categories">Categories</string>
     <string name="top">Top</string>
     <string name="community_first_run">Community: First run may take a moment</string>
+    <string name="search">Search</string>
+    <string name="post_pinned">Post Pinned</string>
+    <string name="post_closed">Post Closed</string>
+    <string name="solution">Solution</string>
 
 </resources>
