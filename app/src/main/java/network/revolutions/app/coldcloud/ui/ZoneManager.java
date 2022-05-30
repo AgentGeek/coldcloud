@@ -6,10 +6,12 @@ import androidx.annotation.Nullable;
 
 import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.Zone;
 
 public class ZoneManager {
 
+    private final static String TAG = "ZoneManager";
     private final MainActivity activity;
     public Zone selected = null;
 
@@ -39,6 +41,7 @@ public class ZoneManager {
     }
 
     public void setZone(Zone zone) {
+        Logger.info(TAG, "Set Zone: "+zone.zoneId);
         selected = zone;
         updateLabel();
         activity.bottomNav.setSelectedItemId(R.id.nav_dashboard);

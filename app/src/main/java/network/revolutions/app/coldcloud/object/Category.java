@@ -18,6 +18,7 @@ import network.revolutions.app.coldcloud.R;
 
 public class Category {
 
+    private static final String TAG = "CFCategory";
     public int id;
     public String name;
     public String color;
@@ -71,6 +72,7 @@ public class Category {
 
             try {
                 if (!toastFirstRun) {
+                    Logger.info(TAG, "First run");
                     Toast.makeText(context, R.string.community_first_run, Toast.LENGTH_SHORT).show();
                     toastFirstRun = true;
                 }
@@ -79,15 +81,15 @@ public class Category {
                 HttpURLConnection connection = (HttpURLConnection) url.openConnection();
                 connection.setInstanceFollowRedirects(false);
                 URL secondURL = new URL(connection.getHeaderField("location"));
-                Log.d("HERE", "refreshCategories: category: " + secondURL);
+                Logger.info(TAG, "Category: "+secondURL);
                 String[] paths = secondURL.toString().split("/");
-                Log.d("HERE", "updateSubCategories: "+paths[paths.length-2]);
+                Logger.info(TAG, "UpdateSubCategory: "+paths[paths.length-2]);
 
                 AppParameter.setString(context, String.format("subcategory_%d", id), paths[paths.length-2].replace("-", " "));
                 AppParameter.setString(context, String.format("subcategory_%d_color", id), color);
                 done.add(new SubCategory(id, paths[paths.length-2], color));
             } catch (Exception e) {
-                e.printStackTrace();
+                Logger.error(e);
             }
         }
         return done;
@@ -107,40 +109,3 @@ public class Category {
     }
 
 }
-
- /*{
-         "text_color": "FFFFFF",
-         "slug": "security",
-         "topic_count": 11054,
-         "post_count": 68722,
-         "topic_url": "/t/about-the-security-category/16",
-         "read_restricted": false,
-         "permission": null,
-         "notification_level": 1,
-         "topic_template": "**Why Wait**\nDon't wait for an answer, find it fast! Search for `#CommunityTip error`:\n  Example: `#CommunityTip 521`\n\n**Test Before You Post**\nUnsure of the issue? Test before posting using the Cloudflare Diagnostic Center: https://www.cloudflare.com/diagnostic-center/",
-         "has_children": true,
-         "sort_order": "",
-         "sort_ascending": null,
-         "show_subcategory_list": false,
-         "num_featured_topics": 3,
-         "default_view": "latest",
-         "subcategory_list_style": "rows_with_featured_topics",
-         "default_top_period": "all",
-         "default_list_filter": "all",
-         "minimum_required_tags": 0,
-         "navigate_to_first_post_after_read": false,
-         "topics_day": 3,
-         "topics_week": 30,
-         "topics_month": 165,
-         "topics_year": 4029,
-         "topics_all_time": 12640,
-         "subcategory_ids": [
-         48,
-         51,
-         58,
-         65
-         ],
-         "uploaded_logo": null,
-         "uploaded_background": null
-         },
-*/

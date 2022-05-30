@@ -8,6 +8,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -18,10 +19,15 @@ import android.widget.Toast;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import java.util.Calendar;
+
 import network.revolutions.app.coldcloud.activity.LoginActivity;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflarePost;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflareStatus;
+import network.revolutions.app.coldcloud.fragment.FragmentCommunity;
+import network.revolutions.app.coldcloud.fragment.FragmentTopic;
 import network.revolutions.app.coldcloud.object.AppParameter;
+import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.NotificationManager;
 import network.revolutions.app.coldcloud.object.User;
 import network.revolutions.app.coldcloud.object.Zone;
@@ -48,6 +54,8 @@ public class MainActivity extends AppCompatActivity {
         setTheme(AppParamTheme.getTheme(AppParameter.getInt(this, AppParameter.THEME, 0)));
         setContentView(R.layout.activity_main);
 
+        Log.d("HERE", "onCreate: "+ Calendar.getInstance().getTime().toString());
+
         NotificationManager.verifyChannel(this);
         start();
 
@@ -56,6 +64,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void start() {
         if (!User.isConnected(this)) {
+            Logger.info("User not connected, show LoginActivity");
             Intent login = new Intent(this, LoginActivity.class);
             startActivity(login);
             return;
@@ -75,7 +84,10 @@ public class MainActivity extends AppCompatActivity {
         // load last zone if enable
         if (AppParameter.getBoolean(this, AppParameter.REMEMBER_ZONE, false)) {
             Zone last = AppParameter.getLastZone(this);
-            if (last == null) Toast.makeText(this, R.string.enable_load_last_zone, Toast.LENGTH_LONG).show();
+            if (last == null) {
+                Logger.info("Enable to load remembered Zone, load null");
+                Toast.makeText(this, R.string.enable_load_last_zone, Toast.LENGTH_LONG).show();
+            }
             zoneManager.selected = last;
         }
 
@@ -97,6 +109,7 @@ public class MainActivity extends AppCompatActivity {
         if (view.isEmpty()) return false;
 
         if (view.equals(ViewManager.VIEW_CLOUDFLARE_POST)) {
+            Logger.info("Load Cloudflare post: "+extras.getString("post-url"));
             viewManager.actualView = homeView;
             viewManager.setView(ViewManager.VIEW_CLOUDFLARE_POST, extras.getString("post-url"));
             return true;
@@ -160,8 +173,11 @@ public class MainActivity extends AppCompatActivity {
             logout();
             return true;
         } else if (item.getItemId() == R.id.show_on_web) {
-            if (!viewManager.actualView.equals(ViewManager.VIEW_CLOUDFLARE_POST)) return false;
-            ((FragmentCloudflarePost) viewManager.actualFragment).showOnWeb();
+            if (viewManager.actualView.equals(ViewManager.VIEW_CLOUDFLARE_POST)) ((FragmentCloudflarePost) viewManager.actualFragment).showOnWeb();
+            if (viewManager.actualView.equals(ViewManager.VIEW_COMMUNITY_TOPIC)) ((FragmentTopic) viewManager.actualFragment).showOnWeb();
+            return true;
+        } else if (item.getItemId() == R.id.search_topic) {
+            if (viewManager.actualView.equals(ViewManager.VIEW_COMMUNITY)) ((FragmentCommunity) viewManager.actualFragment).openSearch();
             return true;
         }
         return false;

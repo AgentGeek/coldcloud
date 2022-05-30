@@ -10,6 +10,8 @@ import network.revolutions.app.coldcloud.R;
 
 public class ContentType {
 
+    private static final String TAG = "ContentType";
+
     public int bytes;
     public int requests;
     public String key;
@@ -43,7 +45,7 @@ public class ContentType {
             case "unknown":
             case "empty":
             default:
-                Log.d("HERE", "getColor: content: "+key);
+                Logger.warning(TAG, "Content ??? -> "+key);
                 return context.getColor(R.color.divider);
         }
     }

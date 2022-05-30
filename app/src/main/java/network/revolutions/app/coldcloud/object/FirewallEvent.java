@@ -10,6 +10,8 @@ import network.revolutions.app.coldcloud.R;
 
 public class FirewallEvent {
 
+    private static final String TAG = "FirewallEvent";
+
     public String action;
     public String date;
 
@@ -73,7 +75,9 @@ public class FirewallEvent {
             case CLIENT_AGENT: return clientAgent;
             case ACTION: return action;
             case DATE: return date;
-            default: return "??";
+            default:
+                Logger.warning(TAG, "Param ?? -> "+key);
+                return "??";
         }
     }
 
@@ -108,7 +112,9 @@ public class FirewallEvent {
             case CLIENT_AGENT: return R.string.agent;
             case ACTION: return R.string.action;
             case DATE: return R.string.date;
-            default: return R.string.question;
+            default:
+                Logger.warning(TAG, "ParamTitle ?? -> "+key);
+                return R.string.question;
         }
     }
 }

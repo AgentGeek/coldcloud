@@ -7,6 +7,7 @@ import java.util.ArrayList;
 
 import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.object.Logger;
 
 public class HistoryManager {
 
@@ -14,6 +15,7 @@ public class HistoryManager {
     private ViewManager viewManager;
     private boolean nextBackExit = false;
 
+    private static final String TAG = "HistoryManager";
     public static int MAX = 7;
 
     public HistoryManager(ViewManager viewManager) {
@@ -21,6 +23,7 @@ public class HistoryManager {
     }
 
     public void push(History history) {
+        Logger.info(TAG, "Push last view: "+history.view);
         if (histories.size() == 0) {
             histories.add(history);
             nextBackExit = false;
@@ -29,7 +32,7 @@ public class HistoryManager {
 
         // check if view is equal
         if (histories.get(histories.size()-1).view.equals(history.view)) {
-            Log.d("HISTORY", "push: pushing the same view, not pushed");
+            Logger.info(TAG, "Pushing the same view, not pushed");
             return;
         }
 
@@ -45,6 +48,7 @@ public class HistoryManager {
                 Toast.makeText(activity, R.string.back_for_exit, Toast.LENGTH_SHORT).show();
                 nextBackExit = true;
             } else {
+                Logger.info(TAG, "Leave activity from double back");
                 activity.finish();
             }
             return;

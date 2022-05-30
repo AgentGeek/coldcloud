@@ -14,6 +14,8 @@ import network.revolutions.app.coldcloud.R;
 
 public class Zone {
 
+    private static final String TAG = "Zone";
+
     public String zoneId;
     public String name;
     public String plan;
@@ -85,6 +87,8 @@ public class Zone {
         if (asked.equals(PLAN_PRO)) return R.string.plan_pro_required;
         if (asked.equals(PLAN_BUSINESS)) return R.string.plan_business_required;
         if (asked.equals(PLAN_ENTERPRISE)) return R.string.plan_enterprise_required;
+
+        Logger.warning(TAG, "Required plan ?? -> "+asked);
         return R.string.internal_error;
     }
 

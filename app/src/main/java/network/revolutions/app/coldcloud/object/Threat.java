@@ -6,6 +6,8 @@ import network.revolutions.app.coldcloud.R;
 
 public class Threat {
 
+    private static final String TAG = "Threat";
+
     public String key;
     public int count = 0;
 
@@ -33,7 +35,9 @@ public class Threat {
             case "macro.chl.jschlNew": return context.getString(R.string.challenged_threat);
             case "macro.chl.jschlErr": return context.getString(R.string.bot_request);
             case "user.chl.captchaNew": return context.getString(R.string.new_captcha_user);
-            default: return context.getString(R.string.unknown);
+            default:
+                Logger.warning(TAG, "Label ?? -> "+key);
+                return context.getString(R.string.unknown);
         }
     }
 
@@ -54,7 +58,9 @@ public class Threat {
             case "macro.chl.jschlNew": return context.getColor(R.color.threat_challenged_threat);
             case "macro.chl.jschlErr": return context.getColor(R.color.threat_bot_request);
             case "user.chl.captchaNew": return context.getColor(R.color.threat_new_captcha_user);
-            default: return context.getColor(R.color.threat_unknown);
+            default:
+                Logger.warning(TAG, "Color ?? -> "+key);
+                return context.getColor(R.color.threat_unknown);
         }
     }
 }

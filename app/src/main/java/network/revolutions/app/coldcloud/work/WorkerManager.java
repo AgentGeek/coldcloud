@@ -9,13 +9,16 @@ import androidx.work.WorkManager;
 import java.util.concurrent.TimeUnit;
 
 import network.revolutions.app.coldcloud.object.AppParameter;
+import network.revolutions.app.coldcloud.object.Logger;
 
 public class WorkerManager {
 
+    private static final String TAG = "WorkerManager";
     private static final String BLOG = "BLOG";
     private static final String STATS = "STATS";
 
     public static void init(Context context) {
+        Logger.info(TAG, "Starting ...");
         WorkManager manager = WorkManager.getInstance(context);
 
         // blog work

@@ -7,8 +7,11 @@ import android.widget.ImageView;
 
 import java.io.InputStream;
 
+import network.revolutions.app.coldcloud.object.Logger;
+
 public class DownloadImageWork extends AsyncTask<String, Void, Bitmap> {
 
+    private static final String TAG = "DownloadImageWork";
     private final ImageView imageView;
 
     public DownloadImageWork(ImageView imageView) {
@@ -20,11 +23,11 @@ public class DownloadImageWork extends AsyncTask<String, Void, Bitmap> {
         if (url.isEmpty()) return null;
         Bitmap bitmap = null;
         try {
+            Logger.info(TAG, "Downloading: "+url);
             InputStream in = new java.net.URL(url).openStream();
             bitmap = BitmapFactory.decodeStream(in);
         } catch (Exception e) {
-            //Log.e("Error", e.getMessage());
-            e.printStackTrace();
+            Logger.error(e);
         }
         return bitmap;
     }

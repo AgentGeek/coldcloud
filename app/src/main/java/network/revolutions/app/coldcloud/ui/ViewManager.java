@@ -25,20 +25,25 @@ import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
 import network.revolutions.app.coldcloud.fragment.FragmentFirewall;
 import network.revolutions.app.coldcloud.fragment.FragmentNotifications;
 import network.revolutions.app.coldcloud.fragment.FragmentSettings;
+import network.revolutions.app.coldcloud.fragment.FragmentTopic;
 import network.revolutions.app.coldcloud.fragment.FragmentWorld;
 import network.revolutions.app.coldcloud.fragment.FragmentZoneSelector;
 import network.revolutions.app.coldcloud.object.CFPost;
 import network.revolutions.app.coldcloud.object.CountryStat;
 import network.revolutions.app.coldcloud.object.DNSRecord;
+import network.revolutions.app.coldcloud.object.Logger;
+import network.revolutions.app.coldcloud.object.Topic;
 
 public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
+    private static final String TAG = "ViewManager";
     public static final String VIEW_DASHBOARD = "dashboard";
     public static final String VIEW_SETTINGS = "settings";
     public static final String VIEW_DNS = "dns";
     public static final String VIEW_ADD_DNS_RECORD = "add-dns-record";
     public static final String VIEW_FIREWALL = "firewall";
     public static final String VIEW_COMMUNITY = "community";
+    public static final String VIEW_COMMUNITY_TOPIC = "community-topic";
     public static final String VIEW_ZONE_SELECTOR = "zone-selector";
     public static final String VIEW_CLOUDFLARE_STATUS = "cloudflare-status";
     public static final String VIEW_CLOUDFLARE_BLOG = "cloudflare-blog";
@@ -58,6 +63,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     private FragmentWorld fragmentWorld = new FragmentWorld();
     private FragmentFirewall fragmentFirewall = new FragmentFirewall();
     private FragmentCommunity fragmentCommunity = new FragmentCommunity();
+    private FragmentTopic fragmentTopic = new FragmentTopic();
     private FragmentSettings fragmentSettings = new FragmentSettings();
     private FragmentDashboard fragmentDashboard = new FragmentDashboard();
     private FragmentZoneSelector zoneSelector = new FragmentZoneSelector();
@@ -79,6 +85,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     }
 
     public void setView(String view, @Nullable Object data, boolean addToHistory) {
+        Logger.info(TAG, "Change view: "+view);
         zoneManager.updateLabel();
         FragmentManager fragmentManager = activity.getSupportFragmentManager();
 
@@ -128,7 +135,15 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
             case VIEW_COMMUNITY:
                 setBottomNavSelection(R.id.nav_community);
+                activity.setTitle(R.string.community);
+                activity.setToolbarIcon(-1, null);
                 return fragmentCommunity;
+
+            case VIEW_COMMUNITY_TOPIC:
+                fragmentTopic.topic = (Topic) data;
+                if (data != null) activity.setTitle(((Topic) data).title);
+                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
+                return fragmentTopic;
 
             case VIEW_SETTINGS:
                 fragmentSettings.setZone(zoneManager.selected);
@@ -228,7 +243,11 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
                 inflater.inflate(R.menu.cf_status, menu);
                 return true;
             case VIEW_CLOUDFLARE_POST:
+            case VIEW_COMMUNITY_TOPIC:
                 inflater.inflate(R.menu.cf_post, menu);
+                return true;
+            case VIEW_COMMUNITY:
+                inflater.inflate(R.menu.community, menu);
                 return true;
             case VIEW_CLOUDFLARE_BLOG:
                 return false;

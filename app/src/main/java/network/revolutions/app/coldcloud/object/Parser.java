@@ -1,6 +1,7 @@
 package network.revolutions.app.coldcloud.object;
 
 import android.annotation.SuppressLint;
+import android.os.Looper;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -124,7 +125,7 @@ public class Parser {
             calendar.setTime(parsed);
             return calendar;
         } catch (ParseException e) {
-            e.printStackTrace();
+            Logger.error(e);
             return Calendar.getInstance();
         }
     }

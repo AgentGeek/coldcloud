@@ -1,7 +1,6 @@
 package network.revolutions.app.coldcloud.network;
 
 import android.content.Context;
-import android.util.Log;
 
 import androidx.annotation.Nullable;
 
@@ -16,12 +15,12 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 
+import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.User;
 
 public class CFRequest extends JsonObjectRequest {
 
-    private static final String TAG = "CFRequest";
-
+    private final String TAG = "CFRequest-"+Math.round((Math.random() * (9999 - 1111)) + 1111);
     private final Listener listener;
     public String apikey = "";
     public String email = "";
@@ -32,14 +31,12 @@ public class CFRequest extends JsonObjectRequest {
     }
     public CFRequest(int method, String url, @Nullable JSONObject data, Listener listener) {
         super(method, url, data, response -> {
-            Log.d(TAG, "CFRequest: We got a response");
-            Log.d(TAG, "CFRequest: "+response.toString());
             listener.onResult(true, response, null);
         }, (error) -> {
-            Log.d(TAG, "CFRequest: error !!");
-            error.printStackTrace();
+            Logger.error(error);
             listener.onResult(false, new JSONObject(), error);
         });
+        Logger.network(TAG, url);
         this.listener = listener;
     }
 
@@ -48,7 +45,7 @@ public class CFRequest extends JsonObjectRequest {
         NetworkResponse response = volleyError.networkResponse;
 
         if (volleyError.networkResponse == null) {
-            Log.d(TAG, "parseNetworkError: status code null");
+            Logger.warning(TAG, "status code null !");
             volleyError.printStackTrace();
             return volleyError;
         }
@@ -73,8 +70,7 @@ public class CFRequest extends JsonObjectRequest {
 
     @Override
     protected Response<JSONObject> parseNetworkResponse(NetworkResponse response) {
-        Log.d(TAG, "parseNetworkResponse: parse body : "+ response.statusCode);
-
+        Logger.network(TAG, "Parsing body: "+response.statusCode);
 
         try {
             // just parse the body response
@@ -89,14 +85,13 @@ public class CFRequest extends JsonObjectRequest {
 
     @Override
     protected void deliverResponse(JSONObject response) {
-        Log.d(TAG, "deliverResponse: send parsed body");
-        Log.d(TAG, "deliverResponse: body: "+response.toString());
+        Logger.network(TAG, "Deliver body: "+response.toString());
         listener.onResult(true, response, null);
     }
 
     @Override
     public Map<String, String> getHeaders() {
-        Log.d(TAG, "getHeaders: generating headers ...");
+        Logger.network(TAG, "Generating headers ...");
 
         Map<String, String>  headers = new HashMap<>();
         headers.put("User-Agent", "ColdCloud/O.1.1-beta1");

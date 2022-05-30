@@ -3,6 +3,7 @@ package network.revolutions.app.coldcloud.network;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Looper;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -24,6 +25,7 @@ import network.revolutions.app.coldcloud.object.Category;
 import network.revolutions.app.coldcloud.object.Certificate;
 import network.revolutions.app.coldcloud.object.DNSRecord;
 import network.revolutions.app.coldcloud.object.FirewallRule;
+import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.Mode;
 import network.revolutions.app.coldcloud.object.Notification;
 import network.revolutions.app.coldcloud.object.OriginCertificate;
@@ -68,7 +70,7 @@ public class CFCommunity {
                 ArrayList<Topic> topics = Topic.parse(body.getJSONObject("topic_list").getJSONArray("topics"), body.getJSONArray("users"), context);
                 listener.onResult(true, topics);
             } catch (Exception e) {
-                e.printStackTrace();
+                Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
                 listener.onResult(false, new ArrayList<>());
             }
@@ -84,7 +86,7 @@ public class CFCommunity {
                 ArrayList<Topic> topics = Topic.parse(body.getJSONObject("topic_list").getJSONArray("topics"), body.getJSONArray("users"), context);
                 listener.onResult(true, topics);
             } catch (Exception e) {
-                e.printStackTrace();
+                Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
                 listener.onResult(false, new ArrayList<>());
             }
@@ -100,7 +102,7 @@ public class CFCommunity {
                 ArrayList<Category> categories = Category.parse(body.getJSONObject("category_list").getJSONArray("categories"), context);
                 listener.onResult(true, categories);
             } catch (Exception e) {
-                e.printStackTrace();
+                Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
                 listener.onResult(false, new ArrayList<>());
             }
@@ -119,7 +121,7 @@ public class CFCommunity {
                 if (body.has("accepted_answer") && !body.isNull("accepted_answer")) topic.solution = body.getJSONObject("accepted_answer").getInt("post_number");
                 listener.onResult(true);
             } catch (Exception e) {
-                e.printStackTrace();
+                Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
                 listener.onResult(false);
             }
@@ -137,7 +139,7 @@ public class CFCommunity {
                 topic.posts.addAll(Topic.Post.parse(body.getJSONObject("post_stream").getJSONArray("posts")));
                 listener.onResult(true);
             } catch (Exception e) {
-                e.printStackTrace();
+                Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
                 listener.onResult(false);
             }

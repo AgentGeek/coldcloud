@@ -13,6 +13,7 @@ public class User {
     private static String ACCOUNT_ID = "";
 
     private static final String SP_NAME = "USER";
+    private static final String TAG = "User";
 
     public static boolean isConnected(Context context) {
         SharedPreferences sharedP = context.getSharedPreferences(SP_NAME, Context.MODE_PRIVATE);
@@ -45,6 +46,7 @@ public class User {
     }
 
     public static void logout(Context context) {
+        Logger.info(TAG, "Logout ...");
         SharedPreferences.Editor editor = context.getSharedPreferences(SP_NAME, Context.MODE_PRIVATE).edit();
         editor.putString("email", "");
         editor.putString("apikey", "");

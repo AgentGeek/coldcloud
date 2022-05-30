@@ -10,6 +10,7 @@ import org.json.JSONObject;
 
 public class AppParameter {
 
+    private static final String TAG = "AppParameter";
     private static final String KEY = "APP_PARAM";
 
     public static final String THEME = "theme";
@@ -21,6 +22,7 @@ public class AppParameter {
 
     // BOOLEAN
     public static void setBoolean(Context context, String key, boolean value) {
+        Logger.info(TAG, String.format("Update boolean: %s -> %b", key, value));
         SharedPreferences.Editor editor = context.getSharedPreferences(KEY, Context.MODE_PRIVATE).edit();
         editor.putBoolean(key, value);
         editor.apply();
@@ -31,6 +33,7 @@ public class AppParameter {
 
     // INTEGER
     public static void setInt(Context context, String key, int value) {
+        Logger.info(TAG, String.format("Update int: %s -> %d", key, value));
         SharedPreferences.Editor editor = context.getSharedPreferences(KEY, Context.MODE_PRIVATE).edit();
         editor.putInt(key, value);
         editor.apply();
@@ -41,6 +44,7 @@ public class AppParameter {
 
     // String
     public static void setString(Context context, String key, String value) {
+        Logger.info(TAG, String.format("Update string: %s -> %s", key, value));
         SharedPreferences.Editor editor = context.getSharedPreferences(KEY, Context.MODE_PRIVATE).edit();
         editor.putString(key, value);
         editor.apply();
@@ -79,6 +83,7 @@ public class AppParameter {
     }
 
     public static void setLastZone(Context context, Zone zone) {
+        Logger.info(TAG, String.format("Update Last zone: %s", zone.zoneId));
         SharedPreferences.Editor editor = context.getSharedPreferences(KEY, Context.MODE_PRIVATE).edit();
         editor.putString(LAST_ZONE, zone.raw);
         editor.apply();
@@ -91,7 +96,7 @@ public class AppParameter {
             if (zone.isEmpty()) return null;
             return Zone.parse(new JSONObject(zone));
         } catch (JSONException e) {
-            e.printStackTrace();
+            Logger.error(e);
             return new Zone();
         }
     }

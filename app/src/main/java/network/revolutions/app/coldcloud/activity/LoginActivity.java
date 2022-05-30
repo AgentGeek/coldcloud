@@ -18,6 +18,7 @@ import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.dialog.DialogHelper;
 import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.object.Logger;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -50,10 +51,15 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void pastKey() {
-        ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-        if (clipboard.getPrimaryClip() == null) return;
-        CharSequence key = clipboard.getPrimaryClip().getItemAt(0).getText();
-        keyInput.setText(key);
+        try {
+            ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            if (clipboard.getPrimaryClip() == null) return;
+            CharSequence key = clipboard.getPrimaryClip().getItemAt(0).getText();
+            keyInput.setText(key);
+        } catch (Exception e) {
+            Logger.error(e);
+            Toast.makeText(this, e.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void setLoading(boolean b) {
@@ -80,7 +86,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void showError(Exception error) {
-        Log.d("HERE", "showError: error: "+error.getMessage());
+        Logger.error(error);
         String msg = error.getMessage().startsWith("400") ? getString(R.string.invalid_credential) : error.getMessage();
         Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
     }

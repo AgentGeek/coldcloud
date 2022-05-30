@@ -3,7 +3,6 @@ package network.revolutions.app.coldcloud.work;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.util.Log;
 import android.widget.ImageView;
 
 import java.io.File;
@@ -11,6 +10,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
+
+import network.revolutions.app.coldcloud.object.Logger;
 
 public class ImageManager {
 
@@ -24,22 +25,29 @@ public class ImageManager {
         try {
             String path = context.getExternalMediaDirs()[0].getPath() + "/img/";
             File folder = new File(path);
-            if (!folder.isDirectory() || !folder.exists()) folder.mkdir();
+            if (!folder.isDirectory() || !folder.exists()) {
+                Logger.info(TAG, String.format("%s, not found creating ...", folder.getAbsolutePath()));
+                folder.mkdir();
+            } else {
+                Logger.info(TAG, String.format("%s, found", folder.getAbsolutePath()));
+            }
         } catch (Exception e) {
             e.printStackTrace();
+            Logger.error(e);
         }
     }
 
     private static void run(Builder builder) {
         // convert to id
         builder.id = getId(builder.source);
-        Log.d(TAG, "run: "+String.format("From id: %s -> %s", builder.source, builder.id));
+        Logger.info(TAG, String.format("From id: %s -> %s", builder.source, builder.id));
 
         // try load img from cache
         Bitmap bitmap = loadFromCache(builder);
 
         // download image if null
         if (bitmap == null) {
+            Logger.info(TAG, String.format("%s not found in cache downloading ...", builder.id));
             bitmap = downloadImage(builder.source);
             saveImage(builder, bitmap);
         }
@@ -84,7 +92,7 @@ public class ImageManager {
 
     private static void saveImage(Builder builder, Bitmap bitmap) {
         File file = new File(builder.context.getExternalMediaDirs()[0].getPath() + "/img/" + builder.id);
-        Log.d(TAG, "saveImage: "+file.getPath());
+        Logger.info(String.format("save image: %s", file.getPath()));
 
         try {
             if (!file.exists()) file.createNewFile();

@@ -130,7 +130,7 @@ public class ChartStat {
             String label = getDayLabel(cal);
             return String.format("%s %d:%d", label, cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
         }  catch (ParseException e) {
-            e.printStackTrace();
+            Logger.error(e);
             return "Date: Error";
         }
 
