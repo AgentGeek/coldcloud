@@ -278,5 +278,8 @@
     <string name="post_pinned">Post Pinned</string>
     <string name="post_closed">Post Closed</string>
     <string name="solution">Solution</string>
+    <string name="search_dot">Search ...</string>
+    <string name="application_logs">Application Logs</string>
+    <string name="application_logs_description">Show application logs, may be very usefull for debugging and send to the developer</string>
 
 </resources>
