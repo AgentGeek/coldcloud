@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 ## [0.1.6] - 2022
 - [!] Add firewall rule
 
-## [0.1.5] - 2022
+## [0.1.5] - 2022-07-03
 - Fix some bug
 - Fix bug on cloudflare status
 - Add possibility to edit dns record
