@@ -12,6 +12,7 @@
     <color name="divider">#80FFFFFF</color>
     <color name="error">#f44336</color>
     <color name="info">#2196F3</color>
+    <color name="network">#4CAF50</color>
 
     <color name="statusPending">#2196F3</color>
     <color name="statusPause">#FF9800</color>

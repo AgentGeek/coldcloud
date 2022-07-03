@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.res.ResourcesCompat;
 
 import network.revolutions.app.coldcloud.R;
@@ -27,6 +28,9 @@ public class LogsActivity extends AppCompatActivity {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
         setTheme(AppParamTheme.getTheme(AppParameter.getInt(this, AppParameter.THEME, 0)));
         setContentView(R.layout.activity_logs);
+
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setTitle(R.string.application_logs );
 
         logsView = findViewById(R.id.logs_container);
         buildLogs();
@@ -50,8 +54,10 @@ public class LogsActivity extends AppCompatActivity {
             color = getColor(R.color.info);
         } else if (str.startsWith("[ERROR]")) {
             end = 7;
+            color = getColor(R.color.error);
         } else if (str.startsWith("[WARNING]")) {
             end = 9;
+            color = getColor(R.color.secondary);
         } else if (str.startsWith("[NETWORK]")) {
             end = 9;
             color = getColor(R.color.network);
