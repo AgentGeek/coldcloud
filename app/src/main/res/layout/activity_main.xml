@@ -20,6 +20,15 @@
             android:orientation="horizontal"
             tools:ignore="UseCompoundDrawables">
 
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/beta"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="12dp"
+                android:id="@+id/toolbar_chip_beta"
+                app:chipBackgroundColor="@color/secondary"/>
+
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"

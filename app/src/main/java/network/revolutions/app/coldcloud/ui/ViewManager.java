@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.FragmentManager;
 
+import com.google.android.material.chip.Chip;
 import com.google.android.material.navigation.NavigationBarView;
 
 import network.revolutions.app.coldcloud.MainActivity;
@@ -54,6 +55,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     private final MainActivity activity;
     private final ZoneManager zoneManager;
     private final HistoryManager historyManager;
+    private final Chip chipBeta;
     public String actualView = "";
     private Object actualData = null;
     public FragmentCC actualFragment = null;
@@ -76,6 +78,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
         this.activity = activity;
         this.activity.bottomNav.setOnItemSelectedListener(this);
         this.activity.bottomNav.setOnItemReselectedListener(this::onNavigationItemSelected);
+        this.chipBeta = activity.findViewById(R.id.toolbar_chip_beta);
         this.zoneManager = zoneManager;
         this.historyManager = new HistoryManager(this);
     }
@@ -104,6 +107,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
     private FragmentCC getFragment(String view, @Nullable Object data) {
         activity.bottomNav.setVisibility(View.VISIBLE);
+        chipBeta.setVisibility(View.GONE);
 
         switch (view) {
 
@@ -135,6 +139,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
             case VIEW_COMMUNITY:
                 setBottomNavSelection(R.id.nav_community);
+                chipBeta.setVisibility(View.VISIBLE);
                 activity.setTitle(R.string.community);
                 activity.setToolbarIcon(-1, null);
                 return fragmentCommunity;
