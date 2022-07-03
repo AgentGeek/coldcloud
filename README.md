@@ -17,6 +17,7 @@
 ### DNS
     - [x] [v0.1.0] List DNS Record
     - [x] [v0.1.1] Add DNS Record
+    - [x] [v0.1.5] Edit DNS Record
     - [x] [v0.1.1] Delete DNS Record
 ### SSL/TLS
     - [x] [v0.1.2] Change encryption mode
@@ -64,7 +65,15 @@
     - [x] [v0.1.0] Server-side Excludes
     - [x] [v0.1.0] Hotlink Protection
 
+### Community
+    - [x] [v0.1.5] Community
+    - [x] [v0.1.5] Read Topic
+    - [ ] Search
+
 ### App Settings
     - [x] [v0.1.2] Chart Sync
     - [x] [v0.1.3] Daily Stat
     - [x] [v0.1.0] Remember Zone
+    - [x] [v0.1.3] Daily Stats (Beta)
+    - [x] [v0.1.4] Theme
+    - [ ] [] ImageManager Compression & Maximum Storage Space
