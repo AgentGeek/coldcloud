@@ -4,13 +4,18 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.ArrayList;
 
@@ -25,12 +30,16 @@ import network.revolutions.app.coldcloud.ui.ViewManager;
 public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicListener {
 
     private RecyclerView recycler;
+    private BottomSheetBehavior<View> behavior;
+    private TextInputEditText searchInput;
     private TabLayout tabs;
+    private int lastView = LATEST;
     private int actualView = LATEST;
 
     private static final int LATEST = 0;
     private static final int CATEGORIES = 1;
     private static final int TOP = 2;
+    private static final int SEARCH = 3;
 
     // data
     int pageLatest = 0;
@@ -40,6 +49,8 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
     private ArrayList<Category> categories = null;
     private ArrayList<Topic> tops = null;
     private TopicAdapter adapterTop = null;
+    private ArrayList<Topic> searchResult = null;
+    private TopicAdapter adapterSearch = null;
 
     @Nullable
     @Override
@@ -52,6 +63,11 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
                 super.onScrollStateChanged(recyclerView, newState);
 
                 if (!recyclerView.canScrollVertically(1)) {
+                    if (actualView == SEARCH) {
+                        //pageSearch++;
+                        //refreshSearch();
+                        return;
+                    }
                     if (tabs.getSelectedTabPosition() == 0) {
                         pageLatest++;
                         refreshLatest();
@@ -73,6 +89,20 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
             @Override public void onTabUnselected(TabLayout.Tab tab) {}
             @Override public void onTabReselected(TabLayout.Tab tab) {}
         });
+
+        searchInput = root.findViewById(R.id.search_input);
+        View bottomSheet = root.findViewById(R.id.search_bottom_sheet);
+        behavior = BottomSheetBehavior.from(bottomSheet);
+        behavior.addBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {
+            @Override
+            public void onStateChanged(@NonNull View bottomSheet, int newState) {
+                if (newState == BottomSheetBehavior.STATE_HIDDEN) search();
+            }
+
+            @Override public void onSlide(@NonNull View bottomSheet, float slideOffset) {}
+        });
+        behavior.setHideable(true);
+        behavior.setState(BottomSheetBehavior.STATE_HIDDEN);
 
         return root;
     }
@@ -96,6 +126,14 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
     }
 
     private void updateView() {
+        if (actualView == SEARCH) {
+            tabs.setVisibility(View.GONE);
+            showSearchResult();
+            return;
+        } else {
+            tabs.setVisibility(View.VISIBLE);
+        }
+
         if (categories == null) {
             refreshCategories();
             return;
@@ -214,4 +252,39 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
         setLoading(false);
     }
 
+    /*
+        Search
+     */
+
+    public void openSearch() {
+        behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+    }
+
+    private void search() {
+        if (searchInput.getText().toString().isEmpty()) {
+            actualView = lastView;
+            updateView();
+            return;
+        }
+
+        Toast.makeText(requireContext(), "Search ...", Toast.LENGTH_SHORT).show();
+        setLoading(true);
+        if (actualView != SEARCH) lastView = actualView;
+        actualView = SEARCH;
+
+        CFCommunity.search(requireContext(), searchInput.getText().toString(), (success, topics) -> {
+            if (!success) return;
+            searchResult = topics;
+            updateView();
+        });
+    }
+
+    private void showSearchResult() {
+        if (!isVisible()) return;
+        recycler.setLayoutManager(new LinearLayoutManager(getContext()));
+        adapterSearch = new TopicAdapter(getContext(), searchResult);
+        adapterSearch.setListener(this);
+        recycler.setAdapter(adapterSearch);
+        setLoading(false);
+    }
 }

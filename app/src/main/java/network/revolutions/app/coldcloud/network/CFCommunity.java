@@ -162,7 +162,7 @@ public class CFCommunity {
 
     /*
         Search
-
+    */
     public static void search(Context context, String search, TopicListener listener) {
         @SuppressLint("DefaultLocale") final String url = String.format("%s/search?q=%s&page=1", BASE_URL, search);
 
@@ -179,5 +179,4 @@ public class CFCommunity {
         r.addedHeader.put("Accept", "application/json");
         requestQ.add(r);
     }
-     */
 }

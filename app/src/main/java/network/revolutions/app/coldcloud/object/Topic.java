@@ -37,7 +37,7 @@ public class Topic {
     public boolean closed;
     public boolean solved;
     public boolean archived;
-    public int views;
+    public int views = -1;
     public int like;
     public int replies;
     public ArrayList<String> tags;
@@ -46,7 +46,7 @@ public class Topic {
     public Category.SubCategory category;
     public String url;
     public ArrayList<Integer> streams;
-    public ArrayList<String> avatars;
+    public ArrayList<String> avatars = new ArrayList<>();
     public int solution = -1;
 
     public static ArrayList<Topic> parse(JSONArray list, JSONArray users, Context context) throws JSONException {
@@ -68,8 +68,8 @@ public class Topic {
         t.closed = data.getBoolean("closed");
         t.solved = data.getBoolean("has_accepted_answer");
         t.archived = data.getBoolean("archived");
-        t.views = data.getInt("views");
-        t.like = data.getInt("like_count");
+        if (data.has("views")) t.views = data.getInt("views");
+        if (data.has("like_count")) t.like = data.getInt("like_count");
         t.replies = data.getInt("posts_count");
         t.tags = Parser.parseStringList(data.getJSONArray("tags"));
         t.preview = data.has("excerpt") ? data.getString("excerpt").replace("&hellip;", "...") : "";
