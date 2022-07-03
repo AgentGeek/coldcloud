@@ -87,6 +87,19 @@
         <item name="android:backgroundDimEnabled">false</item>
     </style>
 
+    <!-- Bottom Sheet -->
+    <style name="Theme.ColdCloud.BottomSheet" parent="Widget.MaterialComponents.CardView">
+        <item name="shapeAppearanceOverlay">@style/Theme.ColdCloud.BottomSheetCorner</item>
+    </style>
+    <style name="Theme.ColdCloud.BottomSheetCorner" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopRight">12dp</item>
+        <item name="cornerSizeTopLeft">12dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+    </style>
+
+
 
     <!--
         AMOLED VERSION
