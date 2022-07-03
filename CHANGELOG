@@ -1,7 +1,20 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## [0.1.4] - 2022
+## [0.1.6] - 2022
+- [!] Add firewall rule
+
+## [0.1.5] - 2022
+- Fix some bug
+- Fix bug on cloudflare status
+- Add possibility to edit dns record
+- Add community
+- Add "moved" icon status
+- Clicking the zone status icon now display the status
+- Improve image loading + cache
+- Add Application Log
+
+## [0.1.4] - 2022-04-06
 - Improve Performance
 - Add origin Certificates
 - Add Always Online

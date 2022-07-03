@@ -11,9 +11,6 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-import org.json.JSONException;
-
-import kotlin.reflect.KParameter;
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.object.Param;

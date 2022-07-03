@@ -1,7 +1,6 @@
 package network.revolutions.app.coldcloud.object;
 
 import android.annotation.SuppressLint;
-import android.os.Looper;
 
 import org.json.JSONArray;
 import org.json.JSONException;

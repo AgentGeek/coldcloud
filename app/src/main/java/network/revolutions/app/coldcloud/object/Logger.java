@@ -74,7 +74,7 @@ public class Logger {
      */
 
     public static void error(Exception e) {
-        String log = String.format("%s %s %s %s", ERROR, getTime(), e.getMessage(), e.toString());
+        String log = String.format("%s %s %s %s", ERROR, getTime(), e.getMessage(), e);
         logs.add(log);
         e.printStackTrace();
     }

@@ -57,15 +57,15 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     private final HistoryManager historyManager;
     private final Chip chipBeta;
     public String actualView = "";
-    private Object actualData = null;
+    private final Object actualData = null;
     public FragmentCC actualFragment = null;
 
     private FragmentDNS fragmentDNS = new FragmentDNS();
     private FragmentAddDNS fragmentAddDNS = new FragmentAddDNS();
-    private FragmentWorld fragmentWorld = new FragmentWorld();
+    private final FragmentWorld fragmentWorld = new FragmentWorld();
     private FragmentFirewall fragmentFirewall = new FragmentFirewall();
-    private FragmentCommunity fragmentCommunity = new FragmentCommunity();
-    private FragmentTopic fragmentTopic = new FragmentTopic();
+    private final FragmentCommunity fragmentCommunity = new FragmentCommunity();
+    private final FragmentTopic fragmentTopic = new FragmentTopic();
     private FragmentSettings fragmentSettings = new FragmentSettings();
     private FragmentDashboard fragmentDashboard = new FragmentDashboard();
     private FragmentZoneSelector zoneSelector = new FragmentZoneSelector();

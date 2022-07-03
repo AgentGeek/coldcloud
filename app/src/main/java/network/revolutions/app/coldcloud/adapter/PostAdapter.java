@@ -21,10 +21,10 @@ import network.revolutions.app.coldcloud.work.ImageManager;
 
 public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    private Topic topic;
-    private Context context;
-    private LayoutInflater inflater;
-    private ArrayList<Topic.Post> posts;
+    private final Topic topic;
+    private final Context context;
+    private final LayoutInflater inflater;
+    private final ArrayList<Topic.Post> posts;
 
     private static final int POST = 0;
     private static final int PINNED = 1;
@@ -74,10 +74,10 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public class ViewHolder extends RecyclerView.ViewHolder {
 
-        private ImageView avatar;
-        private TextView username;
-        private LinearLayout container;
-        private LinearLayout solutionLayout;
+        private final ImageView avatar;
+        private final TextView username;
+        private final LinearLayout container;
+        private final LinearLayout solutionLayout;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -108,7 +108,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public class PinnedHolder extends RecyclerView.ViewHolder {
 
-        private ImageView avatar;
+        private final ImageView avatar;
 
         public PinnedHolder(@NonNull View itemView) {
             super(itemView);
@@ -129,8 +129,8 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public class SplitHolder extends RecyclerView.ViewHolder {
 
-        private ImageView avatar;
-        private TextView label;
+        private final ImageView avatar;
+        private final TextView label;
 
         public SplitHolder(@NonNull View itemView) {
             super(itemView);
@@ -153,7 +153,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public class ClosedHolder extends RecyclerView.ViewHolder {
 
-        private ImageView avatar;
+        private final ImageView avatar;
 
         public ClosedHolder(@NonNull View itemView) {
             super(itemView);

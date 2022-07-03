@@ -12,7 +12,7 @@ import network.revolutions.app.coldcloud.object.Logger;
 public class HistoryManager {
 
     ArrayList<History> histories = new ArrayList<>();
-    private ViewManager viewManager;
+    private final ViewManager viewManager;
     private boolean nextBackExit = false;
 
     private static final String TAG = "HistoryManager";
@@ -67,7 +67,6 @@ public class HistoryManager {
             str.append(h.view).append(", ");
         }
         str.append("]");
-        Log.d("HISTORY", "print: "+str.toString());
     }
 
     public static class History {

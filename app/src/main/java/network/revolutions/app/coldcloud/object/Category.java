@@ -3,7 +3,6 @@ package network.revolutions.app.coldcloud.object;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.StrictMode;
-import android.util.Log;
 import android.widget.Toast;
 
 import org.json.JSONArray;

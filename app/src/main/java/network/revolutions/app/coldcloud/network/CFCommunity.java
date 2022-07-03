@@ -2,37 +2,21 @@ package network.revolutions.app.coldcloud.network;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.os.Looper;
 import android.util.Log;
 import android.widget.Toast;
-
-import androidx.annotation.Nullable;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.BasicNetwork;
 import com.android.volley.toolbox.HurlStack;
 import com.android.volley.toolbox.NoCache;
-import com.android.volley.toolbox.StringRequest;
-
-import org.json.JSONException;
-import org.json.JSONObject;
 
 import java.util.ArrayList;
 
 import network.revolutions.app.coldcloud.object.Category;
-import network.revolutions.app.coldcloud.object.Certificate;
-import network.revolutions.app.coldcloud.object.DNSRecord;
-import network.revolutions.app.coldcloud.object.FirewallRule;
 import network.revolutions.app.coldcloud.object.Logger;
-import network.revolutions.app.coldcloud.object.Mode;
-import network.revolutions.app.coldcloud.object.Notification;
-import network.revolutions.app.coldcloud.object.OriginCertificate;
 import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Topic;
-import network.revolutions.app.coldcloud.object.User;
-import network.revolutions.app.coldcloud.object.Zone;
 
 public class CFCommunity {
 

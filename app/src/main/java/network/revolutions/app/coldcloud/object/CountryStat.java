@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 public class CountryStat {
 
-    public ArrayList<Country> countries = new ArrayList<Country>();
+    public ArrayList<Country> countries = new ArrayList<>();
 
     public static CountryStat parse(JSONArray list) throws JSONException {
         CountryStat done = new CountryStat();

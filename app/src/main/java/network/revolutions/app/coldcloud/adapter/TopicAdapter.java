@@ -24,7 +24,7 @@ import network.revolutions.app.coldcloud.work.ImageManager;
 
 public class TopicAdapter  extends RecyclerView.Adapter<TopicAdapter.ViewHolder> {
 
-    private Context context;
+    private final Context context;
     private final LayoutInflater inflater;
     private final ArrayList<Topic> topics;
     private TopicListener listener = null;

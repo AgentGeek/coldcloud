@@ -54,8 +54,6 @@ public class MainActivity extends AppCompatActivity {
         setTheme(AppParamTheme.getTheme(AppParameter.getInt(this, AppParameter.THEME, 0)));
         setContentView(R.layout.activity_main);
 
-        Log.d("HERE", "onCreate: "+ Calendar.getInstance().getTime().toString());
-
         NotificationManager.verifyChannel(this);
         start();
 

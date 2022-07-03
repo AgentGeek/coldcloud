@@ -2,7 +2,6 @@ package network.revolutions.app.coldcloud.network;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.util.Log;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;

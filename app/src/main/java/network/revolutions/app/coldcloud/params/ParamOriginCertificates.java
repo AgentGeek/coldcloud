@@ -11,7 +11,6 @@ import java.util.ArrayList;
 
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.network.CFApi;
-import network.revolutions.app.coldcloud.object.Certificate;
 import network.revolutions.app.coldcloud.object.OriginCertificate;
 import network.revolutions.app.coldcloud.object.Zone;
 

@@ -30,9 +30,7 @@ public class CFRequest extends JsonObjectRequest {
         void onResult(boolean result, JSONObject body, @Nullable Exception error);
     }
     public CFRequest(int method, String url, @Nullable JSONObject data, Listener listener) {
-        super(method, url, data, response -> {
-            listener.onResult(true, response, null);
-        }, (error) -> {
+        super(method, url, data, response -> listener.onResult(true, response, null), (error) -> {
             Logger.error(error);
             listener.onResult(false, new JSONObject(), error);
         });

@@ -146,7 +146,6 @@ public class FragmentAddDNS extends FragmentCC {
                 Toast.makeText(getContext(), record == null ? R.string.dns_record_added : R.string.dns_record_edited, Toast.LENGTH_LONG).show();
             } else {
                 Toast.makeText(getContext(), "Error", Toast.LENGTH_LONG).show();
-                Log.d("HERE", "onResult: error: "+body.toString());
             }
         };
 

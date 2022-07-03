@@ -87,14 +87,11 @@ public class FragmentTopic extends FragmentCC {
     private void loadNextTopic() {
         int start = topic.posts.size();
         setLoading(true);
-        CFCommunity.getNextContent(requireContext(), topic, new CFCommunity.ResultListener() {
-            @Override
-            public void onResult(boolean success) {
-                setLoading(false);
-                if (!success) return;
-                if (adapter == null) return;
-                adapter.notifyItemRangeInserted(start, topic.posts.size());
-            }
+        CFCommunity.getNextContent(requireContext(), topic, success -> {
+            setLoading(false);
+            if (!success) return;
+            if (adapter == null) return;
+            adapter.notifyItemRangeInserted(start, topic.posts.size());
         });
     }
 

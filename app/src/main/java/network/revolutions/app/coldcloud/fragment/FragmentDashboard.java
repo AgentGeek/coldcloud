@@ -194,8 +194,6 @@ public class FragmentDashboard extends FragmentCC {
         data.put("operationName", "GetZoneAnalytics");
         data.put("query", query);
 
-        Log.d("HERE", "refreshAnalytic: "+data.toString());
-
         return data;
     }
 
