@@ -65,8 +65,12 @@
         <entry key="..\:/Users/Robot/AndroidStudioProjects/ColdCloud/app/src/main/res/menu/navigation.xml" value="0.2026315789473684" />
         <entry key="..\:/Users/Robot/AndroidStudioProjects/ColdCloud/app/src/main/res/menu/settings.xml" value="0.36666666666666664" />
         <entry key="..\:/Users/Robot/AndroidStudioProjects/ColdCloud/app/src/main/res/menu/swap_zone.xml" value="0.2026315789473684" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/bg_border.xml" value="0.16" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/border.xml" value="0.10197368421052631" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/bottom_sheet.xml" value="0.221" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/bottom_sheet_corner.xml" value="0.3095" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/dialog_rounded_bg.xml" value="0.19013157894736843" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_arrow_down.xml" value="0.2395" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_arrow_right.xml" value="0.14342105263157895" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_bells.xml" value="0.14309210526315788" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_blog.xml" value="0.2131578947368421" />
@@ -75,40 +79,61 @@
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_chevron_right.xml" value="0.19013157894736843" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_close.xml" value="0.19013157894736843" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_coldcloud.xml" value="0.19013157894736843" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_community.xml" value="0.2565" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_dns.xml" value="0.15098684210526317" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_edit.xml" value="0.284" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_eye.xml" value="0.1875" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_feedback.xml" value="0.14309210526315788" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_firewall_rule.xml" value="0.19013157894736843" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_globe.xml" value="0.15098684210526317" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_info.xml" value="0.15032894736842106" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_like.xml" value="0.1875" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_pinned.xml" value="0.2655" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_question.xml" value="0.11480263157894736" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_refresh.xml" value="0.16907894736842105" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_reply.xml" value="0.1875" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_search.xml" value="0.2565" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_shield_ok.xml" value="0.19013157894736843" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_solved.xml" value="0.2655" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_split.xml" value="0.2275" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_star.xml" value="0.14309210526315788" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_status_moved.xml" value="0.216" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_swap.xml" value="0.16907894736842105" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_trash.xml" value="0.28" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/ic_web.xml" value="0.10197368421052631" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/drawable/round_img.xml" value="0.11480263157894736" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/activity_error.xml" value="0.1" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/activity_login.xml" value="0.22" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/activity_logs.xml" value="0.23092105263157894" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/activity_main.xml" value="0.1256578947368421" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/avatar.xml" value="0.1388157894736842" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/dialog_chart.xml" value="0.17993421052631578" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/dialog_helper.xml" value="0.16973684210526316" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/fragment_add_dns.xml" value="0.10855263157894737" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/fragment_add_firewall.xml" value="0.2" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/fragment_cloudflare_blog.xml" value="0.20296052631578948" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/fragment_cloudflare_post.xml" value="0.13980263157894737" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/fragment_cloudflare_status.xml" value="0.2" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/fragment_community.xml" value="0.15855263157894736" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/fragment_community_topic.xml" value="0.23157894736842105" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/fragment_error.xml" value="0.10855263157894737" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/fragment_firewall.xml" value="0.23157894736842105" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/fragment_notifications.xml" value="0.13289473684210526" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/fragment_world.xml" value="0.1756578947368421" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/map.xml" value="0.13157894736842105" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/module_attack_mode.xml" value="0.10855263157894737" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/module_chart_bandwidth.xml" value="0.17993421052631578" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/module_chart_performance.xml" value="0.1417763157894737" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/module_chart_security.xml" value="0.12796052631578947" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/module_dev_mode.xml" value="0.10855263157894737" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/module_time_range.xml" value="0.1" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/module_world_map.xml" value="0.3410565338276182" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/param_boolean.xml" value="0.10855263157894737" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/param_btn.xml" value="0.10855263157894737" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/param_certificates.xml" value="0.10855263157894737" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/param_icon.xml" value="0.13289473684210526" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/param_links.xml" value="0.23157894736842105" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/param_logs.xml" value="0.23157894736842105" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/param_minify.xml" value="0.23157894736842105" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/param_select.xml" value="0.10855263157894737" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/param_ssl.xml" value="0.10855263157894737" />
@@ -125,24 +150,43 @@
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/post_title.xml" value="0.18651315789473685" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/post_video.xml" value="0.1" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_category.xml" value="0.10855263157894737" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_community_category.xml" value="0.16447368421052633" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_community_post.xml" value="0.23157894736842105" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_community_post_event.xml" value="0.23157894736842105" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_community_post_pinned.xml" value="0.15361842105263157" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_country.xml" value="0.1763157894736842" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_country_header.xml" value="0.1763157894736842" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_country_last.xml" value="0.1756578947368421" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_dns.xml" value="0.10855263157894737" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_filter.xml" value="0.14736842105263157" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_firewall_event.xml" value="0.10855263157894737" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_firewall_event_empty.xml" value="0.17993421052631578" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_firewall_params.xml" value="0.13815789473684212" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_firewall_rule.xml" value="0.17993421052631578" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_firewall_rule_empty.xml" value="0.17993421052631578" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_incident.xml" value="0.14344262295081966" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_ordered_item.xml" value="0.15855263157894736" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_post.xml" value="0.15953947368421054" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_post_author.xml" value="0.15953947368421054" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_status.xml" value="0.14344262295081966" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_status_category.xml" value="0.14344262295081966" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_topic.xml" value="0.16447368421052633" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_topic_quote.xml" value="0.15855263157894736" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_topic_stat.xml" value="0.11315789473684211" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_unsorted_item.xml" value="0.15855263157894736" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_user.xml" value="0.10855263157894737" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/row_zone.xml" value="0.10855263157894737" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/scrollview.xml" value="0.14924863387978143" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/search_topic.xml" value="0.19835526315789473" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/layout/view_ssl.xml" value="0.10855263157894737" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/cf_post.xml" value="0.18486842105263157" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/cf_status.xml" value="0.15888157894736843" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/community.xml" value="0.15855263157894736" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/dashboard.xml" value="0.20296052631578948" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/empty.xml" value="0.13322368421052633" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/firewall.xml" value="0.15888157894736843" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/navigation.xml" value="0.15855263157894736" />
+        <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/topic.xml" value="0.1825657894736842" />
       </map>
     </option>
   </component>
