@@ -29,7 +29,7 @@ public class LoginActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+        super.onCreate(null);
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
         setContentView(R.layout.activity_login);
 
@@ -40,7 +40,7 @@ public class LoginActivity extends AppCompatActivity {
         keyLayout = findViewById(R.id.apikey_layout);
         keyLayout.setEndIconOnClickListener(v -> pastKey());
 
-        findViewById(R.id.login_btn).setOnClickListener(v -> textAndLogin());
+        findViewById(R.id.login_btn).setOnClickListener(v -> testAndLogin());
         findViewById(R.id.help_btn).setOnClickListener(view -> {
             DialogHelper helper = new DialogHelper();
             helper.show(getSupportFragmentManager(), DialogHelper.TAG);
@@ -65,7 +65,7 @@ public class LoginActivity extends AppCompatActivity {
         progress.setVisibility(b ? View.VISIBLE : View.INVISIBLE);
     }
 
-    private void textAndLogin() {
+    private void testAndLogin() {
         if (!verify()) return;
         setLoading(true);
 

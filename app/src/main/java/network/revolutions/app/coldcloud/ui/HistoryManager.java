@@ -1,6 +1,5 @@
 package network.revolutions.app.coldcloud.ui;
 
-import android.util.Log;
 import android.widget.Toast;
 
 import java.util.ArrayList;

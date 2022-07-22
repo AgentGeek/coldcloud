@@ -187,6 +187,10 @@
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/firewall.xml" value="0.15888157894736843" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/navigation.xml" value="0.15855263157894736" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/topic.xml" value="0.1825657894736842" />
+        <entry key="app/src/main/res/drawable/ic_face_explode.xml" value="0.114" />
+        <entry key="app/src/main/res/layout/activity_error.xml" value="0.12604166666666666" />
+        <entry key="app/src/main/res/layout/dialog_stack_trace.xml" value="0.22056159420289856" />
+        <entry key="app/src/main/res/layout/map.xml" value="0.17135416666666667" />
       </map>
     </option>
   </component>

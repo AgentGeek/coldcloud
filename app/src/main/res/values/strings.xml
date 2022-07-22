@@ -281,5 +281,14 @@
     <string name="search_dot">Search ...</string>
     <string name="application_logs">Application Logs</string>
     <string name="application_logs_description">Show application logs, may be very usefull for debugging and send to the developer</string>
+    <string name="stack_trace">Stack Trace</string>
+    <string name="thanks_report">Thanks for your report !</string>
+    <string name="send">Send</string>
+    <string name="dont_send">Don\'t send</string>
+    <string name="always_send_the_crash_report">Always send the crash report</string>
+    <string name="oh_no">Oh No !</string>
+    <string name="application_crash_text">The application has just crashed!\nWe are sorry about this inconvenience\nYou can help use thinking it by sending the crash report.\nYou choose, if you don\'t send the crash report and you are the only one to have this issues, we may not be enable to fix it.</string>
+    <string name="send_crash">Send Crash Report</string>
+    <string name="cd_crash">Crash</string>
 
 </resources>

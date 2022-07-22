@@ -30,6 +30,14 @@ public class Parser {
         return done;
     }
 
+    public static JSONArray toStringList(ArrayList<String> list) throws JSONException {
+        JSONArray array = new JSONArray();
+        for (String s : list) {
+            array.put(s);
+        }
+        return array;
+    }
+
     public static ArrayList<Integer> parseIntList(JSONArray list) throws JSONException {
         ArrayList<Integer> done = new ArrayList<>();
         for (int i = 0; i < list.length(); i++) {
