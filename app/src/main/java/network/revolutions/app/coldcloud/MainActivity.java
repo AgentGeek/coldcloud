@@ -143,7 +143,10 @@ public class MainActivity extends AppCompatActivity {
     public boolean onCreateOptionsMenu(Menu menu) { return viewManager.onCreateOptionsMenu(menu); }
 
     @Override
-    public void onBackPressed() { viewManager.onBackPressed(); }
+    public void onBackPressed() {
+        if (viewManager == null) super.onBackPressed();
+        else viewManager.onBackPressed(this);
+    }
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
@@ -164,6 +167,7 @@ public class MainActivity extends AppCompatActivity {
             return true;
         } else if (item.getItemId() == R.id.actualise_status && viewManager.actualView.equals(ViewManager.VIEW_CLOUDFLARE_STATUS)) {
             ((FragmentCloudflareStatus) viewManager.actualFragment).updateList();
+            return true;
         } else if (item.getItemId() == R.id.nav_logout) {
             logout();
             return true;
