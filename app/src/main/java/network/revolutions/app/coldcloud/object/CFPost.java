@@ -116,8 +116,9 @@ public class CFPost {
 
         TaskStackBuilder stackBuilder = TaskStackBuilder.create(context);
         stackBuilder.addNextIntentWithParentStack(postIntent);
-        PendingIntent pendingIntent = stackBuilder.getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT);
-
+        PendingIntent pendingIntent = stackBuilder.getPendingIntent(0,
+            android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S ? PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_UPDATE_CURRENT
+        );
 
         return new NotificationCompat.Builder(context, NotificationManager.CHANNEL_ID_BLOG_POST)
                 .setSmallIcon(R.drawable.ic_coldcloud)
