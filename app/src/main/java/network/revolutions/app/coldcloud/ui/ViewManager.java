@@ -275,7 +275,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
         fragmentNotifications = new FragmentNotifications();
     }
 
-    public void onBackPressed() {
+    public void onBackPressed(MainActivity activity) {
         historyManager.back(activity);
     }
 }
