@@ -4,6 +4,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CompoundButton;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
@@ -22,6 +23,7 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
     private static final String KEY = "development_mode";
 
     private ProgressBar progress;
+    private ImageView errorImage;
     private SwitchMaterial devMode;
 
     public DevMode(FragmentDashboard parent) {
@@ -34,6 +36,7 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
 
         this.progress = view.findViewById(R.id.dev_mode_loading);
         this.devMode = view.findViewById(R.id.dev_mode_switch);
+        this.errorImage = view.findViewById(R.id.dev_mode_error);
 
         container.addView(view);
     }
@@ -52,18 +55,23 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
             if (!success) {
                 //setError(true);
                 Toast.makeText(parent.getContext(), "Error getting dev mode", Toast.LENGTH_SHORT).show();
+                devMode.setEnabled(false);
+                errorImage.setVisibility(View.VISIBLE);
                 return;
             }
 
             try {
+                devMode.setEnabled(true);
+
                 devMode.setOnCheckedChangeListener(null);
                 boolean enable = Parser.parseBoolean(body.getString("value"));
                 devMode.setChecked(enable);
                 devMode.setOnCheckedChangeListener(this);
+                errorImage.setVisibility(View.INVISIBLE);
             } catch (JSONException e) {
                 e.printStackTrace();
-                //setError(true);
                 Toast.makeText(parent.getContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
+                errorImage.setVisibility(View.INVISIBLE);
             }
         });
     }
