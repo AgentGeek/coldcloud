@@ -15,8 +15,10 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 
+import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.User;
+import network.revolutions.app.coldcloud.ui.Alert;
 
 public class CFRequest extends JsonObjectRequest {
 
@@ -30,9 +32,10 @@ public class CFRequest extends JsonObjectRequest {
     public interface Listener {
         void onResult(boolean result, JSONObject body, @Nullable Exception error);
     }
-    public CFRequest(int method, String url, @Nullable JSONObject data, Listener listener) {
+    public CFRequest(Context context, int method, String url, @Nullable JSONObject data, Listener listener) {
         super(method, url, data, response -> listener.onResult(true, response, null), (error) -> {
             Logger.error(error);
+            if (context instanceof MainActivity) ((MainActivity) context).showAlert(new Alert(Alert.ERROR, error.getMessage()));
             listener.onResult(false, new JSONObject(), error);
         });
         Logger.network(TAG, url);

@@ -4,6 +4,7 @@ import android.app.Activity;
 
 import java.util.ArrayList;
 
+import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.params.AppParamBlogNotification;
 import network.revolutions.app.coldcloud.params.AppParamDailyStats;
@@ -105,7 +106,7 @@ public class Parameter {
         }
     }
 
-    public static ArrayList<Param> getParams(int category, Activity activity) {
+    public static ArrayList<Param> getParams(int category, MainActivity main) {
         ArrayList<Param> list = new ArrayList<>();
 
         switch (category) {
@@ -171,12 +172,12 @@ public class Parameter {
                 list.add(new AppParamRememberZone());
                 list.add(new AppParamBlogNotification());
                 list.add(new AppParamDailyStats());
-                list.add(new AppParamTheme().setActivity(activity));
+                list.add(new AppParamTheme().setActivity(main));
                 list.add(new AppParamLogs());
                 list.add(new AppParamSendCrash());
                 //list.add(new AppParamCredit());
-                list.add(new AppParamFeedback().setActivity(activity));
-                list.add(new AppParamLinks().setActivity(activity));
+                list.add(new AppParamFeedback().setActivity(main));
+                list.add(new AppParamLinks().setActivity(main));
                 list.add(new AppParamVersion());
                 return list;
 

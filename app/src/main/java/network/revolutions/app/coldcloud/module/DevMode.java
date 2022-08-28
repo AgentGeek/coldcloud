@@ -17,6 +17,7 @@ import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Zone;
+import network.revolutions.app.coldcloud.ui.Alert;
 
 public class DevMode extends Module implements CompoundButton.OnCheckedChangeListener {
 
@@ -50,11 +51,10 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
     public void refresh() {
         progress.setVisibility(View.VISIBLE);
 
-        CFApi.getSetting(parent.getContext(), parent.zone.zoneId, KEY, (success, body) -> {
+        CFApi.getSetting(parent.getMain(), parent.zone.zoneId, KEY, (success, body) -> {
             progress.setVisibility(View.INVISIBLE);
             if (!success) {
                 //setError(true);
-                Toast.makeText(parent.getContext(), "Error getting dev mode", Toast.LENGTH_SHORT).show();
                 devMode.setEnabled(false);
                 errorImage.setVisibility(View.VISIBLE);
                 return;
@@ -82,11 +82,11 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
         devMode.setOnCheckedChangeListener(null);
         progress.setVisibility(View.VISIBLE);
 
-        CFApi.setSetting(parent.getContext(), parent.zone, KEY, Parser.convertBoolean(isChecked), (success, body) -> {
+        CFApi.setSetting(parent.getMain(), parent.zone, KEY, Parser.convertBoolean(isChecked), (success, body) -> {
             progress.setVisibility(View.INVISIBLE);
             if (!success) {
                 //setError(true);
-                Toast.makeText(parent.getContext(), "Error setting dev mode", Toast.LENGTH_SHORT).show();
+                parent.alert(new Alert(Alert.ERROR, "Error change dev mode"));
                 return;
             }
 

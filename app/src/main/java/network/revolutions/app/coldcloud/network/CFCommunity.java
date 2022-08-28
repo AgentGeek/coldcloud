@@ -49,7 +49,7 @@ public class CFCommunity {
     public static void getLatest(Context context, int page, TopicListener listener) {
         @SuppressLint("DefaultLocale") final String url = String.format("%s/latest.json?ascending=false&page=%d", BASE_URL, page);
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 ArrayList<Topic> topics = Topic.parse(body.getJSONObject("topic_list").getJSONArray("topics"), body.getJSONArray("users"), context);
                 listener.onResult(true, topics);
@@ -65,7 +65,7 @@ public class CFCommunity {
     public static void getTop(Context context, int page, TopicListener listener) {
         @SuppressLint("DefaultLocale") final String url = String.format("%s/top.json?ascending=false&page=%d", BASE_URL, page);
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 ArrayList<Topic> topics = Topic.parse(body.getJSONObject("topic_list").getJSONArray("topics"), body.getJSONArray("users"), context);
                 listener.onResult(true, topics);
@@ -81,7 +81,7 @@ public class CFCommunity {
     public static void getCategories(Context context, CategoryListener listener) {
         final String url = String.format("%s/categories_and_latest", BASE_URL);
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 ArrayList<Category> categories = Category.parse(body.getJSONObject("category_list").getJSONArray("categories"), context);
                 listener.onResult(true, categories);
@@ -98,7 +98,7 @@ public class CFCommunity {
     public static void getContent(Context context, Topic topic, ResultListener listener) {
         final String url = String.format("%s/t/%d.json?track_visit=false", BASE_URL, topic.id);
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 topic.streams = Parser.parseIntList(body.getJSONObject("post_stream").getJSONArray("stream"));
                 topic.posts = Topic.Post.parse(body.getJSONObject("post_stream").getJSONArray("posts"));
@@ -118,7 +118,7 @@ public class CFCommunity {
         final String url = String.format("%s/t/%d/posts.json?%s", BASE_URL, topic.id, createUrlArgument(topic));
         Log.d("HERE", "getNextContent: "+url);
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 topic.posts.addAll(Topic.Post.parse(body.getJSONObject("post_stream").getJSONArray("posts")));
                 listener.onResult(true);
@@ -150,7 +150,7 @@ public class CFCommunity {
     public static void search(Context context, String search, TopicListener listener) {
         @SuppressLint("DefaultLocale") final String url = String.format("%s/search?q=%s&page=1", BASE_URL, search);
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 ArrayList<Topic> topics = Topic.parse(body.getJSONArray("topics"), body.getJSONArray("users"), context);
                 listener.onResult(true, topics);

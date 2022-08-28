@@ -86,7 +86,7 @@ public class FragmentFirewall extends FragmentCC {
             setLoading(true);
             JSONObject data = getFirewallPostData();
 
-            CFApi.graphql(getContext(), data, (success, body) -> {
+            CFApi.graphql(getMain(), data, (success, body) -> {
                 try {
                     if (!success) return;
                     JSONArray values = body.getJSONObject("data").getJSONObject("viewer").getJSONArray("zones").getJSONObject(0).getJSONArray("activity");
@@ -99,7 +99,7 @@ public class FragmentFirewall extends FragmentCC {
                 }
             });
 
-            CFApi.getFirewallRules(getContext(), zone.zoneId, (success, rules) -> {
+            CFApi.getFirewallRules(getMain(), zone.zoneId, (success, rules) -> {
                if (!success) return;
 
                FragmentFirewall.this.rules = rules;

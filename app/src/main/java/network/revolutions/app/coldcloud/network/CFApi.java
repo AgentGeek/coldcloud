@@ -69,7 +69,7 @@ public class CFApi {
     public static void testAndSave(Context context, String email, String apikey, TestListener listener) {
         final String url = API_URL + "/zones";
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             if (!result) {
                 if (error != null) error.printStackTrace();
                 listener.onResult(false, error);
@@ -98,7 +98,7 @@ public class CFApi {
     public static void verifyToken(Context context, String token, TestListener listener) {
         final String url = API_URL + "/user/tokens/verify";
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             if (!result) {
                 if (error != null) {
                     error.printStackTrace();
@@ -145,7 +145,7 @@ public class CFApi {
     public static void getAccountId(Context context, StringListener listener) {
         final String url = API_URL + "/memberships";
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 String accountId = User.parseAccountId(body, context);
                 listener.onResult(true, accountId);
@@ -200,7 +200,7 @@ public class CFApi {
     public static void getZones(Context context, ZoneListener listener) {
         final String url = API_URL + "/zones?per_page=200";
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 ArrayList<Zone> zones = Zone.parse(body.getJSONArray("result"));
                 listener.onResult(true, zones);
@@ -222,7 +222,7 @@ public class CFApi {
     public static void getDNSRecords(Context context, String zoneId, DNSListener listener) {
         final String url = String.format("%s/zones/%s/dns_records", API_URL, zoneId);
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 ArrayList<DNSRecord> records = DNSRecord.parse(body.getJSONArray("result"));
                 listener.onResult(true, records);
@@ -240,7 +240,7 @@ public class CFApi {
     public static void addDNSRecords(Context context, String zoneId, JSONObject record, JSONListener listener) {
         final String url = String.format("%s/zones/%s/dns_records", API_URL, zoneId);
 
-        CFRequest r = new CFRequest(Request.Method.POST, url, record, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.POST, url, record, (result, body, error) -> {
             try {
                 listener.onResult(body.getBoolean("success"), body);
             } catch (Exception e) {
@@ -257,7 +257,7 @@ public class CFApi {
     public static void editDNSRecord(Context context, String zoneId, JSONObject record, String recordId, JSONListener listener) {
         final String url = String.format("%s/zones/%s/dns_records/%s", API_URL, zoneId, recordId);
 
-        CFRequest r = new CFRequest(Request.Method.PATCH, url, record, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.PATCH, url, record, (result, body, error) -> {
             try {
                 listener.onResult(body.getBoolean("success"), body);
             } catch (Exception e) {
@@ -274,7 +274,7 @@ public class CFApi {
     public static void deleteDNSRecord(Context context, String zoneId, DNSRecord record, JSONListener listener) {
         final String url = String.format("%s/zones/%s/dns_records/%s", API_URL, zoneId, record.recordId);
 
-        CFRequest r = new CFRequest(Request.Method.DELETE, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.DELETE, url, null, (result, body, error) -> {
             try {
                 listener.onResult(body.getBoolean("success"), body);
             } catch (Exception e) {
@@ -295,7 +295,7 @@ public class CFApi {
     public static void getNotifications(Context context, NotificationListener listener) {
         final String url = String.format("%s/accounts/%s/alerting/v3/history?page=1&per_page=30", API_URL, User.getAccountId(context));
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 if (body.isNull("result"))
                     listener.onResult(true, new ArrayList<>());
@@ -319,7 +319,7 @@ public class CFApi {
     public static void graphql(Context context, JSONObject data, JSONListener listener) {
         final String url = API_URL+"/graphql";
 
-        CFRequest r = new CFRequest(Request.Method.POST, url, data, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.POST, url, data, (result, body, error) -> {
             try {
                 if (!body.getJSONObject("data").has("viewer")) {
                     Logger.warning(TAG, "No viewer body");
@@ -346,7 +346,7 @@ public class CFApi {
     public static void getFirewallRules(Context context, String zoneId, RuleListener listener) {
         final String url = String.format("%s/zones/%s/firewall/rules?per_page=100", API_URL, zoneId);
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 ArrayList<FirewallRule> rules = FirewallRule.parse(body.getJSONArray("result"));
                 listener.onResult(true, rules);
@@ -364,7 +364,7 @@ public class CFApi {
     public static void addFirewallRule(Context context, String zoneId, JSONObject rule, JSONListener listener) {
         final String url = String.format("%s/zones/%s/firewall/access_rules/rules", API_URL, zoneId);
 
-        CFRequest r = new CFRequest(Request.Method.POST, url, rule, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.POST, url, rule, (result, body, error) -> {
             try {
                 listener.onResult(body.getBoolean("success"), body);
             } catch (Exception e) {
@@ -385,7 +385,7 @@ public class CFApi {
     public static void getSetting(Context context, String zoneId, String key, JSONListener listener) {
         final String url = String.format("%s/zones/%s/settings/%s", API_URL, zoneId, key);
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 if (!result) {
                     listener.onResult(false, new JSONObject());
@@ -469,7 +469,7 @@ public class CFApi {
             return;
         }
 
-        CFRequest r = new CFRequest(Request.Method.PATCH, url, data, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.PATCH, url, data, (result, body, error) -> {
             try {
                 listener.onResult(true, body.getJSONObject("result"));
             } catch (Exception e) {
@@ -494,7 +494,7 @@ public class CFApi {
             JSONObject data = new JSONObject();
             data.put("purge_everything", true);
 
-            CFRequest r = new CFRequest(Request.Method.POST, url, data, (result, body, error) -> {
+            CFRequest r = new CFRequest(context, Request.Method.POST, url, data, (result, body, error) -> {
                 try {
                     listener.onResult(true, body);
                 } catch (Exception e) {
@@ -520,7 +520,7 @@ public class CFApi {
     public static void getEdgeCertificates(Context context, String zoneId, CertificateListener listener) {
         final String url = String.format("%s/zones/%s/ssl/certificate_packs", API_URL, zoneId);
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 ArrayList<Certificate> certificates = Certificate.parse(body.getJSONArray("result"));
                 listener.onResult(true, certificates);
@@ -538,7 +538,7 @@ public class CFApi {
     public static void getOriginCertificates(Context context, String zoneId, OriginCertificateListener listener) {
         final String url = String.format("%s/certificates?zone_id=%s", API_URL, zoneId);
 
-        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
                 ArrayList<OriginCertificate> certificates = OriginCertificate.parse(body.getJSONArray("result"));
                 listener.onResult(true, certificates);

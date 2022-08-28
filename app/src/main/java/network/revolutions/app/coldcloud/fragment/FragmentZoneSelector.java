@@ -43,11 +43,9 @@ public class FragmentZoneSelector extends FragmentCC {
     private void updateList() {
         refreshing = true;
         setLoading(true);
-        CFApi.getZones(getContext(), (success, zones) -> {
+        CFApi.getZones(getMain(), (success, zones) -> {
             refreshing = false;
             if (!success) {
-                Log.d("HERE", "updateList: failed");
-                Toast.makeText(getContext(), R.string.error_get_zones, Toast.LENGTH_LONG).show();
                 setLoading(false);
                 return;
             }

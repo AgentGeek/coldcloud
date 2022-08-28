@@ -22,6 +22,7 @@ import org.json.JSONObject;
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.DNSRecord;
+import network.revolutions.app.coldcloud.ui.Alert;
 import network.revolutions.app.coldcloud.ui.ViewManager;
 
 public class FragmentAddDNS extends FragmentCC {
@@ -142,17 +143,14 @@ public class FragmentAddDNS extends FragmentCC {
         CFApi.JSONListener listener = (success, body) -> {
             Log.d("HERE", "onResult: "+ body.toString());
             setLoading(false);
-            if (success) {
-                Toast.makeText(getContext(), record == null ? R.string.dns_record_added : R.string.dns_record_edited, Toast.LENGTH_LONG).show();
-            } else {
-                Toast.makeText(getContext(), "Error", Toast.LENGTH_LONG).show();
-            }
+            if (success) alert(new Alert(Alert.SUCCESS, record == null ? R.string.dns_record_added : R.string.dns_record_edited));
+            //if (success) Toast.makeText(getContext(), record == null ? R.string.dns_record_added : R.string.dns_record_edited, Toast.LENGTH_LONG).show();
         };
 
         if (record == null)
-            CFApi.addDNSRecords(getContext(), zone.zoneId, data, listener);
+            CFApi.addDNSRecords(getMain(), zone.zoneId, data, listener);
         else
-            CFApi.editDNSRecord(requireContext(), zone.zoneId, data, record.recordId, listener);
+            CFApi.editDNSRecord(getMain(), zone.zoneId, data, record.recordId, listener);
     }
 
     private int getTTLValue() {

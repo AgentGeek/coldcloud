@@ -108,10 +108,9 @@ public class FragmentDNS extends FragmentCC {
         setLoading(true);
         DNSRecord record = records.get(position);
 
-        CFApi.deleteDNSRecord(getContext(), zone.zoneId, record, (success, body) -> {
+        CFApi.deleteDNSRecord(getMain(), zone.zoneId, record, (success, body) -> {
             setLoading(false);
             if (!success) {
-                Toast.makeText(getContext(), "Cannot remove Record", Toast.LENGTH_LONG).show();
                 adapter.notifyItemChanged(position);
             } else {
                 adapter.remove(position);
@@ -126,9 +125,8 @@ public class FragmentDNS extends FragmentCC {
 
     private void updateList() {
         setLoading(true);
-        CFApi.getDNSRecords(getContext(), zone.zoneId, (success, records) -> {
+        CFApi.getDNSRecords(getMain(), zone.zoneId, (success, records) -> {
             if (!success) {
-                Log.d("HERE", "updateList: failed");
                 setLoading(false);
                 return;
             }

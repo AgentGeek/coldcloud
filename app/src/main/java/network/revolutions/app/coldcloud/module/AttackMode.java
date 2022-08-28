@@ -18,6 +18,7 @@ import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.object.Zone;
+import network.revolutions.app.coldcloud.ui.Alert;
 
 public class AttackMode extends Module implements CompoundButton.OnCheckedChangeListener {
 
@@ -53,10 +54,10 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
         final Context context = parent.getContext();
         progress.setVisibility(View.VISIBLE);
 
-        CFApi.getSetting(context, parent.zone.zoneId, KEY, (success, body) -> {
+        CFApi.getSetting(parent.getMain(), parent.zone.zoneId, KEY, (success, body) -> {
             progress.setVisibility(View.INVISIBLE);
             if (!success) {
-                Toast.makeText(context, "Error getting attack mode", Toast.LENGTH_SHORT).show();
+                //Toast.makeText(context, "Error getting attack mode", Toast.LENGTH_SHORT).show();
                 attackMode.setEnabled(false);
                 errorImage.setVisibility(View.VISIBLE);
                 return;
@@ -76,7 +77,7 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
                 errorImage.setVisibility(View.INVISIBLE);
             } catch (JSONException e) {
                 e.printStackTrace();
-                Toast.makeText(parent.getContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
+                parent.alert(new Alert(Alert.ERROR, e.getMessage()));
                 errorImage.setVisibility(View.VISIBLE);
             }
         });
@@ -93,10 +94,10 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
         String newStatus = actualStatus.equals("under_attack") ? savedStatus : "under_attack";
 
 
-        CFApi.setSetting(parent.getContext(), parent.zone, KEY, newStatus, (success, body) -> {
+        CFApi.setSetting(parent.getMain(), parent.zone, KEY, newStatus, (success, body) -> {
             progress.setVisibility(View.INVISIBLE);
             if (!success) {
-                Toast.makeText(parent.getContext(), "Error setting dev mode", Toast.LENGTH_SHORT).show();
+                parent.alert(new Alert(Alert.ERROR, "Error change under attack mode"));
                 return;
             }
 

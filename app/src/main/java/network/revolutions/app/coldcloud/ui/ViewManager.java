@@ -209,7 +209,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         if (zoneManager.selected == null) {
-            Toast.makeText(activity, R.string.select_zone_first, Toast.LENGTH_SHORT).show();
+            activity.showAlert(new Alert(Alert.INFO, R.string.select_zone_first));
             return false;
         } else if (item.getItemId() == R.id.nav_dashboard) {
             setView(VIEW_DASHBOARD, null);

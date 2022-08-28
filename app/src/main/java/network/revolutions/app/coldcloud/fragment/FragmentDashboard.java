@@ -37,6 +37,7 @@ import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.ChartStat;
 import network.revolutions.app.coldcloud.object.CountryStat;
 import network.revolutions.app.coldcloud.object.Parser;
+import network.revolutions.app.coldcloud.ui.Alert;
 
 public class FragmentDashboard extends FragmentCC {
 
@@ -163,7 +164,7 @@ public class FragmentDashboard extends FragmentCC {
             setModuleLoading(R.id.map_progress, true);
             JSONObject data = getDashboardData();
 
-            CFApi.graphql(getContext(), data, (success, body) -> {
+            CFApi.graphql(getMain(), data, (success, body) -> {
                 try {
                     if (!success) return;
                     lastUpdate = new Date();
@@ -176,13 +177,13 @@ public class FragmentDashboard extends FragmentCC {
                 } catch (Exception e) {
                     e.printStackTrace();
                     if (getContext() == null) return;
-                    Toast.makeText(getContext(), R.string.error_parsing_analytic, Toast.LENGTH_LONG).show();
+                    alert(new Alert(Alert.ERROR, R.string.error_parsing_analytic));
                 }
             });
         } catch (Exception e) {
             setLoading(false);
             e.printStackTrace();
-            Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_LONG).show();
+            alert(new Alert(Alert.ERROR, e.getMessage()));
         }
     }
 

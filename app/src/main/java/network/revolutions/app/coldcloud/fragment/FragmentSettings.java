@@ -119,7 +119,7 @@ public class FragmentSettings extends FragmentCC  {
         });
 
         container.removeAllViews();
-        ArrayList<Param> params = Parameter.getParams(actualCategory, getActivity());
+        ArrayList<Param> params = Parameter.getParams(actualCategory, getMain());
 
         for (Param p : params) {
             p.onDraw(getLayoutInflater(), container, zone);

@@ -53,16 +53,15 @@ public class FragmentNotifications extends FragmentCC {
 
         String accountId = User.getAccountId(getContext());
         if (accountId.isEmpty()) {
-            CFApi.getAccountId(getContext(), (success, result) -> {
+            CFApi.getAccountId(getMain(), (success, result) -> {
                 setLoading(false);
                 if (!success) return;
-
                 updateList();
             });
             return;
         }
 
-        CFApi.getNotifications(getContext(), (success, notifications) -> {
+        CFApi.getNotifications(getMain(), (success, notifications) -> {
             setLoading(false);
             if (!success) return;
 
