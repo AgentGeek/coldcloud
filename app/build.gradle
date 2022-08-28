@@ -10,8 +10,8 @@ android {
         applicationId "network.revolutions.app.coldcloud"
         minSdkVersion 23
         targetSdkVersion 32
-        versionCode 8
-        versionName "0.1.6"
+        versionCode 9
+        versionName "0.1.7"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -30,7 +30,7 @@ android {
 
 dependencies {
 
-    implementation 'androidx.appcompat:appcompat:1.4.2'
+    implementation 'androidx.appcompat:appcompat:1.5.0'
     implementation 'com.google.android.material:material:1.6.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 
@@ -39,7 +39,8 @@ dependencies {
     implementation 'com.android.volley:volley:1.2.1'
     implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
     implementation 'org.jsoup:jsoup:1.14.3'
-    implementation 'com.mapbox.maps:android:10.4.0'
+    implementation project(path: ':Hamac')
+    //implementation 'com.mapbox.maps:android:10.4.0'
 
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.3'

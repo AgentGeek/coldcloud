@@ -1,2 +1,3 @@
 rootProject.name = "ColdCloud"
 include ':app'
+include ':Hamac'
