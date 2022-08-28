@@ -11,6 +11,7 @@ import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.object.Zone;
+import network.revolutions.app.coldcloud.ui.Alert;
 
 public class FragmentCC extends Fragment {
 
@@ -54,6 +55,14 @@ public class FragmentCC extends Fragment {
         root.removeAllViews();
         root.addView(error);
         setLoading(false);
+    }
+
+    public MainActivity getMain() {
+        return ((MainActivity) requireActivity());
+    }
+
+    public void alert(Alert alert) {
+        getMain().showAlert(alert);
     }
 
 }

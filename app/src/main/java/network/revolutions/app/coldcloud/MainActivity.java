@@ -12,6 +12,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -29,6 +30,7 @@ import network.revolutions.app.coldcloud.object.NotificationManager;
 import network.revolutions.app.coldcloud.object.User;
 import network.revolutions.app.coldcloud.object.Zone;
 import network.revolutions.app.coldcloud.params.AppParamTheme;
+import network.revolutions.app.coldcloud.ui.Alert;
 import network.revolutions.app.coldcloud.ui.ViewManager;
 import network.revolutions.app.coldcloud.ui.ZoneManager;
 import network.revolutions.app.coldcloud.work.WorkerManager;
@@ -39,6 +41,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView toolbarTitle;
     public ImageView toolbarIcon;
     private ProgressBar progress;
+    private LinearLayout alertContainer;
     public BottomNavigationView bottomNav;
 
     public ZoneManager zoneManager;
@@ -69,6 +72,7 @@ public class MainActivity extends AppCompatActivity {
         toolbarTitle = findViewById(R.id.toolbar_title);
         toolbarIcon = findViewById(R.id.toolbar_icon);
         progress = findViewById(R.id.progress);
+        alertContainer = findViewById(R.id.alert_container);
         bottomNav = findViewById(R.id.bottom_nav);
         setSupportActionBar(toolbar);
         setLoading(false);
@@ -81,7 +85,7 @@ public class MainActivity extends AppCompatActivity {
             Zone last = AppParameter.getLastZone(this);
             if (last == null) {
                 Logger.info("Enable to load remembered Zone, load null");
-                Toast.makeText(this, R.string.enable_load_last_zone, Toast.LENGTH_LONG).show();
+                showAlert(new Alert(Alert.ERROR, R.string.enable_load_last_zone));
             }
             zoneManager.selected = last;
         }
@@ -192,4 +196,8 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
+    public void showAlert(Alert alert) {
+        alert.setActivity(this);
+        alert.show(alertContainer);
+    }
 }
