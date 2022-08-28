@@ -45,6 +45,31 @@
             android:text="@string/login_text"
             android:textAlignment="center"/>
 
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:id="@+id/connection_mode"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/master_key"
+                android:checked="true"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:id="@+id/login_master_key"/>
+
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/api_token"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:id="@+id/login_token"/>
+
+        </com.google.android.material.chip.ChipGroup>
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/email_layout"
             android:layout_width="match_parent"

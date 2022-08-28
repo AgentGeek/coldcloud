@@ -10,6 +10,7 @@ import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
+import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -26,6 +27,7 @@ public class LoginActivity extends AppCompatActivity {
     private TextInputEditText keyInput;
     private TextInputLayout emailLayout;
     private TextInputLayout keyLayout;
+    private ChipGroup connectionMode;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,6 +41,17 @@ public class LoginActivity extends AppCompatActivity {
         keyInput = findViewById(R.id.apikey);
         keyLayout = findViewById(R.id.apikey_layout);
         keyLayout.setEndIconOnClickListener(v -> pastKey());
+        connectionMode = findViewById(R.id.connection_mode);
+
+        connectionMode.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.get(0) == R.id.login_master_key) {
+                emailLayout.setVisibility(View.VISIBLE);
+                keyLayout.setHint(R.string.apikey);
+            } else if (checkedIds.get(0) == R.id.login_token) {
+                emailLayout.setVisibility(View.GONE);
+                keyLayout.setHint(R.string.api_token);
+            }
+        });
 
         findViewById(R.id.login_btn).setOnClickListener(v -> testAndLogin());
         findViewById(R.id.help_btn).setOnClickListener(view -> {
@@ -69,6 +82,11 @@ public class LoginActivity extends AppCompatActivity {
         if (!verify()) return;
         setLoading(true);
 
+        if (connectionMode.getCheckedChipId() == R.id.login_token) {
+            testAndLoginToken();
+            return;
+        }
+
         String email = emailInput.getText().toString();
         String apikey = keyInput.getText().toString();
 
@@ -76,6 +94,20 @@ public class LoginActivity extends AppCompatActivity {
             if (!connected) {
                 setLoading(false);
                 if (error != null) showError(error);
+                return;
+            }
+
+            Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+            startActivity(intent);
+        });
+    }
+
+    private void testAndLoginToken() {
+        String token = keyInput.getText().toString();
+
+        CFApi.verifyToken(this, token, (result, exception) -> {
+            if (!result) {
+                setLoading(false);
                 return;
             }
 
@@ -92,13 +124,6 @@ public class LoginActivity extends AppCompatActivity {
 
     private boolean verify() {
         boolean exit = true;
-        if (emailInput.getText().toString().isEmpty()) {
-            emailLayout.setErrorEnabled(true);
-            emailLayout.setError(getString(R.string.cant_be_empty));
-            exit = false;
-        } else {
-            emailLayout.setErrorEnabled(false);
-        }
 
         if (keyInput.getText().toString().isEmpty()) {
             keyLayout.setError(getString(R.string.cant_be_empty));
@@ -106,6 +131,17 @@ public class LoginActivity extends AppCompatActivity {
             exit = false;
         } else {
             keyLayout.setErrorEnabled(false);
+        }
+
+        // if token mode don't check email
+        if (connectionMode.getCheckedChipId() == R.id.login_token) return exit;
+
+        if (emailInput.getText().toString().isEmpty()) {
+            emailLayout.setErrorEnabled(true);
+            emailLayout.setError(getString(R.string.cant_be_empty));
+            exit = false;
+        } else {
+            emailLayout.setErrorEnabled(false);
         }
 
         return exit;
