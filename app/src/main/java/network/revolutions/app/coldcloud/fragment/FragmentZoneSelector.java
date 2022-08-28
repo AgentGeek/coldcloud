@@ -1,5 +1,6 @@
 package network.revolutions.app.coldcloud.fragment;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -65,6 +66,10 @@ public class FragmentZoneSelector extends FragmentCC {
                 Toast.makeText(getContext(), R.string.please_wait_active, Toast.LENGTH_LONG).show();
                 return;
             }
+
+            // force reload of dashboard
+            requireContext().getSharedPreferences("DASHBOARD", Context.MODE_PRIVATE).edit().putBoolean("force_update", true).apply();
+            // set zone
             changeZone(zone);
         });
         recycler.setAdapter(adapter);

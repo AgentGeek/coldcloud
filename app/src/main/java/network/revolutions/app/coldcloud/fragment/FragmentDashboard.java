@@ -1,6 +1,8 @@
 package network.revolutions.app.coldcloud.fragment;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -112,6 +114,8 @@ public class FragmentDashboard extends FragmentCC {
 
     private boolean needUpdate() {
         if (lastUpdate == null) return true;
+        if (forcedUpdate()) return true;
+
         long diff = new Date().getTime() - lastUpdate.getTime();
         long minute = diff / 1000 / 60;
 
@@ -119,6 +123,16 @@ public class FragmentDashboard extends FragmentCC {
         Log.d("HERE", "compareDate: s: "+ diff/1000);
         Log.d("HERE", "compareDate: m: "+ diff/1000/60);
         return (minute >= 5);
+    }
+
+    private boolean forcedUpdate() {
+        SharedPreferences sharedP = requireContext().getSharedPreferences("DASHBOARD", Context.MODE_PRIVATE);
+
+        if (sharedP.getBoolean("force_update", false)) {
+            sharedP.edit().putBoolean("force_update", false).apply();
+            return true;
+        }
+        return false;
     }
 
     private void displayChart(ArrayList<ChartStat> stats) {
