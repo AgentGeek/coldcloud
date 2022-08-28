@@ -6,11 +6,14 @@ import android.content.SharedPreferences;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import network.revolutions.app.coldcloud.network.CFApi;
+
 public class User {
 
     private static String EMAIL = "";
     private static String KEY = "";
     private static String ACCOUNT_ID = "";
+    private static int MODE = -1;
 
     private static final String SP_NAME = "USER";
     private static final String TAG = "User";
@@ -18,10 +21,13 @@ public class User {
     public static boolean isConnected(Context context) {
         SharedPreferences sharedP = context.getSharedPreferences(SP_NAME, Context.MODE_PRIVATE);
 
-        String email = sharedP.getString("email", "");
         String apikey = sharedP.getString("apikey", "");
-
-        return !email.isEmpty() && !apikey.isEmpty();
+        if (sharedP.getInt("mode", -1) == CFApi.TYPE_MASTER_KEY) {
+            String email = sharedP.getString("email", "");
+            return !email.isEmpty() && !apikey.isEmpty();
+        } else {
+            return !apikey.isEmpty();
+        }
     }
 
     public static String getEmail(Context context) {
@@ -36,6 +42,13 @@ public class User {
         String key = context.getSharedPreferences(SP_NAME, Context.MODE_PRIVATE).getString("apikey", "");
         if (!key.isEmpty()) KEY = key;
         return key;
+    }
+
+    public static int getMode(Context context) {
+        if (MODE != -1) return MODE;
+        int mode = context.getSharedPreferences(SP_NAME, Context.MODE_PRIVATE).getInt("mode", -1);
+        if (mode != -1) MODE = mode;
+        return mode;
     }
 
     public static String getAccountId(Context context) {

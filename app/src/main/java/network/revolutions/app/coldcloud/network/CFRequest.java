@@ -24,6 +24,7 @@ public class CFRequest extends JsonObjectRequest {
     private final Listener listener;
     public String apikey = "";
     public String email = "";
+    public int mode = 0;
     public HashMap<String, String> addedHeader = new HashMap<>();
 
     public interface Listener {
@@ -54,7 +55,7 @@ public class CFRequest extends JsonObjectRequest {
             case 401:
                 return new VolleyError("401: Unauthorized");
             case 403:
-                return new VolleyError("403: Forbidden");
+                return new VolleyError(this.mode == CFApi.TYPE_TOKEN ? "403: Forbidden, Missing token permission" : "403: Forbidden");
             case 429:
                 return new VolleyError("429: Too many request, please wait a few");
             case 405:
@@ -96,8 +97,12 @@ public class CFRequest extends JsonObjectRequest {
         headers.put("Content-Type", "application/json");
         headers.putAll(addedHeader);
 
-        if (!apikey.isEmpty()) headers.put("X-Auth-Key", apikey);
-        if (!email.isEmpty()) headers.put("X-Auth-Email", email);
+        if (mode == CFApi.TYPE_MASTER_KEY) {
+            if (!apikey.isEmpty()) headers.put("X-Auth-Key", apikey);
+            if (!email.isEmpty()) headers.put("X-Auth-Email", email);
+        } else {
+            if (!apikey.isEmpty()) headers.put("Authorization", "Bearer "+apikey);
+        }
 
         return headers;
     }
@@ -105,5 +110,6 @@ public class CFRequest extends JsonObjectRequest {
     public void load(Context context) {
         email = User.getEmail(context);
         apikey = User.getKey(context);
+        mode = User.getMode(context);
     }
 }

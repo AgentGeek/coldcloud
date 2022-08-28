@@ -32,6 +32,9 @@ public class CFApi {
 
     private static final String TAG = "CFApi";
 
+    public static final int TYPE_MASTER_KEY = 0;
+    public static final int TYPE_TOKEN = 1;
+
     public static final String API_URL = "https://api.cloudflare.com/client/v4";
     public static final String STATUS_URL = "https://www.cloudflarestatus.com/";
     public static final String BLOG_URL = "https://blog.cloudflare.com/page/";
@@ -78,7 +81,7 @@ public class CFApi {
                     if (body.getJSONArray("errors").length() > 0) listener.onResult(false, new Exception(body.getJSONArray("errors").getJSONObject(0).getString("message")));
                     else listener.onResult(false, new Exception("Error reading cloudflare response"));
                 } else {
-                    saveCredential(context, email, apikey);
+                    saveCredential(context, email, apikey, CFApi.TYPE_MASTER_KEY);
                     listener.onResult(true, null);
                 }
             } catch (JSONException e) {
@@ -92,11 +95,46 @@ public class CFApi {
         requestQ.add(r);
     }
 
-    private static void saveCredential(Context context, String email, String apikey) {
+    public static void verifyToken(Context context, String token, TestListener listener) {
+        final String url = API_URL + "/user/tokens/verify";
+
+        CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
+            if (!result) {
+                if (error != null) {
+                    error.printStackTrace();
+                    Toast.makeText(context, error.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+                }
+                listener.onResult(false, error);
+                return;
+            }
+
+            try {
+                if (!body.getBoolean("success")) {
+                    if (body.getJSONArray("errors").length() > 0) Toast.makeText(context, body.getJSONArray("errors").getJSONObject(0).getString("message"), Toast.LENGTH_SHORT).show();
+                    else Toast.makeText(context, "Error reading cloudflare response", Toast.LENGTH_SHORT).show();
+                    listener.onResult(false, new Exception("Error reading cloudflare response"));
+                } else {
+                    saveCredential(context, "Token User", token, CFApi.TYPE_TOKEN);
+                    listener.onResult(true, null);
+                }
+            } catch (JSONException e) {
+                Logger.error(e);
+                Toast.makeText(context, e.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+                listener.onResult(false, e);
+            }
+        });
+
+        r.apikey = token;
+        r.mode = CFApi.TYPE_TOKEN;
+        requestQ.add(r);
+    }
+
+    private static void saveCredential(Context context, String email, String apikey, int mode) {
         Logger.info(TAG, "Saving credentials ...");
         SharedPreferences.Editor editor = context.getSharedPreferences("USER", Context.MODE_PRIVATE).edit();
         editor.putString("email", email);
         editor.putString("apikey", apikey);
+        editor.putInt("mode", mode);
         editor.apply();
     }
 
@@ -349,7 +387,11 @@ public class CFApi {
 
         CFRequest r = new CFRequest(Request.Method.GET, url, null, (result, body, error) -> {
             try {
-                listener.onResult(true, body.getJSONObject("result"));
+                if (!result) {
+                    listener.onResult(false, new JSONObject());
+                } else {
+                    listener.onResult(true, body.getJSONObject("result"));
+                }
             } catch (Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
