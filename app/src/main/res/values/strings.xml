@@ -1,5 +1,6 @@
 <resources>
     <string name="mapbox_access_token">${{ MAPBOX_ACCESS_TOKEN }}</string>
+    <string name="hamac_url">${{ HAMAC_URL }]</string>
 
     <string name="app_name">ColdCloud</string>
     <string name="dashboard">Dashboard</string>
@@ -290,5 +291,6 @@
     <string name="application_crash_text">The application has just crashed!\nWe are sorry about this inconvenience\nYou can help use thinking it by sending the crash report.\nYou choose, if you don\'t send the crash report and you are the only one to have this issues, we may not be enable to fix it.</string>
     <string name="send_crash">Send Crash Report</string>
     <string name="cd_crash">Crash</string>
+    <string name="master_key">Master Key</string>
 
 </resources>
