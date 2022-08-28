@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CompoundButton;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
@@ -24,6 +25,7 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
 
     private String actualStatus = "medium";
     private ProgressBar progress;
+    private ImageView errorImage;
     private SwitchMaterial attackMode;
 
     public AttackMode(FragmentDashboard parent) {
@@ -36,6 +38,7 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
 
         this.progress = view.findViewById(R.id.attack_mode_loading);
         this.attackMode = view.findViewById(R.id.attack_mode_switch);
+        this.errorImage = view.findViewById(R.id.attack_mode_error);
 
         container.addView(view);
     }
@@ -53,11 +56,14 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
         CFApi.getSetting(context, parent.zone.zoneId, KEY, (success, body) -> {
             progress.setVisibility(View.INVISIBLE);
             if (!success) {
-                Toast.makeText(parent.getContext(), "Error getting attack mode", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, "Error getting attack mode", Toast.LENGTH_SHORT).show();
+                attackMode.setEnabled(false);
+                errorImage.setVisibility(View.VISIBLE);
                 return;
             }
 
             try {
+                attackMode.setEnabled(true);
                 attackMode.setOnCheckedChangeListener(null);
 
                 actualStatus = body.getString("value");
@@ -67,9 +73,11 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
                 boolean enable = body.getString("value").equals("under_attack");
                 attackMode.setChecked(enable);
                 attackMode.setOnCheckedChangeListener(this);
+                errorImage.setVisibility(View.INVISIBLE);
             } catch (JSONException e) {
                 e.printStackTrace();
                 Toast.makeText(parent.getContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
+                errorImage.setVisibility(View.VISIBLE);
             }
         });
     }
