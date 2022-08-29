@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 - Fix bug when back is pressed
 - Test Token before adding it
 - Alert are now better displayed
+- Better image loader + cache
 
 ## [0.1.6] - 2022-07-22
 - Add application crash report

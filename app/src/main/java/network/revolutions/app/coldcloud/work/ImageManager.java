@@ -1,5 +1,6 @@
 package network.revolutions.app.coldcloud.work;
 
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -10,19 +11,20 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 
 import network.revolutions.app.coldcloud.object.Logger;
 
 public class ImageManager {
 
     private static final String TAG = "ImageManager";
+    private static Executor executor = null;
 
-    public static Builder with(Context context) {
-        return new Builder(context);
-    }
-
-    public static void verify(Context context) {
+    public static void start(Context context) {
         try {
+            executor = Executors.newFixedThreadPool(6);
+
             String path = context.getExternalMediaDirs()[0].getPath() + "/img/";
             File folder = new File(path);
             if (!folder.isDirectory() || !folder.exists()) {
@@ -37,28 +39,30 @@ public class ImageManager {
         }
     }
 
-    private static void run(Builder builder) {
-        // convert to id
-        builder.id = getId(builder.source);
-        Logger.info(TAG, String.format("From id: %s -> %s", builder.source, builder.id));
+    private static void execute(Builder builder) {
+        // running on background
 
-        // try load img from cache
-        Bitmap bitmap = loadFromCache(builder);
+        // try load bitmap from cache
+        builder.bitmap = loadFromCache(builder);
 
         // download image if null
-        if (bitmap == null) {
-            Logger.info(TAG, String.format("%s not found in cache downloading ...", builder.id));
-            bitmap = downloadImage(builder.source);
-            saveImage(builder, bitmap);
+        if (builder.bitmap == null) {
+            Logger.info(TAG, String.format("%s not found in cache, downloading ...", builder.id));
+            builder.bitmap = downloadImage(builder.source);
+            saveImage(builder, builder.bitmap);
         }
 
-        // show image
-        builder.imageView.setImageBitmap(bitmap);
+        // set bitmap to image
+        builder.activity.runOnUiThread(() -> builder.imageView.setImageBitmap(builder.bitmap));
     }
+
+    /*
+        Load from cache
+     */
 
     private static Bitmap loadFromCache(Builder builder) {
         try {
-            File file = new File(builder.context.getExternalMediaDirs()[0].getPath() + "/img/" + builder.id);
+            File file = new File(builder.activity.getExternalMediaDirs()[0].getPath() + "/img/" + builder.id);
             if (!file.exists()) return null;
             return BitmapFactory.decodeFile(file.getPath());
         } catch (Exception e) {
@@ -67,14 +71,9 @@ public class ImageManager {
         }
     }
 
-    private static String getId(String source) {
-        String id = source.replace("://", "");
-        id = id.replace("https", "");
-        id = id.replace("http", "");
-        id = id.replace("/", "_");
-        id = id.replace("?", "__");
-        return id;
-    }
+    /*
+        Download from internet
+     */
 
     private static Bitmap downloadImage(String source) {
         try {
@@ -91,10 +90,10 @@ public class ImageManager {
     }
 
     private static void saveImage(Builder builder, Bitmap bitmap) {
-        File file = new File(builder.context.getExternalMediaDirs()[0].getPath() + "/img/" + builder.id);
-        Logger.info(String.format("save image: %s", file.getPath()));
-
         try {
+            File file = new File(builder.activity.getExternalMediaDirs()[0].getPath() + "/img/" + builder.id);
+            Logger.info(String.format("save image: %s", file.getPath()));
+
             if (!file.exists()) file.createNewFile();
             FileOutputStream out = new FileOutputStream(file.getPath());
             bitmap.compress(Bitmap.CompressFormat.PNG, 80, out);
@@ -107,19 +106,26 @@ public class ImageManager {
         Builder
      */
 
+    public static Builder with(Activity activity) {
+        return new Builder(activity);
+    }
+
     public static class Builder implements Runnable {
 
-        public String id;
+        public String id = "";
         public String source = "";
         public ImageView imageView = null;
-        public Context context;
+        public Bitmap bitmap = null;
+        public Activity activity;
 
-        public Builder(Context context) {
-            this.context = context;
+        public Builder(Activity activity) {
+            this.activity = activity;
         }
 
         public Builder load(String url) {
             this.source = url;
+            this.id = getId();
+            Logger.info(TAG, String.format("From id: %s -> %s", source, id));
             return this;
         }
 
@@ -128,8 +134,17 @@ public class ImageManager {
             return this;
         }
 
+        private String getId() {
+            String id = source.replace("://", "");
+            id = id.replace("https", "");
+            id = id.replace("http", "");
+            id = id.replace("/", "_");
+            id = id.replace("?", "__");
+            return id;
+        }
+
         public void run() {
-            ImageManager.run(this);
+            executor.execute(() -> ImageManager.execute(this));
         }
     }
 
