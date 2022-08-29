@@ -178,7 +178,7 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
 
         if (pageLatest == 0) {
             latest = topics;
-            adapterLatest = new TopicAdapter(getContext(), latest);
+            adapterLatest = new TopicAdapter(requireActivity(), latest);
             adapterLatest.setListener(this);
             recycler.setLayoutManager(new LinearLayoutManager(getContext()));
             recycler.setAdapter(adapterLatest);
@@ -237,7 +237,7 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
 
         if (pageTop == 0) {
             tops = topics;
-            adapterTop = new TopicAdapter(getContext(), tops);
+            adapterTop = new TopicAdapter(requireActivity(), tops);
             adapterTop.setListener(this);
             recycler.setLayoutManager(new LinearLayoutManager(getContext()));
             recycler.setAdapter(adapterTop);
@@ -280,7 +280,7 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
     private void showSearchResult() {
         if (!isVisible()) return;
         recycler.setLayoutManager(new LinearLayoutManager(getContext()));
-        adapterSearch = new TopicAdapter(getContext(), searchResult);
+        adapterSearch = new TopicAdapter(requireActivity(), searchResult);
         adapterSearch.setListener(this);
         recycler.setAdapter(adapterSearch);
         setLoading(false);

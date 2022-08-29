@@ -72,7 +72,7 @@ public class FragmentTopic extends FragmentCC {
     }
 
     private void drawContent() {
-        adapter = new PostAdapter(getContext(), topic);
+        adapter = new PostAdapter(requireActivity(), topic);
         recycler.setLayoutManager(new LinearLayoutManager(getContext()));
         recycler.setAdapter(adapter);
 

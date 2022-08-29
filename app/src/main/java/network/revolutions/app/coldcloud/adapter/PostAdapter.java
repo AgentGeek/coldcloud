@@ -1,5 +1,6 @@
 package network.revolutions.app.coldcloud.adapter;
 
+import android.app.Activity;
 import android.content.Context;
 import android.text.Html;
 import android.text.method.LinkMovementMethod;
@@ -22,7 +23,7 @@ import network.revolutions.app.coldcloud.work.ImageManager;
 public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     private final Topic topic;
-    private final Context context;
+    private final Activity context;
     private final LayoutInflater inflater;
     private final ArrayList<Topic.Post> posts;
 
@@ -32,7 +33,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private static final int SPLIT = 3;
 
 
-    public PostAdapter(Context context, Topic topic) {
+    public PostAdapter(Activity context, Topic topic) {
         this.inflater = LayoutInflater.from(context);
         this.topic = topic;
         this.posts = topic.posts;
@@ -97,7 +98,7 @@ public class PostAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         private void buildContent(Topic.Post post) {
             container.removeAllViews();
             for (Topic.Content content : post.content) {
-                container.addView(content.build(container.getContext(), inflater, container));
+                container.addView(content.build(context, inflater, container));
             }
         }
     }

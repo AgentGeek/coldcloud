@@ -99,7 +99,7 @@ public class FragmentCloudflareBlog extends FragmentCC implements CFPostsAdapter
         try {
             if (page == 1) {
                 posts = new ArrayList<>();
-                adapter = new CFPostsAdapter(getContext(), posts);
+                adapter = new CFPostsAdapter(requireActivity(), posts);
                 adapter.setListener(this);
                 recycler.setLayoutManager(new LinearLayoutManager(getContext()));
                 recycler.setAdapter(adapter);

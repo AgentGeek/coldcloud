@@ -1,6 +1,7 @@
 package network.revolutions.app.coldcloud.adapter;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -29,18 +30,19 @@ import java.util.ArrayList;
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.object.CFPost;
 import network.revolutions.app.coldcloud.work.DownloadImageWork;
+import network.revolutions.app.coldcloud.work.ImageManager;
 
 public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     private final ArrayList<CFPost.Content> contents;
     private final LayoutInflater inflater;
-    private final Context context;
+    private final Activity context;
     private final CFPost post;
 
     private final static int TYPE_AUTHORS = 9998;
     private final static int TYPE_TAGS = 9999;
 
-    public CFPostContentAdapter(Context context, CFPost post) {
+    public CFPostContentAdapter(Activity context, CFPost post) {
         this.inflater = LayoutInflater.from(context);
         this.contents = post.contents;
         this.context = context;
@@ -99,7 +101,7 @@ public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.View
                 ((ViewTitle) holder).bind(content);
                 break;
             case CFPost.Content.TYPE_IMG:
-                ((ViewImg) holder).bind(content);
+                ((ViewImg) holder).bind(content, context);
                 break;
             case CFPost.Content.TYPE_QUOTE:
                 ((ViewQuote) holder).bind(content);
@@ -226,15 +228,15 @@ public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.View
 
     public static class ViewImg extends RecyclerView.ViewHolder {
 
-        final ImageView img;
+        private final ImageView img;
 
         ViewImg(View itemView) {
             super(itemView);
             img = itemView.findViewById(R.id.post_img);
         }
 
-        public void bind(CFPost.Content content) {
-            new DownloadImageWork(img).execute(content.getImg());
+        public void bind(CFPost.Content content, Activity context) {
+            ImageManager.with(context).load(content.getImg()).into(img).run();
         }
     }
 

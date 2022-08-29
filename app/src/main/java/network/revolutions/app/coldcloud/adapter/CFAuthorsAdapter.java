@@ -1,5 +1,6 @@
 package network.revolutions.app.coldcloud.adapter;
 
+import android.app.Activity;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,14 +16,17 @@ import java.util.ArrayList;
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.object.CFPost;
 import network.revolutions.app.coldcloud.work.DownloadImageWork;
+import network.revolutions.app.coldcloud.work.ImageManager;
 
 public class CFAuthorsAdapter extends RecyclerView.Adapter<CFAuthorsAdapter.ViewHolder> {
 
+    private final Activity context;
     private final LayoutInflater inflater;
     private final ArrayList<CFPost.Author> authors;
 
-    public CFAuthorsAdapter(Context context, ArrayList<CFPost.Author> authors) {
+    public CFAuthorsAdapter(Activity context, ArrayList<CFPost.Author> authors) {
         this.inflater = LayoutInflater.from(context);
+        this.context = context;
         this.authors = authors;
     }
 
@@ -35,7 +39,7 @@ public class CFAuthorsAdapter extends RecyclerView.Adapter<CFAuthorsAdapter.View
 
     @Override
     public void onBindViewHolder(@NonNull CFAuthorsAdapter.ViewHolder holder, int position) {
-        holder.bind(authors.get(position));
+        holder.bind(authors.get(position), context);
     }
 
     @Override
@@ -55,9 +59,10 @@ public class CFAuthorsAdapter extends RecyclerView.Adapter<CFAuthorsAdapter.View
         }
 
 
-        public void bind(CFPost.Author author) {
+        public void bind(CFPost.Author author, Activity context) {
             name.setText(author.name);
-            new DownloadImageWork(img).execute(author.avatar);
+            ImageManager.with(context).load(author.avatar).into(img).run();
+            //new DownloadImageWork(img).execute(author.avatar);
         }
     }
 }

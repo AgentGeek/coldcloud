@@ -1,5 +1,6 @@
 package network.revolutions.app.coldcloud.adapter;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -24,7 +25,7 @@ import network.revolutions.app.coldcloud.work.ImageManager;
 
 public class TopicAdapter  extends RecyclerView.Adapter<TopicAdapter.ViewHolder> {
 
-    private final Context context;
+    private final Activity context;
     private final LayoutInflater inflater;
     private final ArrayList<Topic> topics;
     private TopicListener listener = null;
@@ -33,7 +34,7 @@ public class TopicAdapter  extends RecyclerView.Adapter<TopicAdapter.ViewHolder>
         void onTopicSelected(Topic topic);
     }
 
-    public TopicAdapter(Context context, ArrayList<Topic> topics) {
+    public TopicAdapter(Activity context, ArrayList<Topic> topics) {
         this.inflater = LayoutInflater.from(context);
         this.topics = topics;
         this.context = context;

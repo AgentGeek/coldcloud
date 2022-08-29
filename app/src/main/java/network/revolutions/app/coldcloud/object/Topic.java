@@ -1,6 +1,7 @@
 package network.revolutions.app.coldcloud.object;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.text.Html;
@@ -164,7 +165,7 @@ public class Topic {
         }
 
         @SuppressLint("DefaultLocale")
-        public View build(Context context, LayoutInflater inflater, LinearLayout container) {
+        public View build(Activity context, LayoutInflater inflater, LinearLayout container) {
             if (type == TEXT) {
                 TextView text = new TextView(context);
                 text.setText(Html.fromHtml(content));
@@ -195,7 +196,6 @@ public class Topic {
                 ((TextView) viewQuote.findViewById(R.id.quote_content)).setText(Html.fromHtml(quote.content));
                 ((TextView) viewQuote.findViewById(R.id.quote_content)).setMovementMethod(LinkMovementMethod.getInstance());
                 ImageManager.with(context).load(quote.avatar).into((ImageView) viewQuote.findViewById(R.id.quote_avatar)).run();
-
                 //new DownloadImageWork((ImageView) viewQuote.findViewById(R.id.quote_avatar)).execute(quote.avatar);
                 return viewQuote;
             }

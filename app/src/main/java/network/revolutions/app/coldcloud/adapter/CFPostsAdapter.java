@@ -1,6 +1,7 @@
 package network.revolutions.app.coldcloud.adapter;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -26,13 +27,13 @@ public class CFPostsAdapter extends RecyclerView.Adapter<CFPostsAdapter.ViewHold
     private final LayoutInflater inflater;
     private final ArrayList<CFPost> posts;
     private PostListener listener = null;
-    private final Context context;
+    private final Activity context;
 
     public interface PostListener {
         void onPostClicked(CFPost post);
     }
 
-    public CFPostsAdapter(Context context, ArrayList<CFPost> posts) {
+    public CFPostsAdapter(Activity context, ArrayList<CFPost> posts) {
         this.context = context;
         this.inflater = LayoutInflater.from(context);
         this.posts = posts;
