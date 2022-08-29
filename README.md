@@ -13,14 +13,14 @@ Here the different token permissions that you can add to enable/disable some fea
 > `Zone.Zone Settings`  
 > Read|Edit "Under Attack", "Development Mode", Zone configuration, SSL/TLS configuration
 >
-> `Zone.SSL and Certificates`
-> Read Certificates
+> `Zone.SSL and Certificates`  
+> Read Certificates  
 > 
-> `User.Memberships - ?`
-> Notification not available yet with token
+> `User.Memberships - ?`  
+> Notification not available yet with token  
 > 
-> `Zone.Zone - Zone.Firewall Services`
-> Read Firewall Event & Rules
+> `Zone.Zone - Zone.Firewall Services`  
+> Read Firewall Event & Rules  
 
 ## RoadMap
 
