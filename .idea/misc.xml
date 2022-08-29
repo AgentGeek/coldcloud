@@ -187,14 +187,26 @@
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/firewall.xml" value="0.15888157894736843" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/navigation.xml" value="0.15855263157894736" />
         <entry key="..\:/Users/Robot/Documents/ColdCloud/app/src/main/res/menu/topic.xml" value="0.1825657894736842" />
+        <entry key="app/src/main/res/drawable/ic_check.xml" value="0.1525" />
         <entry key="app/src/main/res/drawable/ic_face_explode.xml" value="0.114" />
+        <entry key="app/src/main/res/drawable/ic_star.xml" value="0.1525" />
+        <entry key="app/src/main/res/drawable/ic_trash.xml" value="0.1525" />
+        <entry key="app/src/main/res/drawable/ic_warning.xml" value="0.1525" />
+        <entry key="app/src/main/res/drawable/ic_web.xml" value="0.1525" />
         <entry key="app/src/main/res/layout/activity_error.xml" value="0.12604166666666666" />
         <entry key="app/src/main/res/layout/activity_login.xml" value="0.22056159420289856" />
+        <entry key="app/src/main/res/layout/activity_main.xml" value="0.22056159420289856" />
+        <entry key="app/src/main/res/layout/alert.xml" value="0.22056159420289856" />
         <entry key="app/src/main/res/layout/dialog_stack_trace.xml" value="0.22056159420289856" />
+        <entry key="app/src/main/res/layout/fragment_login.xml" value="0.22056159420289856" />
+        <entry key="app/src/main/res/layout/fragment_recycler.xml" value="0.22056159420289856" />
+        <entry key="app/src/main/res/layout/fragment_token_tester.xml" value="0.21666666666666667" />
         <entry key="app/src/main/res/layout/map.xml" value="0.17135416666666667" />
         <entry key="app/src/main/res/layout/module_attack_mode.xml" value="0.1" />
         <entry key="app/src/main/res/layout/module_dev_mode.xml" value="0.1" />
         <entry key="app/src/main/res/layout/param_boolean.xml" value="0.20625" />
+        <entry key="app/src/main/res/layout/row_tester.xml" value="0.22056159420289856" />
+        <entry key="app/src/main/res/menu/tester.xml" value="0.25729166666666664" />
       </map>
     </option>
   </component>
