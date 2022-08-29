@@ -1,0 +1,59 @@
+package network.revolutions.app.coldcloud.tester;
+
+import android.content.Context;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.Date;
+
+import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
+import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
+import network.revolutions.app.coldcloud.module.TimeRange;
+import network.revolutions.app.coldcloud.network.CFApi;
+
+public class GraphTester extends Tester {
+
+    public GraphTester(Context context) {
+        super(context);
+        this.name = "GraphQL";
+        this.permission = "Zone.Analytics";
+    }
+
+    @Override
+    public void runTest(int position, TokenTestAdapter adapter, String zone, TestListener listener) {
+        super.runTest(position, adapter, zone, listener);
+        setLoading(true);
+
+        try {
+            JSONObject data = FragmentDashboard.getDashboardData(
+                    context,
+                    R.raw.graphql_dashboard,
+                    TimeRange.getRange(TimeRange.TIME_24HOURS),
+                    zone,
+                    TimeRange.TIME_24HOURS
+            );
+
+            CFApi.graphql(context, data, (success, body) -> {
+                if (!success) {
+                    this.icon = ERROR;
+                    this.result = "No analytics permission";
+                } else {
+                    this.icon = SUCCESS;
+                    this.result = "Analytics can be read";
+                }
+
+                setLoading(false);
+                listener.onFinish(zone);
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+            this.result = "Error parsing GraphQL data";
+            this.icon = ERROR;
+            setLoading(false);
+            listener.onFinish(zone);
+        }
+    }
+
+}

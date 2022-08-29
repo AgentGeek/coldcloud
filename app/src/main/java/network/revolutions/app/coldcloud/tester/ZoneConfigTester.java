@@ -1,0 +1,85 @@
+package network.revolutions.app.coldcloud.tester;
+
+import android.content.Context;
+import android.view.View;
+import android.widget.Toast;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
+import network.revolutions.app.coldcloud.module.DevMode;
+import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.object.DNSRecord;
+import network.revolutions.app.coldcloud.object.Parser;
+import network.revolutions.app.coldcloud.object.Zone;
+import network.revolutions.app.coldcloud.ui.Alert;
+
+public class ZoneConfigTester extends Tester {
+
+    public ZoneConfigTester(Context context) {
+        super(context);
+        this.name = "Settings";
+        this.permission = "Zone.Zone Settings";
+    }
+
+    @Override
+    public void runTest(int position, TokenTestAdapter adapter, String zone, TestListener listener) {
+        super.runTest(position, adapter, zone, listener);
+        setLoading(true);
+
+        CFApi.getSetting(context, zone, DevMode.KEY, (success, body) -> {
+            if (!success) {
+                this.icon = ERROR;
+                this.result = "No read permission";
+                setLoading(false);
+                listener.onFinish(zone);
+                return;
+            }
+
+            try {
+                boolean value = Parser.parseBoolean(body.getString("value"));
+                tryEdit(zone, listener, value);
+            } catch (JSONException e) {
+                this.icon = ERROR;
+                this.result = "Error reading config";
+                setLoading(false);
+                listener.onFinish(zone);
+            }
+        });
+    }
+
+    private void tryEdit(String zone, TestListener listener, boolean value) {
+        Zone z = new Zone();
+        z.zoneId = zone;
+        z.planId = Zone.PLAN_FREE;
+
+        CFApi.setSetting(context, z, DevMode.KEY, Parser.convertBoolean(!value), (success, body) -> {
+            if (!success) {
+                this.icon = WARNING;
+                this.result = "Can read config, no edit permission";
+                setLoading(false);
+                listener.onFinish(zone);
+                return;
+            }
+
+            reverseChange(z, listener, value);
+        }, "value", Zone.PLAN_FREE);
+    }
+
+    private void reverseChange(Zone zone, TestListener listener, boolean value) {
+        CFApi.setSetting(context, zone, DevMode.KEY, Parser.convertBoolean(value), (success, body) -> {
+            if (!success) {
+                this.icon = ERROR;
+                this.result = "Can read config, error reversing value";
+            } else {
+                this.icon = SUCCESS;
+                this.result = "Can read and edit config";
+            }
+
+            setLoading(false);
+            listener.onFinish(zone.zoneId);
+        }, "value", Zone.PLAN_FREE);
+    }
+
+}
