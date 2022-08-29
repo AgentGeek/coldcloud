@@ -56,6 +56,10 @@ public class TimeRange extends Module implements View.OnClickListener {
     }
 
     public long getRange() {
+        return getRange(selected);
+    }
+
+    static public long getRange(int selected) {
         if (selected == TIME_7DAYS) {
             return (7 * 24 * 60 * 60 * 1000);
         } else if (selected == TIME_30DAYS) {

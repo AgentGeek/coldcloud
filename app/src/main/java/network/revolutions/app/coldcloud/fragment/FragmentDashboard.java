@@ -162,7 +162,13 @@ public class FragmentDashboard extends FragmentCC {
             setModuleLoading(R.id.security_progress, true);
             setModuleLoading(R.id.performance_progress, true);
             setModuleLoading(R.id.map_progress, true);
-            JSONObject data = getDashboardData();
+            JSONObject data = getDashboardData(
+                    requireContext(),
+                    moduleTimeRange.selected == TimeRange.TIME_24HOURS ? R.raw.graphql_dashboard : R.raw.graphql_dashboard_day,
+                    moduleTimeRange.getRange(),
+                    zone.zoneId,
+                    moduleTimeRange.selected
+            );
 
             CFApi.graphql(getMain(), data, (success, body) -> {
                 try {
@@ -187,8 +193,12 @@ public class FragmentDashboard extends FragmentCC {
         }
     }
 
-    private JSONObject getDashboardData() throws Exception {
-        InputStream is = getResources().openRawResource(moduleTimeRange.selected == TimeRange.TIME_24HOURS ? R.raw.graphql_dashboard : R.raw.graphql_dashboard_day);
+    /*
+        Static
+     */
+
+    public static JSONObject getDashboardData(Context context, int file, long range, String zoneId, int timeRange) throws Exception {
+        InputStream is = context.getResources().openRawResource(file);
         byte[] b = new byte[is.available()];
         is.read(b);
 
@@ -197,12 +207,12 @@ public class FragmentDashboard extends FragmentCC {
         Log.d("DEBUG", "getDashboardData: "+query);
 
         Date until = new Date();
-        Date since = new Date(until.getTime() - moduleTimeRange.getRange());
+        Date since = new Date(until.getTime() - range);
 
         JSONObject variables = new JSONObject();
-        variables.put("zoneTag", zone.zoneId);
-        variables.put("until", getJSONDateForGraphQL(until));
-        variables.put("since", getJSONDateForGraphQL(since));
+        variables.put("zoneTag", zoneId);
+        variables.put("until", getJSONDateForGraphQL(until, timeRange));
+        variables.put("since", getJSONDateForGraphQL(since, timeRange));
 
         JSONObject data = new JSONObject();
         data.put("variables", variables);
@@ -213,8 +223,8 @@ public class FragmentDashboard extends FragmentCC {
     }
 
     @SuppressLint("DefaultLocale")
-    private String getJSONDateForGraphQL(Date date) {
-        if (moduleTimeRange.selected != TimeRange.TIME_24HOURS) {
+    static private String getJSONDateForGraphQL(Date date, int timeRange) {
+        if (timeRange != TimeRange.TIME_24HOURS) {
             Calendar cal = Calendar.getInstance();
             cal.setTime(date);
             @SuppressLint("SimpleDateFormat") SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");

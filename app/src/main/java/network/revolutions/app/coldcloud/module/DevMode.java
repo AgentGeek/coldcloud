@@ -21,7 +21,7 @@ import network.revolutions.app.coldcloud.ui.Alert;
 
 public class DevMode extends Module implements CompoundButton.OnCheckedChangeListener {
 
-    private static final String KEY = "development_mode";
+    public static final String KEY = "development_mode";
 
     private ProgressBar progress;
     private ImageView errorImage;
