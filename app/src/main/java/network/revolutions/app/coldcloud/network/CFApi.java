@@ -297,6 +297,10 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
+                if (!result) {
+                    listener.onResult(false, new ArrayList<>());
+                    return;
+                }
                 if (body.isNull("result"))
                     listener.onResult(true, new ArrayList<>());
                 else
