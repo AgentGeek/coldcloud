@@ -1,8 +1,19 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## [0.1.6] - 2022
+## [0.1.8] - 2022
 - [!] Add firewall rule
+- [!] Change layout depending token permissions
+
+## [0.1.7] - 2022
+- Add the possibility to use revocable token
+- Fix bug when dashboard was not updated when changing zone
+- Fix bug when back is pressed
+- Test Token before adding it
+- Alert are now better displayed
+
+## [0.1.6] - 2022-07-22
+- Add crash reporter
 
 ## [0.1.5] - 2022-07-03
 - Fix some bug
