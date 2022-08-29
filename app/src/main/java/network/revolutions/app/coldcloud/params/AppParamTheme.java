@@ -19,7 +19,6 @@ import network.revolutions.app.coldcloud.object.Zone;
 public class AppParamTheme extends Param implements AdapterView.OnItemSelectedListener {
 
     private Spinner spinner;
-    private ArrayAdapter<CharSequence> adapter;
     Activity activity = null;
 
     public AppParamTheme setActivity(Activity activity) {
@@ -36,7 +35,7 @@ public class AppParamTheme extends Param implements AdapterView.OnItemSelectedLi
         ((TextView) root.findViewById(R.id.param_description)).setText(R.string.app_theme_description);
 
         spinner = root.findViewById(R.id.param_spinner);
-        adapter = ArrayAdapter.createFromResource(parent.getContext(), R.array.available_theme, android.R.layout.simple_spinner_item);
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(parent.getContext(), R.array.available_theme, android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(adapter);
         spinner.setOnItemSelectedListener(this);

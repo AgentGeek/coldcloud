@@ -1,7 +1,5 @@
 package network.revolutions.app.coldcloud.object;
 
-import android.app.Activity;
-
 import java.util.ArrayList;
 
 import network.revolutions.app.coldcloud.MainActivity;

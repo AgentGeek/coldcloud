@@ -1,7 +1,6 @@
 package network.revolutions.app.coldcloud.adapter;
 
 import android.app.Activity;
-import android.content.Context;
 import android.text.Html;
 import android.text.method.LinkMovementMethod;
 import android.view.LayoutInflater;

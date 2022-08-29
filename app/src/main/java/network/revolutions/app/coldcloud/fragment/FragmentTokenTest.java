@@ -22,7 +22,6 @@ import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.activity.LoginActivity;
 import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
-import network.revolutions.app.coldcloud.object.Certificate;
 import network.revolutions.app.coldcloud.object.User;
 import network.revolutions.app.coldcloud.tester.CertificateTester;
 import network.revolutions.app.coldcloud.tester.DNSTester;

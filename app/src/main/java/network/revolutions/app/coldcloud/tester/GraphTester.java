@@ -2,10 +2,7 @@ package network.revolutions.app.coldcloud.tester;
 
 import android.content.Context;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
-
-import java.util.Date;
 
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;

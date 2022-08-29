@@ -6,7 +6,6 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -36,9 +35,7 @@ public class LoginActivity extends AppCompatActivity {
 
         toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        toolbar.setNavigationOnClickListener(view -> {
-            fragmentTokenTest.stop();
-        });
+        toolbar.setNavigationOnClickListener(view -> fragmentTokenTest.stop());
 
         progress = findViewById(R.id.progress);
         fragmentLogin = new FragmentLogin();

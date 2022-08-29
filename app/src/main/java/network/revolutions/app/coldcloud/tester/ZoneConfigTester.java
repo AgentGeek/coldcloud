@@ -1,19 +1,14 @@
 package network.revolutions.app.coldcloud.tester;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.Toast;
 
 import org.json.JSONException;
-import org.json.JSONObject;
 
 import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
 import network.revolutions.app.coldcloud.module.DevMode;
 import network.revolutions.app.coldcloud.network.CFApi;
-import network.revolutions.app.coldcloud.object.DNSRecord;
 import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Zone;
-import network.revolutions.app.coldcloud.ui.Alert;
 
 public class ZoneConfigTester extends Tester {
 

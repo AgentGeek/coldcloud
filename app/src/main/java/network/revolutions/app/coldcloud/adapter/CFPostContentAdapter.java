@@ -2,7 +2,6 @@ package network.revolutions.app.coldcloud.adapter;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.text.Html;
@@ -29,7 +28,6 @@ import java.util.ArrayList;
 
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.object.CFPost;
-import network.revolutions.app.coldcloud.work.DownloadImageWork;
 import network.revolutions.app.coldcloud.work.ImageManager;
 
 public class CFPostContentAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {

@@ -2,13 +2,8 @@ package network.revolutions.app.coldcloud.tester;
 
 import android.content.Context;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
-import network.revolutions.app.coldcloud.fragment.FragmentFirewall;
 import network.revolutions.app.coldcloud.network.CFApi;
-import network.revolutions.app.coldcloud.object.DNSRecord;
 
 public class FirewallTester extends Tester {
 

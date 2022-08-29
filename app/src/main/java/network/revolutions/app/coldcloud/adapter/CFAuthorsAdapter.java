@@ -1,7 +1,6 @@
 package network.revolutions.app.coldcloud.adapter;
 
 import android.app.Activity;
-import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,7 +14,6 @@ import java.util.ArrayList;
 
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.object.CFPost;
-import network.revolutions.app.coldcloud.work.DownloadImageWork;
 import network.revolutions.app.coldcloud.work.ImageManager;
 
 public class CFAuthorsAdapter extends RecyclerView.Adapter<CFAuthorsAdapter.ViewHolder> {

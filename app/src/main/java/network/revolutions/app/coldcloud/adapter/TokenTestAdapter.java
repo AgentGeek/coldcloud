@@ -14,8 +14,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 import network.revolutions.app.coldcloud.R;
-import network.revolutions.app.coldcloud.object.DNSRecord;
-import network.revolutions.app.coldcloud.object.Zone;
 import network.revolutions.app.coldcloud.tester.Tester;
 
 public class TokenTestAdapter extends RecyclerView.Adapter<TokenTestAdapter.ViewHolder> {
@@ -45,7 +43,7 @@ public class TokenTestAdapter extends RecyclerView.Adapter<TokenTestAdapter.View
         return testers.size();
     }
 
-    public class ViewHolder extends RecyclerView.ViewHolder {
+    public static class ViewHolder extends RecyclerView.ViewHolder {
 
         public ProgressBar progress;
         public TextView title;
