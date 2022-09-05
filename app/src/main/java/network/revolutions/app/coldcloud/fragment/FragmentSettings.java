@@ -20,6 +20,7 @@ import java.util.Locale;
 import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.activity.LoginActivity;
+import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.User;
 import network.revolutions.app.coldcloud.object.Param;
 import network.revolutions.app.coldcloud.object.Parameter;
@@ -115,6 +116,7 @@ public class FragmentSettings extends FragmentCC  {
     }
 
     private void buildTokenRefresh() {
+        if (User.getMode(requireContext()) != CFApi.TYPE_TOKEN) return;
         View view = getLayoutInflater().inflate(R.layout.row_setting_category, container, false);
         ((TextView) view.findViewById(R.id.category_name)).setText(getString(R.string.refresh_token));
         ((ImageView) view.findViewById(R.id.category_icon)).setImageResource(R.drawable.ic_key);
