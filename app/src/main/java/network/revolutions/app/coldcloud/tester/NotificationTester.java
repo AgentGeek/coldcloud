@@ -4,8 +4,11 @@ import android.content.Context;
 
 import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
 import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class NotificationTester extends Tester {
+
+    private static final String key = LayoutManager.NOTIFICATIONS;
 
     public NotificationTester(Context context) {
         super(context);
@@ -19,6 +22,7 @@ public class NotificationTester extends Tester {
 
         this.icon = WARNING;
         this.result = "Notifications not available with token";
+        setLayout(key, false);
         setLoading(false);
         listener.onFinish(zone);
 

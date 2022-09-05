@@ -8,8 +8,12 @@ import org.json.JSONObject;
 import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.DNSRecord;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class DNSTester extends Tester {
+
+    static private final String key = LayoutManager.DNS;
+    static private final String keyEdit = LayoutManager.DNS_EDIT;
 
     public DNSTester(Context context) {
         super(context);
@@ -26,12 +30,14 @@ public class DNSTester extends Tester {
             if (!success) {
                 this.icon = ERROR;
                 this.result = "Error reading dns records";
+                setLayout(key, keyEdit, false);
                 setLoading(false);
                 listener.onFinish(zone);
                 return;
             } else if (records.size() <= 0) {
                 this.icon = WARNING;
                 this.result = "Can read dns records";
+                setLayout(keyEdit, false);
                 setLoading(false);
                 listener.onFinish(zone);
                 return;
@@ -47,6 +53,7 @@ public class DNSTester extends Tester {
                 if (!success) {
                     this.icon = WARNING;
                     this.result = "Can read dns records, no edit permission";
+                    setLayout(keyEdit, false);
                     setLoading(false);
                     listener.onFinish(zone);
                     return;
@@ -58,6 +65,7 @@ public class DNSTester extends Tester {
                     e.printStackTrace();
                     this.icon = ERROR;
                     this.result = "Can read dns records, error removing test cname";
+                    setLayout(keyEdit, false);
                     setLoading(false);
                     listener.onFinish(zone);
                 }
@@ -66,6 +74,7 @@ public class DNSTester extends Tester {
             e.printStackTrace();
             this.icon = WARNING;
             this.result = "Can read dns records";
+            setLayout(keyEdit, false);
             setLoading(false);
             listener.onFinish(zone);
         }

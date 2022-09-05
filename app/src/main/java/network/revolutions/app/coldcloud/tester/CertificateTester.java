@@ -4,8 +4,11 @@ import android.content.Context;
 
 import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
 import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class CertificateTester extends Tester {
+
+    private static final String key = LayoutManager.CERTIFICATES;
 
     public CertificateTester(Context context) {
         super(context);
@@ -23,6 +26,7 @@ public class CertificateTester extends Tester {
             if (!success) {
                 this.icon = WARNING;
                 this.result = "Can't read certificates";
+                setLayout(key, false);
             } else {
                 this.icon = SUCCESS;
                 this.result = "Can read certificates";

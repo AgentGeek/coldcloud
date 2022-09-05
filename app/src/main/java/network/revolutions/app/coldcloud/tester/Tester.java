@@ -6,8 +6,11 @@ import android.text.SpannableString;
 import android.text.style.ForegroundColorSpan;
 import android.view.View;
 
+import java.util.ArrayList;
+
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class Tester {
 
@@ -68,6 +71,19 @@ public class Tester {
 
         this.loading = show;
         this.adapter.notifyItemChanged(position);
+    }
+
+    public void setLayout(String key, boolean value) {
+        LayoutManager.set(key, value);
+    }
+    public void setLayout(String key, String keyEdit, boolean value) {
+        setLayout(key, value);
+        setLayout(keyEdit, value);
+    }
+    public void setLayout(ArrayList<String> keys, boolean value) {
+        for (String key : keys) {
+            LayoutManager.set(key, value);
+        }
     }
 
     public void runTest(int position, TokenTestAdapter adapter, String zone, TestListener listener) {

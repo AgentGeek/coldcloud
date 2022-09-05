@@ -9,8 +9,12 @@ import network.revolutions.app.coldcloud.module.DevMode;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Zone;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class ZoneConfigTester extends Tester {
+
+    static private final String key = LayoutManager.ZONE_CONFIG;
+    static private final String keyEdit = LayoutManager.ZONE_CONFIG_EDIT;
 
     public ZoneConfigTester(Context context) {
         super(context);
@@ -27,6 +31,7 @@ public class ZoneConfigTester extends Tester {
             if (!success) {
                 this.icon = ERROR;
                 this.result = "No read permission";
+                setLayout(key, keyEdit, false);
                 setLoading(false);
                 listener.onFinish(zone);
                 return;
@@ -38,6 +43,7 @@ public class ZoneConfigTester extends Tester {
             } catch (JSONException e) {
                 this.icon = ERROR;
                 this.result = "Error reading config";
+                setLayout(key, keyEdit, false);
                 setLoading(false);
                 listener.onFinish(zone);
             }
@@ -53,6 +59,7 @@ public class ZoneConfigTester extends Tester {
             if (!success) {
                 this.icon = WARNING;
                 this.result = "Can read config, no edit permission";
+                setLayout(keyEdit, false);
                 setLoading(false);
                 listener.onFinish(zone);
                 return;
@@ -67,6 +74,7 @@ public class ZoneConfigTester extends Tester {
             if (!success) {
                 this.icon = ERROR;
                 this.result = "Can read config, error reversing value";
+                setLayout(keyEdit, false);
             } else {
                 this.icon = SUCCESS;
                 this.result = "Can read and edit config";

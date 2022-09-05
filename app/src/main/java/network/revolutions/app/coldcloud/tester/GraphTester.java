@@ -9,8 +9,11 @@ import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
 import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
 import network.revolutions.app.coldcloud.module.TimeRange;
 import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class GraphTester extends Tester {
+
+    private static final String key = LayoutManager.ANALYTICS;
 
     public GraphTester(Context context) {
         super(context);
@@ -36,6 +39,7 @@ public class GraphTester extends Tester {
                 if (!success) {
                     this.icon = ERROR;
                     this.result = "No analytics permission";
+                    setLayout(key, false);
                 } else {
                     this.icon = SUCCESS;
                     this.result = "Analytics can be read";
@@ -50,6 +54,7 @@ public class GraphTester extends Tester {
             this.icon = ERROR;
             setLoading(false);
             listener.onFinish(zone);
+            setLayout(key, false);
         }
     }
 
