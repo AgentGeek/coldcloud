@@ -44,7 +44,7 @@ public class ZoneManager {
         Logger.info(TAG, "Set Zone: "+zone.zoneId);
         selected = zone;
         updateLabel();
-        activity.bottomNav.setSelectedItemId(R.id.nav_dashboard);
+        activity.bottomNav.setSelectedItemId(activity.bottomNav.getMenu().getItem(0).getItemId());
     }
 
     public void setIcon(int iconId, @Nullable View.OnClickListener listener) {

@@ -30,6 +30,7 @@ import network.revolutions.app.coldcloud.object.User;
 import network.revolutions.app.coldcloud.object.Zone;
 import network.revolutions.app.coldcloud.params.AppParamTheme;
 import network.revolutions.app.coldcloud.ui.Alert;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 import network.revolutions.app.coldcloud.ui.ViewManager;
 import network.revolutions.app.coldcloud.ui.ZoneManager;
 import network.revolutions.app.coldcloud.work.WorkerManager;
@@ -75,6 +76,8 @@ public class MainActivity extends AppCompatActivity {
         bottomNav = findViewById(R.id.bottom_nav);
         setSupportActionBar(toolbar);
         setLoading(false);
+        LayoutManager.log();
+        buildBottomNav();
 
         zoneManager = new ZoneManager(this);
         viewManager = new ViewManager(this, zoneManager);
@@ -90,13 +93,42 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // load home view
-        String viewHome = zoneManager.selected == null ? ViewManager.VIEW_ZONE_SELECTOR : ViewManager.VIEW_DASHBOARD;
+        String viewHome = zoneManager.selected == null ? ViewManager.VIEW_ZONE_SELECTOR : getHomeView();
 
         // check for required view
         if (shouldDoSpecificView(viewHome)) return;
 
         // run home
         viewManager.setView(viewHome, null);
+    }
+
+    private String getHomeView() {
+        int home = bottomNav.getMenu().getItem(0).getItemId();
+        if (home == R.id.nav_dashboard) return ViewManager.VIEW_DASHBOARD;
+        if (home == R.id.nav_dns) return ViewManager.VIEW_DNS;
+        if (home == R.id.nav_firewall) return ViewManager.VIEW_FIREWALL;
+        if (home == R.id.nav_community) return ViewManager.VIEW_COMMUNITY;
+        if (home == R.id.nav_settings) return ViewManager.VIEW_SETTINGS;
+
+        showAlert(new Alert(Alert.ERROR, "Internal Error loading home view"));
+        return ViewManager.VIEW_SETTINGS;
+    }
+
+    private void buildBottomNav() {
+        Menu menu = bottomNav.getMenu();
+
+        if (LayoutManager.hasDashboard()) {
+            menu.add(Menu.NONE, R.id.nav_dashboard, Menu.NONE, getString(R.string.dashboard)).setIcon(R.drawable.ic_dashboard);
+        }
+        if (LayoutManager.get(LayoutManager.DNS)) {
+            menu.add(Menu.NONE, R.id.nav_dns, Menu.NONE, getString(R.string.dns)).setIcon(R.drawable.ic_dns);
+        }
+        if (LayoutManager.get(LayoutManager.FIREWALL)) {
+            menu.add(Menu.NONE, R.id.nav_firewall, Menu.NONE, getString(R.string.firewall)).setIcon(R.drawable.ic_firewall);
+        }
+
+        menu.add(Menu.NONE, R.id.nav_community, Menu.NONE, getString(R.string.community)).setIcon(R.drawable.ic_community);
+        menu.add(Menu.NONE, R.id.nav_settings, Menu.NONE, getString(R.string.settings)).setIcon(R.drawable.ic_settings);
     }
 
     private boolean shouldDoSpecificView(String homeView) {
@@ -144,6 +176,12 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) { return viewManager.onCreateOptionsMenu(menu); }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (viewManager != null) viewManager.resetAllView();
+    }
 
     @Override
     public void onBackPressed() {
