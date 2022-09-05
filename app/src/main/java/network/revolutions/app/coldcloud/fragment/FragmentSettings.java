@@ -1,6 +1,7 @@
 package network.revolutions.app.coldcloud.fragment;
 
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,6 +19,7 @@ import java.util.Locale;
 
 import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.activity.LoginActivity;
 import network.revolutions.app.coldcloud.object.User;
 import network.revolutions.app.coldcloud.object.Param;
 import network.revolutions.app.coldcloud.object.Parameter;
@@ -82,6 +84,7 @@ public class FragmentSettings extends FragmentCC  {
 
             container.addView(view);
         }
+        buildTokenRefresh();
         buildSwapZone();
     }
 
@@ -101,20 +104,34 @@ public class FragmentSettings extends FragmentCC  {
         container.addView(view);
     }
 
-
     private void buildSwapZone() {
         View view = getLayoutInflater().inflate(R.layout.row_setting_category, container, false);
         ((TextView) view.findViewById(R.id.category_name)).setText(getString(R.string.swap_zone));
         ((ImageView) view.findViewById(R.id.category_icon)).setImageResource(R.drawable.ic_swap);
 
-        view.setOnClickListener(v ->  ((MainActivity) getActivity()).viewManager.setView(ViewManager.VIEW_ZONE_SELECTOR, null));
+        view.setOnClickListener(v ->  ((MainActivity) requireActivity()).viewManager.setView(ViewManager.VIEW_ZONE_SELECTOR, null));
+
+        container.addView(view);
+    }
+
+    private void buildTokenRefresh() {
+        View view = getLayoutInflater().inflate(R.layout.row_setting_category, container, false);
+        ((TextView) view.findViewById(R.id.category_name)).setText(getString(R.string.refresh_token));
+        ((ImageView) view.findViewById(R.id.category_icon)).setImageResource(R.drawable.ic_key);
+
+        view.setOnClickListener(v ->  {
+            Intent intent = new Intent(requireContext(), LoginActivity.class);
+            intent.putExtra("ACTION", "REFRESH_TOKEN");
+            intent.putExtra("TOKEN", User.getKey(requireContext()));
+            requireActivity().startActivity(intent);
+        });
 
         container.addView(view);
     }
 
     private void buildCategory() {
         // set back icon
-        ((MainActivity) getActivity()).setToolbarIcon(R.drawable.ic_arrow_left, v -> {
+        ((MainActivity) requireActivity()).setToolbarIcon(R.drawable.ic_arrow_left, v -> {
             actualView = VIEW_MENU;
             buildView();
         });

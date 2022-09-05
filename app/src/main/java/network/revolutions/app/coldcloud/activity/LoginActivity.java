@@ -10,10 +10,12 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ProgressBar;
+import android.widget.Toast;
 
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.fragment.FragmentLogin;
 import network.revolutions.app.coldcloud.fragment.FragmentTokenTest;
+import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.params.AppParamTheme;
 import network.revolutions.app.coldcloud.ui.LayoutManager;
@@ -42,8 +44,29 @@ public class LoginActivity extends AppCompatActivity {
         fragmentLogin = new FragmentLogin();
         fragmentTokenTest = new FragmentTokenTest();
 
-        showLogin();
+        showRequiredAction();
         setLoading(false);
+    }
+
+    private void showRequiredAction() {
+        Bundle extras = getIntent().getExtras();
+        if (extras == null) {
+            showLogin();
+            return;
+        }
+
+        String action = extras.getString("ACTION");
+        if (action.equals("REFRESH_TOKEN")) {
+            String token = extras.getString("TOKEN");
+            if (token.isEmpty()) {
+                Toast.makeText(this, R.string.token_empty, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            CFApi.saveCredential(this, "Token User", token, CFApi.TYPE_TOKEN);
+            runTokenTest();
+        } else {
+            showLogin();
+        }
     }
 
     public void setLoading(boolean b) {

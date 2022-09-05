@@ -295,5 +295,7 @@
     <string name="token_tester">Token Tester</string>
     <string name="validate">Validate</string>
     <string name="at_least_one_permission_required">At least one permission is required</string>
+    <string name="refresh_token">Refresh Token</string>
+    <string name="token_empty">Empty Token</string>
 
 </resources>

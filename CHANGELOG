@@ -3,11 +3,11 @@ All notable changes to this project will be documented in this file.
 
 ## [0.1.8] - 2022
 - Change layout depending token permissions
+- Refresh Token Permissions
 - [!] Create firewall rule
-- [!] Refresh Token Permission
 - [!] Handle Application Update
 - [!] Handle Table on blog post
-- [!] ImageDownloader Setting
+- [!] ImageDownloader Settings
 
 ## [0.1.7] - 2022-08-29
 - Add the possibility to use revocable token

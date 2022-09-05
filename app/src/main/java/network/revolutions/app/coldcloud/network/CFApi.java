@@ -129,7 +129,7 @@ public class CFApi {
         requestQ.add(r);
     }
 
-    private static void saveCredential(Context context, String email, String apikey, int mode) {
+    public static void saveCredential(Context context, String email, String apikey, int mode) {
         Logger.info(TAG, "Saving credentials ...");
         SharedPreferences.Editor editor = context.getSharedPreferences("USER", Context.MODE_PRIVATE).edit();
         editor.putString("email", email);
