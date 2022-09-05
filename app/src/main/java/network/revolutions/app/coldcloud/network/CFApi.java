@@ -224,8 +224,12 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
-                ArrayList<DNSRecord> records = DNSRecord.parse(body.getJSONArray("result"));
-                listener.onResult(true, records);
+                if (error != null) {
+                    listener.onResult(false, new ArrayList<>());
+                } else {
+                    ArrayList<DNSRecord> records = DNSRecord.parse(body.getJSONArray("result"));
+                    listener.onResult(true, records);
+                }
             } catch (Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
@@ -242,7 +246,8 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.POST, url, record, (result, body, error) -> {
             try {
-                listener.onResult(body.getBoolean("success"), body);
+                if (error != null) listener.onResult(false, new JSONObject());
+                else listener.onResult(body.getBoolean("success"), body);
             } catch (Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
@@ -325,13 +330,16 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.POST, url, data, (result, body, error) -> {
             try {
-                if (!body.getJSONObject("data").has("viewer")) {
+                if (body.isNull("data")) {
+                    Logger.warning(TAG, "Graphql data is null");
+                    listener.onResult(false, body);
+                } else if (!body.getJSONObject("data").has("viewer")) {
                     Logger.warning(TAG, "No viewer body");
                     Toast.makeText(context, "No viewer body", Toast.LENGTH_LONG).show();
                     listener.onResult(false, body);
-                    return;
+                } else {
+                    listener.onResult(true, body);
                 }
-                listener.onResult(true, body);
             } catch (Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
@@ -352,8 +360,12 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
-                ArrayList<FirewallRule> rules = FirewallRule.parse(body.getJSONArray("result"));
-                listener.onResult(true, rules);
+                if (error != null) {
+                    listener.onResult(false, new ArrayList<>());
+                } else {
+                    ArrayList<FirewallRule> rules = FirewallRule.parse(body.getJSONArray("result"));
+                    listener.onResult(true, rules);
+                }
             } catch (Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
@@ -526,8 +538,12 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
             try {
-                ArrayList<Certificate> certificates = Certificate.parse(body.getJSONArray("result"));
-                listener.onResult(true, certificates);
+                if (error != null) {
+                    listener.onResult(false, new ArrayList<>());
+                } else {
+                    ArrayList<Certificate> certificates = Certificate.parse(body.getJSONArray("result"));
+                    listener.onResult(true, certificates);
+                }
             } catch (Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
