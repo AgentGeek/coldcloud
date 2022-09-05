@@ -294,5 +294,6 @@
     <string name="master_key">Master Key</string>
     <string name="token_tester">Token Tester</string>
     <string name="validate">Validate</string>
+    <string name="at_least_one_permission_required">At least one permission is required</string>
 
 </resources>

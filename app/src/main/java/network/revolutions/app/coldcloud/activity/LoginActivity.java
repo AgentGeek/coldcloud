@@ -16,6 +16,7 @@ import network.revolutions.app.coldcloud.fragment.FragmentLogin;
 import network.revolutions.app.coldcloud.fragment.FragmentTokenTest;
 import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.params.AppParamTheme;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -55,6 +56,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     public void runTokenTest() {
+        LayoutManager.reset(this);
         setLoading(false);
         toolbar.setVisibility(View.VISIBLE);
         getSupportFragmentManager().beginTransaction().replace(R.id.login_frame, fragmentTokenTest, "tokenTester").commit();

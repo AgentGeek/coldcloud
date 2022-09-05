@@ -61,10 +61,10 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
     private FragmentDNS fragmentDNS = new FragmentDNS();
     private FragmentAddDNS fragmentAddDNS = new FragmentAddDNS();
-    private final FragmentWorld fragmentWorld = new FragmentWorld();
+    private FragmentWorld fragmentWorld = new FragmentWorld();
     private FragmentFirewall fragmentFirewall = new FragmentFirewall();
-    private final FragmentCommunity fragmentCommunity = new FragmentCommunity();
-    private final FragmentTopic fragmentTopic = new FragmentTopic();
+    private FragmentCommunity fragmentCommunity = new FragmentCommunity();
+    private FragmentTopic fragmentTopic = new FragmentTopic();
     private FragmentSettings fragmentSettings = new FragmentSettings();
     private FragmentDashboard fragmentDashboard = new FragmentDashboard();
     private FragmentZoneSelector zoneSelector = new FragmentZoneSelector();
@@ -264,13 +264,16 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     public void resetAllView() {
         fragmentDNS = new FragmentDNS();
         fragmentAddDNS = new FragmentAddDNS();
+        fragmentWorld = new FragmentWorld();
         fragmentFirewall = new FragmentFirewall();
+        fragmentCommunity = new FragmentCommunity();
+        fragmentTopic = new FragmentTopic();
         fragmentSettings = new FragmentSettings();
         fragmentDashboard = new FragmentDashboard();
-        cloudflareBlog = new FragmentCloudflareBlog();
-        cloudflarePost = new FragmentCloudflarePost();
         zoneSelector = new FragmentZoneSelector();
         cloudflareStatus = new FragmentCloudflareStatus();
+        cloudflareBlog = new FragmentCloudflareBlog();
+        cloudflarePost = new FragmentCloudflarePost();
         fragmentNotifications = new FragmentNotifications();
     }
 

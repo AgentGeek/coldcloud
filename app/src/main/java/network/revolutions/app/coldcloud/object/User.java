@@ -7,6 +7,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class User {
 
@@ -65,6 +66,7 @@ public class User {
         editor.putString("apikey", "");
         editor.putString("accountId", "");
         editor.apply();
+        LayoutManager.reset(context);
     }
 
     public static void setAvatar(Context context, boolean male) {

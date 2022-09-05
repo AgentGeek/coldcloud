@@ -31,6 +31,7 @@ import network.revolutions.app.coldcloud.tester.NotificationTester;
 import network.revolutions.app.coldcloud.tester.Tester;
 import network.revolutions.app.coldcloud.tester.ZoneConfigTester;
 import network.revolutions.app.coldcloud.tester.ZoneTester;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class FragmentTokenTest extends Fragment {
 
@@ -107,6 +108,11 @@ public class FragmentTokenTest extends Fragment {
 
     public boolean onCreateOptionsMenu(Menu menu) {
         if (!finished) return false;
+        if (!LayoutManager.hasLayout()) {
+            User.logout(requireContext());
+            Toast.makeText(requireContext(), R.string.at_least_one_permission_required, Toast.LENGTH_LONG).show();
+            return false;
+        }
 
         MenuInflater inflater = requireActivity().getMenuInflater();
         inflater.inflate(R.menu.tester, menu);
@@ -118,6 +124,7 @@ public class FragmentTokenTest extends Fragment {
         if (!finished) {
             Toast.makeText(requireContext(), "Fatal Error: Test not finished", Toast.LENGTH_LONG).show();
         } else {
+            LayoutManager.save(requireContext());
             Intent intent = new Intent(requireContext(), MainActivity.class);
             startActivity(intent);
         }
