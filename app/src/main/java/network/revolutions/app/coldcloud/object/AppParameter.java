@@ -18,6 +18,7 @@ public class AppParameter {
     public static final String REMEMBER_ZONE = "remember";
     public static final String LAST_ZONE = "last_zone";
     public static final String LAST_POST = "last_post";
+    public static final String IMAGE_COMPRESSION = "image_compression";
     public static final String BLOG_NOTIFICATION = "blog_notification";
 
     // BOOLEAN

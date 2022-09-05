@@ -7,6 +7,7 @@ import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.params.AppParamBlogNotification;
 import network.revolutions.app.coldcloud.params.AppParamDailyStats;
 import network.revolutions.app.coldcloud.params.AppParamFeedback;
+import network.revolutions.app.coldcloud.params.AppParamImageCompression;
 import network.revolutions.app.coldcloud.params.AppParamLinks;
 import network.revolutions.app.coldcloud.params.AppParamLogs;
 import network.revolutions.app.coldcloud.params.AppParamRememberZone;
@@ -77,18 +78,6 @@ public class Parameter {
 
         list.add(APP);
         return list;
-
-        /*return new ArrayList<Integer>() {{
-            add(ZONE);
-            add(SSL_TLS);
-            add(CERTIFICATES);
-            add(NETWORK);
-            add(CACHING);
-            add(SPEED);
-            add(SCRAPE_SHIELD);
-            add(NOTIFICATIONS);
-            add(APP);
-        }};*/
     }
 
     public static int getName(int category) {
@@ -190,6 +179,7 @@ public class Parameter {
                 list.add(new AppParamTheme().setActivity(main));
                 list.add(new AppParamLogs());
                 list.add(new AppParamSendCrash());
+                list.add(new AppParamImageCompression());
                 //list.add(new AppParamCredit());
                 list.add(new AppParamFeedback().setActivity(main));
                 list.add(new AppParamLinks().setActivity(main));

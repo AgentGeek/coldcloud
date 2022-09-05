@@ -297,5 +297,7 @@
     <string name="at_least_one_permission_required">At least one permission is required</string>
     <string name="refresh_token">Refresh Token</string>
     <string name="token_empty">Empty Token</string>
+    <string name="image_compression">Image Compression</string>
+    <string name="image_compression_desc">Set the quality when image are downloaded, higher value result to better image quality</string>
 
 </resources>

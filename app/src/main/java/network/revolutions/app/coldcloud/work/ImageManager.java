@@ -14,6 +14,7 @@ import java.net.HttpURLConnection;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
+import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.object.Logger;
 
 public class ImageManager {
@@ -91,12 +92,13 @@ public class ImageManager {
 
     private static void saveImage(Builder builder, Bitmap bitmap) {
         try {
+            int quality = AppParameter.getInt(builder.activity, AppParameter.IMAGE_COMPRESSION, 70);
             File file = new File(builder.activity.getExternalMediaDirs()[0].getPath() + "/img/" + builder.id);
             Logger.info(String.format("save image: %s", file.getPath()));
 
             if (!file.exists()) file.createNewFile();
             FileOutputStream out = new FileOutputStream(file.getPath());
-            bitmap.compress(Bitmap.CompressFormat.PNG, 80, out);
+            bitmap.compress(Bitmap.CompressFormat.PNG, quality, out);
         }catch (IOException e) {
             e.printStackTrace();
         }
