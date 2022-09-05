@@ -76,8 +76,6 @@ public class MainActivity extends AppCompatActivity {
         bottomNav = findViewById(R.id.bottom_nav);
         setSupportActionBar(toolbar);
         setLoading(false);
-        LayoutManager.log();
-        buildBottomNav();
 
         zoneManager = new ZoneManager(this);
         viewManager = new ViewManager(this, zoneManager);
@@ -91,6 +89,16 @@ public class MainActivity extends AppCompatActivity {
             }
             zoneManager.selected = last;
         }
+
+        runView();
+    }
+
+    private void runView() {
+        // reset
+        if (viewManager != null) viewManager.resetAllView();
+
+        // build bottom nav
+        buildBottomNav();
 
         // load home view
         String viewHome = zoneManager.selected == null ? ViewManager.VIEW_ZONE_SELECTOR : getHomeView();
@@ -115,6 +123,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void buildBottomNav() {
+        bottomNav.getMenu().clear();
         Menu menu = bottomNav.getMenu();
 
         if (LayoutManager.hasDashboard()) {
@@ -180,7 +189,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (viewManager != null) viewManager.resetAllView();
+        runView();
     }
 
     @Override
