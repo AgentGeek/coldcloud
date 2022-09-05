@@ -2,10 +2,14 @@
 All notable changes to this project will be documented in this file.
 
 ## [0.1.8] - 2022
-- [!] Add firewall rule
-- [!] Change layout depending token permissions
+- Change layout depending token permissions
+- [!] Create firewall rule
+- [!] Refresh Token Permission
+- [!] Handle Application Update
+- [!] Handle Table on blog post
+- [!] ImageDownloader Setting
 
-## [0.1.7] - 2022
+## [0.1.7] - 2022-08-29
 - Add the possibility to use revocable token
 - Fix bug when dashboard was not updated when changing zone
 - Fix bug when back is pressed
