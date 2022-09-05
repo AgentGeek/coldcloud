@@ -60,6 +60,7 @@ public class LoginActivity extends AppCompatActivity {
             String token = extras.getString("TOKEN");
             if (token.isEmpty()) {
                 Toast.makeText(this, R.string.token_empty, Toast.LENGTH_SHORT).show();
+                showLogin();
                 return;
             }
             CFApi.saveCredential(this, "Token User", token, CFApi.TYPE_TOKEN);
