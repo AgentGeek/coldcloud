@@ -47,6 +47,7 @@ import network.revolutions.app.coldcloud.params.ParamServersideExcludes;
 import network.revolutions.app.coldcloud.params.ParamTLS13;
 import network.revolutions.app.coldcloud.params.ParamWebP;
 import network.revolutions.app.coldcloud.params.ParamWebSockets;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class Parameter {
 
@@ -61,7 +62,23 @@ public class Parameter {
     public static final int APP = 99;
 
     public static ArrayList<Integer> getCategories() {
-        return new ArrayList<Integer>() {{
+        ArrayList<Integer> list = new ArrayList<>();
+
+        if (LayoutManager.get(LayoutManager.ZONE_CONFIG)) {
+            list.add(ZONE);
+            list.add(SSL_TLS);
+            list.add(NETWORK);
+            list.add(CACHING);
+            list.add(SPEED);
+            list.add(SCRAPE_SHIELD);
+        }
+        if (LayoutManager.get(LayoutManager.CERTIFICATES)) list.add(CERTIFICATES);
+        if (LayoutManager.get(LayoutManager.NOTIFICATIONS)) list.add(NOTIFICATIONS);
+
+        list.add(APP);
+        return list;
+
+        /*return new ArrayList<Integer>() {{
             add(ZONE);
             add(SSL_TLS);
             add(CERTIFICATES);
@@ -71,7 +88,7 @@ public class Parameter {
             add(SCRAPE_SHIELD);
             add(NOTIFICATIONS);
             add(APP);
-        }};
+        }};*/
     }
 
     public static int getName(int category) {

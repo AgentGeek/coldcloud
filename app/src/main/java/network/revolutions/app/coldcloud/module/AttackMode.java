@@ -18,6 +18,7 @@ import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.object.Zone;
 import network.revolutions.app.coldcloud.ui.Alert;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class AttackMode extends Module implements CompoundButton.OnCheckedChangeListener {
 
@@ -34,6 +35,7 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
 
     @Override
     public void onDraw(LayoutInflater inflater, ViewGroup container) {
+        if (!verifyLayout(false)) return;
         View view = inflater.inflate(R.layout.module_attack_mode, container, false);
 
         this.progress = view.findViewById(R.id.attack_mode_loading);
@@ -43,7 +45,12 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
         container.addView(view);
     }
 
+    public boolean verifyLayout(boolean edit) {
+        return LayoutManager.get(edit ? LayoutManager.ZONE_CONFIG_EDIT : LayoutManager.ZONE_CONFIG);
+    }
+
     public void refresh(FragmentDashboard parent) {
+        if (!verifyLayout(false)) return;
         this.parent = parent;
         this.refresh();
     }
@@ -63,7 +70,7 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
             }
 
             try {
-                attackMode.setEnabled(true);
+                attackMode.setEnabled(verifyLayout(true));
                 attackMode.setOnCheckedChangeListener(null);
 
                 actualStatus = body.getString("value");

@@ -19,6 +19,7 @@ import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.adapter.DNSRecordAdapter;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.DNSRecord;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 import network.revolutions.app.coldcloud.ui.ViewManager;
 
 public class FragmentDNS extends FragmentCC {
@@ -31,7 +32,15 @@ public class FragmentDNS extends FragmentCC {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.fragment_dns, container, false);
+
         recycler = root.findViewById(R.id.recycler);
+        registerItemTouchHelper();
+
+        return root;
+    }
+
+    private void registerItemTouchHelper() {
+        if (!LayoutManager.get(LayoutManager.DNS_EDIT)) return;
 
         ItemTouchHelper.SimpleCallback simpleCallback = new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT|ItemTouchHelper.RIGHT) {
             @Override
@@ -94,8 +103,6 @@ public class FragmentDNS extends FragmentCC {
 
         ItemTouchHelper itemTouchHelper = new ItemTouchHelper(simpleCallback);
         itemTouchHelper.attachToRecyclerView(recycler);
-
-        return root;
     }
 
     private void editDNSRecord(int position) {

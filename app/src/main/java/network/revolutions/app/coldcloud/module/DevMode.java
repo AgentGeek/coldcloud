@@ -18,6 +18,7 @@ import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Zone;
 import network.revolutions.app.coldcloud.ui.Alert;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class DevMode extends Module implements CompoundButton.OnCheckedChangeListener {
 
@@ -33,6 +34,7 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
 
     @Override
     public void onDraw(LayoutInflater inflater, ViewGroup container) {
+        if (!verifyLayout(false)) return;
         View view = inflater.inflate(R.layout.module_dev_mode, container, false);
 
         this.progress = view.findViewById(R.id.dev_mode_loading);
@@ -42,7 +44,12 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
         container.addView(view);
     }
 
+    public boolean verifyLayout(boolean edit) {
+        return LayoutManager.get(edit ? LayoutManager.ZONE_CONFIG_EDIT : LayoutManager.ZONE_CONFIG);
+    }
+
     public void refresh(FragmentDashboard parent) {
+        if (!verifyLayout(false)) return;
         this.parent = parent;
         this.refresh();
     }
@@ -61,7 +68,7 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
             }
 
             try {
-                devMode.setEnabled(true);
+                devMode.setEnabled(verifyLayout(true));
 
                 devMode.setOnCheckedChangeListener(null);
                 boolean enable = Parser.parseBoolean(body.getString("value"));

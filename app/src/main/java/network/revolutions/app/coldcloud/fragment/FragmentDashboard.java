@@ -37,10 +37,12 @@ import network.revolutions.app.coldcloud.object.ChartStat;
 import network.revolutions.app.coldcloud.object.CountryStat;
 import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.ui.Alert;
+import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class FragmentDashboard extends FragmentCC {
 
     private View view;
+    private ScrollView scrollView;
 
     // Modules
     private DevMode moduleDevMode;
@@ -61,7 +63,7 @@ public class FragmentDashboard extends FragmentCC {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.fragment_dashboard, container, false);
-        ScrollView scrollView = root.findViewById(R.id.dashboard_scroll);
+        scrollView = root.findViewById(R.id.dashboard_scroll);
 
         container = root.findViewById(R.id.dashboard_container);
         container.removeAllViews();
@@ -71,6 +73,15 @@ public class FragmentDashboard extends FragmentCC {
 
         moduleAttackMode = new AttackMode(this);
         moduleAttackMode.onDraw(inflater, container);
+
+        initAnalytics(inflater, container);
+
+        this.view = root;
+        return root;
+    }
+
+    private void initAnalytics(LayoutInflater inflater, ViewGroup container) {
+        if (!LayoutManager.get(LayoutManager.ANALYTICS)) return;
 
         moduleTimeRange = new TimeRange(this);
         moduleTimeRange.onDraw(inflater, container);
@@ -89,9 +100,6 @@ public class FragmentDashboard extends FragmentCC {
 
         moduleMap = new WorldMap(this, scrollView);
         moduleMap.onDraw(inflater, container);
-
-        this.view = root;
-        return root;
     }
 
     @Override
@@ -103,13 +111,13 @@ public class FragmentDashboard extends FragmentCC {
         moduleDevMode.refresh(this);
         moduleAttackMode.refresh(this);
 
+        if (!LayoutManager.get(LayoutManager.ANALYTICS)) return;
         if (chartStats != null && worldStat != null && !needUpdate()) {
             displayChart(chartStats);
             displayMap(worldStat);
         } else {
             refreshAnalytic();
         }
-        setLoading(false);
     }
 
     private boolean needUpdate() {

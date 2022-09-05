@@ -31,7 +31,7 @@ public class FragmentSettings extends FragmentCC  {
     private LinearLayout container;
     public int actualView = VIEW_MENU;
     private int actualCategory = -1;
-    private final ArrayList<Integer> categories = Parameter.getCategories();
+    private ArrayList<Integer> categories;
     private boolean avatarMale = true;
 
     @Nullable
@@ -41,6 +41,7 @@ public class FragmentSettings extends FragmentCC  {
         this.container = root.findViewById(R.id.settings_container);
         this.avatarMale = User.getAvatar(requireActivity());
 
+        categories = Parameter.getCategories();
         buildView();
 
         return root;
@@ -59,7 +60,7 @@ public class FragmentSettings extends FragmentCC  {
 
     private void buildMenu() {
         // redraw zone icon
-        ((MainActivity) getActivity()).zoneManager.updateLabel();
+        ((MainActivity) requireActivity()).zoneManager.updateLabel();
 
         container.removeAllViews();
         buildHeader();
