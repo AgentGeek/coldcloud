@@ -14,7 +14,7 @@ sast:
 include:
 - template: Security/SAST.gitlab-ci.yml
 
-image: openjdk:8-jdk
+image: openjdk:11-jdk
 
 variables:
   ANDROID_COMPILE_SDK: "32"
