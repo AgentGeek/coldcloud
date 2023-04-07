@@ -17,7 +17,7 @@ include:
 image: openjdk:11-jdk
 
 variables:
-  ANDROID_COMPILE_SDK: "32"
+  ANDROID_COMPILE_SDK: "33"
   ANDROID_BUILD_TOOLS: "30.0.3"
   ANDROID_SDK_TOOLS:   "9477386"
   SAST_EXPERIMENTAL_FEATURES: "true"
