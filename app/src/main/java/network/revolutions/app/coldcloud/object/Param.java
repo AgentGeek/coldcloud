@@ -53,6 +53,7 @@ public class Param {
     public void setError(boolean show) {
         if (errorIcon == null) return;
         errorIcon.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
+        setLoading(false);
     }
 
     public void setBeta(boolean show) {

@@ -18,6 +18,7 @@ import android.widget.TextView;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import io.sentry.Sentry;
 import network.revolutions.app.coldcloud.activity.LoginActivity;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflarePost;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflareStatus;
@@ -91,6 +92,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         runView();
+        Sentry.captureMessage("ColdCloud init OK");
     }
 
     private void runView() {
@@ -108,6 +110,7 @@ public class MainActivity extends AppCompatActivity {
 
         // run home
         viewManager.setView(viewHome, null);
+        if (viewHome == ViewManager.VIEW_ZONE_SELECTOR) setLoading(true);
     }
 
     private String getHomeView() {
