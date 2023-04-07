@@ -1,52 +1,24 @@
 package network.revolutions.app.coldcloud;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.app.AppCompatDelegate;
 
-import android.app.Activity;
 import android.app.Application;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.toolbox.BasicNetwork;
-import com.android.volley.toolbox.HurlStack;
-import com.android.volley.toolbox.JsonObjectRequest;
-import com.android.volley.toolbox.NoCache;
-import com.google.android.material.checkbox.MaterialCheckBox;
-
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.io.IOException;
-import java.io.InputStreamReader;
-
-import network.revolutions.app.coldcloud.object.Logger;
-import network.revolutions.app.coldcloud.object.Parser;
+import io.sentry.Sentry;
 
 public class CrashActivity extends AppCompatActivity {
 
-    private static final String REPORT_URL = "https://coldcloud.app/report";
     private static final String TAG = "ErrorActivity";
 
     private ProgressBar progress;
     private TextView statusView;
 
-    private StringBuilder builder = new StringBuilder();
-    private JSONObject data = null;
+    private final StringBuilder builder = new StringBuilder();
 
-    @Override
+    /*@Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(null);
 
@@ -55,7 +27,7 @@ public class CrashActivity extends AppCompatActivity {
         setTheme(R.style.Theme_ColdCloud_Amoled);
         setContentView(R.layout.activity_error);
 
-        Log.d(TAG, "onCreate: Starting");
+        Log.d(TAG, "onCreate: Starting CrashActivity");
 
         progress = findViewById(R.id.progress);
         statusView = findViewById(R.id.status);
@@ -96,29 +68,11 @@ public class CrashActivity extends AppCompatActivity {
             } while (true);
 
             reader.close();
-            create(model);
         } catch (IOException e) {
             e.printStackTrace();
+            Sentry.captureException(e);
             status(true, "Error: reading stack trace");
             Toast.makeText(this, "Error reading stack trace", Toast.LENGTH_LONG).show();
-        }
-    }
-
-    private void create(String model) {
-        try {
-            data = new JSONObject();
-            data.put("platform", "android");
-            data.put("os_version", Build.VERSION.SDK_INT);
-            data.put("model", model);
-            data.put("app_version", BuildConfig.VERSION_NAME);
-            data.put("stack_trace", builder.toString());
-            data.put("log", Parser.toStringList(Logger.logs));
-            status(false, "Stack Trace ready to be send");
-            sendIfAlwaysEnable();
-        } catch (JSONException e) {
-            e.printStackTrace();
-            status(true, "Error: creating JSON data");
-            Toast.makeText(this, e.getLocalizedMessage(), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -140,13 +94,15 @@ public class CrashActivity extends AppCompatActivity {
 
     private void send() {
         registerAlways();
-        if (data == null) {
+        if (builder.length() == 0) {
             status(true, "Data is null");
+            Sentry.captureMessage("Builder is 0 length");
             return;
         }
 
         status(true, "Sending ...");
         progress.setVisibility(View.VISIBLE);
+
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.POST, REPORT_URL, data, response -> {
             getSharedPreferences("CRASH", MODE_PRIVATE).edit().putBoolean("avoid_restart", true).apply();
             finish();
@@ -172,14 +128,14 @@ public class CrashActivity extends AppCompatActivity {
 
         ((MaterialCheckBox) findViewById(R.id.always_send_crash)).setChecked(true);
         send();
-    }
+    }*/
 
     /*
         Registration part
      */
 
     public static void init(Application app) {
-        app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+        /*app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle bundle) {
                 boolean exit = activity.getSharedPreferences("CRASH", Context.MODE_PRIVATE).getBoolean("avoid_restart", false);
@@ -197,19 +153,20 @@ public class CrashActivity extends AppCompatActivity {
             @Override public void onActivityStopped(@NonNull Activity activity) {}
             @Override public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle bundle) {}
             @Override public void onActivityDestroyed(@NonNull Activity activity) {}
-        });
+        });*/
 
         Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
             Log.d(TAG, "uncaughtException: APPLICATION CRASH !");
+            Sentry.captureException(throwable);
             throwable.printStackTrace();
 
-            Intent intent = new Intent();
+            /*Intent intent = new Intent();
             intent.setAction ("network.revolutions.app.coldcloud.SEND_LOG");
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK); // required when starting from Application
 
-            app.startActivity(intent);
+            app.startActivity(intent);*/
 
             System.exit(1);
         });
