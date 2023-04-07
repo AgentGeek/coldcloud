@@ -95,7 +95,8 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
         fragmentManager.beginTransaction()
                 .replace(R.id.main_frame, fragment, view)
-                .commit();
+                .addToBackStack(view)
+                .commitAllowingStateLoss();
 
         if (!actualView.isEmpty() && addToHistory) historyManager.push(new HistoryManager.History(actualView, actualData));
 
