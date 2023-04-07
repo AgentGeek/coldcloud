@@ -1,6 +1,5 @@
 package network.revolutions.app.coldcloud.module;
 
-import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,6 +10,7 @@ import android.widget.ProgressBar;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
@@ -57,33 +57,35 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
 
     @Override
     public void refresh() {
-        final Context context = parent.getContext();
         progress.setVisibility(View.VISIBLE);
 
-        CFApi.getSetting(parent.getMain(), parent.zone.zoneId, KEY, (success, body) -> {
-            progress.setVisibility(View.INVISIBLE);
-            if (!success) {
-                //Toast.makeText(context, "Error getting attack mode", Toast.LENGTH_SHORT).show();
-                attackMode.setEnabled(false);
-                errorImage.setVisibility(View.VISIBLE);
-                return;
+        CFApi.getSetting(parent.getMain(), parent.zone.zoneId, KEY, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                try {
+                    attackMode.setEnabled(verifyLayout(true));
+                    attackMode.setOnCheckedChangeListener(null);
+
+                    actualStatus = body.getString("value");
+                    // save last security status
+                    if (!actualStatus.equals("under_attack")) AppParameter.saveLastZoneSecurity(parent.requireActivity(), parent.zone, actualStatus);
+
+                    boolean enable = body.getString("value").equals("under_attack");
+                    attackMode.setChecked(enable);
+                    attackMode.setOnCheckedChangeListener(AttackMode.this);
+                    errorImage.setVisibility(View.INVISIBLE);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                    parent.alert(new Alert(Alert.ERROR, e.getMessage()));
+                    errorImage.setVisibility(View.VISIBLE);
+                }
+                progress.setVisibility(View.INVISIBLE);
             }
 
-            try {
-                attackMode.setEnabled(verifyLayout(true));
-                attackMode.setOnCheckedChangeListener(null);
-
-                actualStatus = body.getString("value");
-                // save last security status
-                if (!actualStatus.equals("under_attack")) AppParameter.saveLastZoneSecurity(context, parent.zone, actualStatus);
-
-                boolean enable = body.getString("value").equals("under_attack");
-                attackMode.setChecked(enable);
-                attackMode.setOnCheckedChangeListener(this);
-                errorImage.setVisibility(View.INVISIBLE);
-            } catch (JSONException e) {
-                e.printStackTrace();
-                parent.alert(new Alert(Alert.ERROR, e.getMessage()));
+            @Override
+            public void onError(Exception e) {
+                progress.setVisibility(View.INVISIBLE);
+                attackMode.setEnabled(false);
                 errorImage.setVisibility(View.VISIBLE);
             }
         });
@@ -95,24 +97,27 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
         attackMode.setOnCheckedChangeListener(null);
         progress.setVisibility(View.VISIBLE);
 
-        String savedStatus = AppParameter.getLastZoneSecurity(parent.getContext(), parent.zone);
+        String savedStatus = AppParameter.getLastZoneSecurity(parent.requireContext(), parent.zone);
         if (savedStatus.equals("null")) savedStatus = "medium";
         String newStatus = actualStatus.equals("under_attack") ? savedStatus : "under_attack";
 
 
-        CFApi.setSetting(parent.getMain(), parent.zone, KEY, newStatus, (success, body) -> {
-            progress.setVisibility(View.INVISIBLE);
-            if (!success) {
-                parent.alert(new Alert(Alert.ERROR, "Error change under attack mode"));
-                return;
+        CFApi.setSetting(parent.getMain(), parent.zone, KEY, newStatus, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                if (!newStatus.equals("under_attack")) AppParameter.saveLastZoneSecurity(parent.requireContext(), parent.zone, newStatus);
+                actualStatus = newStatus;
+
+                attackMode.setChecked(isChecked);
+                attackMode.setOnCheckedChangeListener(AttackMode.this);
+                progress.setVisibility(View.INVISIBLE);
             }
 
-            // save new status
-            if (!newStatus.equals("under_attack")) AppParameter.saveLastZoneSecurity(parent.getContext(), parent.zone, newStatus);
-            actualStatus = newStatus;
-
-            attackMode.setChecked(isChecked);
-            attackMode.setOnCheckedChangeListener(this);
+            @Override
+            public void onError(Exception e) {
+                parent.alert(new Alert(Alert.ERROR, "Error changing under attack mode"));
+                progress.setVisibility(View.INVISIBLE);
+            }
         }, "value", Zone.PLAN_FREE);
     }
 }

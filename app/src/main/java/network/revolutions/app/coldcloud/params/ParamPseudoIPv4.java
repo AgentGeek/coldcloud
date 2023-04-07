@@ -11,8 +11,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Zone;
 
 public class ParamPseudoIPv4 extends network.revolutions.app.coldcloud.object.Param implements AdapterView.OnItemSelectedListener {
@@ -47,21 +49,25 @@ public class ParamPseudoIPv4 extends network.revolutions.app.coldcloud.object.Pa
         setLoading(true);
         spinner.setOnItemSelectedListener(null);
 
-        getSetting(KEY, (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        getSetting(KEY, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                Log.d(TAG, "onResult: "+body.toString());
+                try {
+                    actualValue = body.getString("value");
+                    spinner.setSelection(getPosition(actualValue));
+                    spinner.setOnItemSelectedListener(ParamPseudoIPv4.this);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                    setError(true);
+                }
+                setLoading(false);
             }
 
-            Log.d(TAG, "onResult: "+body.toString());
-            try {
-                actualValue = body.getString("value");
-                spinner.setSelection(getPosition(actualValue));
-                spinner.setOnItemSelectedListener(this);
-            } catch (JSONException e) {
-                e.printStackTrace();
+            @Override
+            public void onError(Exception e) {
                 setError(true);
+                setLoading(false);
             }
         });
     }

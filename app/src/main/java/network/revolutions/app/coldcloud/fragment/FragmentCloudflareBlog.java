@@ -74,21 +74,25 @@ public class FragmentCloudflareBlog extends FragmentCC implements CFPostsAdapter
         refreshing = true;
         setLoading(true);
 
-        CFApi.getBlogPosts(page, (success, html) -> {
-            if (!success) {
+        CFApi.getBlogPosts(requireContext(), page, new CFApi.HTMLListener() {
+            @Override
+            public void onResult(String html) {
+                parse(html);
                 setLoading(false);
-                Toast.makeText(getContext(), "Error getting blog", Toast.LENGTH_LONG).show();
-                return;
             }
 
-            parse(html);
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+                Toast.makeText(getContext(), e.getLocalizedMessage(), Toast.LENGTH_LONG).show();
+            }
         });
     }
 
     @Override
     public void onPostClicked(CFPost post) {
         Log.d("HERE", "onPostClicked: CLICKED: "+ post.title);
-        ((MainActivity) getActivity()).viewManager.setView(ViewManager.VIEW_CLOUDFLARE_POST, post);
+        ((MainActivity) requireActivity()).viewManager.setView(ViewManager.VIEW_CLOUDFLARE_POST, post);
     }
 
     /*
@@ -101,7 +105,7 @@ public class FragmentCloudflareBlog extends FragmentCC implements CFPostsAdapter
                 posts = new ArrayList<>();
                 adapter = new CFPostsAdapter(requireActivity(), posts);
                 adapter.setListener(this);
-                recycler.setLayoutManager(new LinearLayoutManager(getContext()));
+                recycler.setLayoutManager(new LinearLayoutManager(requireContext()));
                 recycler.setAdapter(adapter);
             }
 
@@ -109,7 +113,7 @@ public class FragmentCloudflareBlog extends FragmentCC implements CFPostsAdapter
             parsePosts(html);
             int end = posts.size();
 
-            if (page == 1) AppParameter.setLastPost(getContext(), posts.get(0).url);
+            if (page == 1) AppParameter.setLastPost(requireContext(), posts.get(0).url);
 
             adapter.notifyItemRangeInserted(begin, end);
             refreshing = false;

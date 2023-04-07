@@ -10,8 +10,6 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import org.json.JSONException;
-
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.object.Zone;

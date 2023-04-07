@@ -4,8 +4,6 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.widget.Toast;
 
-import androidx.annotation.Nullable;
-
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.BasicNetwork;
@@ -18,6 +16,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+import io.sentry.Sentry;
 import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.OriginCertificate;
 import network.revolutions.app.coldcloud.object.User;
@@ -45,17 +44,50 @@ public class CFApi {
         Listener
      */
 
-    public interface TestListener { void onResult(boolean connected, @Nullable Exception error); }
-    public interface ZoneListener { void onResult(boolean success, ArrayList<Zone> zones); }
-    public interface DNSListener { void onResult(boolean success, ArrayList<DNSRecord> records); }
-    public interface CertificateListener { void onResult(boolean success, ArrayList<Certificate> certificates); }
-    public interface OriginCertificateListener { void onResult(boolean success, ArrayList<OriginCertificate> certificates); }
-    public interface ModeListener { void onResult(boolean success, Mode devMode); }
-    public interface RuleListener { void onResult(boolean success, ArrayList<FirewallRule> rules); }
-    public interface JSONListener { void onResult(boolean success, JSONObject body); }
-    public interface HTMLListener { void onResult(boolean success, String html); }
-    public interface NotificationListener { void onResult(boolean success, ArrayList<Notification> notifications); }
-    public interface StringListener { void onResult(boolean success, String result); }
+    public interface TestListener {
+        void onResult(boolean connected);
+        void onError(Exception e);
+    }
+    public interface ZoneListener {
+        void onResult(ArrayList<Zone> zones);
+        void onError(Exception e);
+    }
+    public interface DNSListener {
+        void onResult(ArrayList<DNSRecord> records);
+        void onError(Exception e);
+    }
+    public interface CertificateListener {
+        void onResult(ArrayList<Certificate> certificates);
+        void onError(Exception e);
+    }
+    public interface OriginCertificateListener {
+        void onResult(ArrayList<OriginCertificate> certificates);
+        void onError(Exception e);
+    }
+    public interface ModeListener {
+        void onResult(Mode devMode);
+        void onError(Exception e);
+    }
+    public interface RuleListener {
+        void onResult(ArrayList<FirewallRule> rules);
+        void onError(Exception e);
+    }
+    public interface JSONListener {
+        void onResult(JSONObject body);
+        void onError(Exception e);
+    }
+    public interface HTMLListener {
+        void onResult(String html);
+        void onError(Exception e);
+    }
+    public interface NotificationListener {
+        void onResult(ArrayList<Notification> notifications);
+        void onError(Exception e);
+    }
+    public interface StringListener {
+        void onResult(String result);
+        void onError(Exception e);
+    }
     /*
         Core
      */
@@ -69,24 +101,23 @@ public class CFApi {
     public static void testAndSave(Context context, String email, String apikey, TestListener listener) {
         final String url = API_URL + "/zones";
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            if (!result) {
-                if (error != null) error.printStackTrace();
-                listener.onResult(false, error);
-                return;
-            }
-
-            try {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
                 if (!body.getBoolean("success")) {
-                    if (body.getJSONArray("errors").length() > 0) listener.onResult(false, new Exception(body.getJSONArray("errors").getJSONObject(0).getString("message")));
-                    else listener.onResult(false, new Exception("Error reading cloudflare response"));
+                    if (body.getJSONArray("errors").length() > 0) listener.onError(new Exception(body.getJSONArray("errors").getJSONObject(0).getString("message")));
+                    else listener.onError(new Exception("Error reading cloudflare response"));
                 } else {
                     saveCredential(context, email, apikey, CFApi.TYPE_MASTER_KEY);
-                    listener.onResult(true, null);
+                    listener.onResult(true);
                 }
-            } catch (JSONException e) {
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
-                listener.onResult(false, e);
+                Toast.makeText(context, e.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+                listener.onError(e);
             }
         });
 
@@ -98,29 +129,24 @@ public class CFApi {
     public static void verifyToken(Context context, String token, TestListener listener) {
         final String url = API_URL + "/user/tokens/verify";
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            if (!result) {
-                if (error != null) {
-                    error.printStackTrace();
-                    Toast.makeText(context, error.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
-                }
-                listener.onResult(false, error);
-                return;
-            }
-
-            try {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
                 if (!body.getBoolean("success")) {
                     if (body.getJSONArray("errors").length() > 0) Toast.makeText(context, body.getJSONArray("errors").getJSONObject(0).getString("message"), Toast.LENGTH_SHORT).show();
                     else Toast.makeText(context, "Error reading cloudflare response", Toast.LENGTH_SHORT).show();
-                    listener.onResult(false, new Exception("Error reading cloudflare response"));
+                    listener.onError(new Exception("Error reading cloudflare response"));
                 } else {
                     saveCredential(context, "Token User", token, CFApi.TYPE_TOKEN);
-                    listener.onResult(true, null);
+                    listener.onResult(true);
                 }
-            } catch (JSONException e) {
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
-                listener.onResult(false, e);
+                listener.onError(e);
             }
         });
 
@@ -136,6 +162,7 @@ public class CFApi {
         editor.putString("apikey", apikey);
         editor.putInt("mode", mode);
         editor.apply();
+        Logger.info(TAG, "Credentials saved !");
     }
 
     /*
@@ -145,14 +172,17 @@ public class CFApi {
     public static void getAccountId(Context context, StringListener listener) {
         final String url = API_URL + "/memberships";
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
-                String accountId = User.parseAccountId(body, context);
-                listener.onResult(true, accountId);
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(User.parseAccountId(body, context));
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, "");
+                listener.onError(e);
             }
         });
 
@@ -165,29 +195,35 @@ public class CFApi {
     */
 
     public static void getStatus(Context context, HTMLListener listener) {
-        StringRequest r = new StringRequest(Request.Method.GET, STATUS_URL, response -> listener.onResult(true, response), error -> {
+        StringRequest r = new StringRequest(Request.Method.GET, STATUS_URL, listener::onResult, error -> {
             Logger.error(error);
-            listener.onResult(false, error.toString());
+            Toast.makeText(context, error.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+            Sentry.captureException(error);
+            listener.onError(error);
         });
 
         requestQ.add(r);
     }
 
-    public static void getBlogPosts(int page, HTMLListener listener) {
+    public static void getBlogPosts(Context context, int page, HTMLListener listener) {
         String url = BLOG_URL + page;
 
-        StringRequest r = new StringRequest(Request.Method.GET, url, response -> listener.onResult(true, response), error -> {
+        StringRequest r = new StringRequest(Request.Method.GET, url, listener::onResult, error -> {
             Logger.error(error);
-            listener.onResult(false, error.toString());
+            Toast.makeText(context, error.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+            Sentry.captureException(error);
+            listener.onError(error);
         });
 
         requestQ.add(r);
     }
 
-    public static void getBlogPost(String url, HTMLListener listener) {
-        StringRequest r = new StringRequest(Request.Method.GET, url, response -> listener.onResult(true, response), error -> {
+    public static void getBlogPost(Context context, String url, HTMLListener listener) {
+        StringRequest r = new StringRequest(Request.Method.GET, url, listener::onResult, error -> {
             Logger.error(error);
-            listener.onResult(false, error.toString());
+            Toast.makeText(context, error.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+            Sentry.captureException(error);
+            listener.onError(error);
         });
 
         requestQ.add(r);
@@ -200,14 +236,17 @@ public class CFApi {
     public static void getZones(Context context, ZoneListener listener) {
         final String url = API_URL + "/zones?per_page=200";
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
-                ArrayList<Zone> zones = Zone.parse(body.getJSONArray("result"));
-                listener.onResult(true, zones);
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(Zone.parse(body.getJSONArray("result")));
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new ArrayList<>());
+                listener.onError(e);
             }
         });
 
@@ -222,18 +261,17 @@ public class CFApi {
     public static void getDNSRecords(Context context, String zoneId, DNSListener listener) {
         final String url = String.format("%s/zones/%s/dns_records", API_URL, zoneId);
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
-                if (error != null) {
-                    listener.onResult(false, new ArrayList<>());
-                } else {
-                    ArrayList<DNSRecord> records = DNSRecord.parse(body.getJSONArray("result"));
-                    listener.onResult(true, records);
-                }
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(DNSRecord.parse(body.getJSONArray("result")));
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new ArrayList<>());
+                listener.onError(e);
             }
         });
 
@@ -244,14 +282,18 @@ public class CFApi {
     public static void addDNSRecords(Context context, String zoneId, JSONObject record, JSONListener listener) {
         final String url = String.format("%s/zones/%s/dns_records", API_URL, zoneId);
 
-        CFRequest r = new CFRequest(context, Request.Method.POST, url, record, (result, body, error) -> {
-            try {
-                if (error != null) listener.onResult(false, new JSONObject());
-                else listener.onResult(body.getBoolean("success"), body);
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.POST, url, record, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
+                else listener.onResult(body);
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new JSONObject());
+                listener.onError(e);
             }
         });
 
@@ -262,13 +304,18 @@ public class CFApi {
     public static void editDNSRecord(Context context, String zoneId, JSONObject record, String recordId, JSONListener listener) {
         final String url = String.format("%s/zones/%s/dns_records/%s", API_URL, zoneId, recordId);
 
-        CFRequest r = new CFRequest(context, Request.Method.PATCH, url, record, (result, body, error) -> {
-            try {
-                listener.onResult(body.getBoolean("success"), body);
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.PATCH, url, record, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
+                else listener.onResult(body);
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new JSONObject());
+                listener.onError(e);
             }
         });
 
@@ -279,13 +326,18 @@ public class CFApi {
     public static void deleteDNSRecord(Context context, String zoneId, DNSRecord record, JSONListener listener) {
         final String url = String.format("%s/zones/%s/dns_records/%s", API_URL, zoneId, record.recordId);
 
-        CFRequest r = new CFRequest(context, Request.Method.DELETE, url, null, (result, body, error) -> {
-            try {
-                listener.onResult(body.getBoolean("success"), body);
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.DELETE, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
+                else listener.onResult(body);
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new JSONObject());
+                listener.onError(e);
             }
         });
 
@@ -300,20 +352,17 @@ public class CFApi {
     public static void getNotifications(Context context, NotificationListener listener) {
         final String url = String.format("%s/accounts/%s/alerting/v3/history?page=1&per_page=30", API_URL, User.getAccountId(context));
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
-                if (!result) {
-                    listener.onResult(false, new ArrayList<>());
-                    return;
-                }
-                if (body.isNull("result"))
-                    listener.onResult(true, new ArrayList<>());
-                else
-                    listener.onResult(true, Notification.parse(body.getJSONArray("result")));
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(Notification.parse(body.getJSONArray("result")));
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new ArrayList<>());
+                listener.onError(e);
             }
         });
 
@@ -328,22 +377,27 @@ public class CFApi {
     public static void graphql(Context context, JSONObject data, JSONListener listener) {
         final String url = API_URL+"/graphql";
 
-        CFRequest r = new CFRequest(context, Request.Method.POST, url, data, (result, body, error) -> {
-            try {
+        CFRequest r = new CFRequest(context, Request.Method.POST, url, data, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
                 if (body.isNull("data")) {
                     Logger.warning(TAG, "Graphql data is null");
-                    listener.onResult(false, body);
+                    Toast.makeText(context, "Graphql data is null", Toast.LENGTH_LONG).show();
+                    listener.onError(new Exception("Graphql data is null"));
                 } else if (!body.getJSONObject("data").has("viewer")) {
                     Logger.warning(TAG, "No viewer body");
                     Toast.makeText(context, "No viewer body", Toast.LENGTH_LONG).show();
-                    listener.onResult(false, body);
+                    listener.onError(new Exception("No viewer body"));
                 } else {
-                    listener.onResult(true, body);
+                    listener.onResult(body);
                 }
-            } catch (Exception e) {
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, body);
+                listener.onError(e);
             }
         });
 
@@ -358,18 +412,18 @@ public class CFApi {
     public static void getFirewallRules(Context context, String zoneId, RuleListener listener) {
         final String url = String.format("%s/zones/%s/firewall/rules?per_page=100", API_URL, zoneId);
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
-                if (error != null) {
-                    listener.onResult(false, new ArrayList<>());
-                } else {
-                    ArrayList<FirewallRule> rules = FirewallRule.parse(body.getJSONArray("result"));
-                    listener.onResult(true, rules);
-                }
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+
+                listener.onResult(FirewallRule.parse(body.getJSONArray("result")));
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new ArrayList<>());
+                listener.onError(e);
             }
         });
 
@@ -380,13 +434,18 @@ public class CFApi {
     public static void addFirewallRule(Context context, String zoneId, JSONObject rule, JSONListener listener) {
         final String url = String.format("%s/zones/%s/firewall/access_rules/rules", API_URL, zoneId);
 
-        CFRequest r = new CFRequest(context, Request.Method.POST, url, rule, (result, body, error) -> {
-            try {
-                listener.onResult(body.getBoolean("success"), body);
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.POST, url, rule, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
+                else listener.onResult(body);
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new JSONObject());
+                listener.onError(e);
             }
         });
 
@@ -401,17 +460,17 @@ public class CFApi {
     public static void getSetting(Context context, String zoneId, String key, JSONListener listener) {
         final String url = String.format("%s/zones/%s/settings/%s", API_URL, zoneId, key);
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
-                if (!result) {
-                    listener.onResult(false, new JSONObject());
-                } else {
-                    listener.onResult(true, body.getJSONObject("result"));
-                }
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(body.getJSONObject("result"));
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new JSONObject());
+                listener.onError(e);
             }
         });
 
@@ -425,12 +484,11 @@ public class CFApi {
         try {
             JSONObject data = new JSONObject();
             data.put(valueKey, value);
-
             sendPatchSettings(context, url, data, listener, zone, requiredPlan);
         } catch (JSONException e) {
             Logger.error(e);
             Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-            listener.onResult(false, new JSONObject());
+            listener.onError(e);
         }
     }
 
@@ -440,12 +498,11 @@ public class CFApi {
         try {
             JSONObject data = new JSONObject();
             data.put(valueKey, value);
-
             sendPatchSettings(context, url, data, listener, zone, requiredPlan);
         } catch (JSONException e) {
             Logger.error(e);
             Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-            listener.onResult(false, new JSONObject());
+            listener.onError(e);
         }
     }
 
@@ -455,12 +512,11 @@ public class CFApi {
         try {
             JSONObject data = new JSONObject();
             data.put(valueKey, value);
-
             sendPatchSettings(context, url, data, listener, zone, requiredPlan);
         } catch (JSONException e) {
             Logger.error(e);
             Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-            listener.onResult(false, new JSONObject());
+            listener.onError(e);
         }
     }
 
@@ -470,28 +526,32 @@ public class CFApi {
         try {
             JSONObject data = new JSONObject();
             data.put(valueKey, value);
-
             sendPatchSettings(context, url, data, listener, zone, requiredPlan);
         } catch (JSONException e) {
             Logger.error(e);
             Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-            listener.onResult(false, new JSONObject());
+            listener.onError(e);
         }
     }
 
     private static void sendPatchSettings(Context context, String url, JSONObject data, JSONListener listener, Zone zone, String requiredPlan) {
         if (!zone.hasRequiredPlan(requiredPlan, context)) {
-            listener.onResult(false, new JSONObject());
+            listener.onError(new Exception("This zone has not the required plan"));
             return;
         }
 
-        CFRequest r = new CFRequest(context, Request.Method.PATCH, url, data, (result, body, error) -> {
-            try {
-                listener.onResult(true, body.getJSONObject("result"));
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.PATCH, url, data, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
+                else listener.onResult(body);
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new JSONObject());
+                listener.onError(e);
             }
         });
 
@@ -510,13 +570,18 @@ public class CFApi {
             JSONObject data = new JSONObject();
             data.put("purge_everything", true);
 
-            CFRequest r = new CFRequest(context, Request.Method.POST, url, data, (result, body, error) -> {
-                try {
-                    listener.onResult(true, body);
-                } catch (Exception e) {
-                    e.printStackTrace();
+            CFRequest r = new CFRequest(context, Request.Method.POST, url, data, new CFRequest.Listener() {
+                @Override
+                public void onResult(JSONObject body) throws JSONException {
+                    if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
+                    else listener.onResult(body);
+                }
+
+                @Override
+                public void onError(Exception e) {
+                    Logger.error(e);
                     Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                    listener.onResult(false, new JSONObject());
+                    listener.onError(e);
                 }
             });
 
@@ -525,7 +590,7 @@ public class CFApi {
         } catch (JSONException e) {
             Logger.error(e);
             Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-            listener.onResult(false, new JSONObject());
+            listener.onError(e);
         }
     }
 
@@ -536,18 +601,17 @@ public class CFApi {
     public static void getEdgeCertificates(Context context, String zoneId, CertificateListener listener) {
         final String url = String.format("%s/zones/%s/ssl/certificate_packs", API_URL, zoneId);
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
-                if (error != null) {
-                    listener.onResult(false, new ArrayList<>());
-                } else {
-                    ArrayList<Certificate> certificates = Certificate.parse(body.getJSONArray("result"));
-                    listener.onResult(true, certificates);
-                }
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(Certificate.parse(body.getJSONArray("result")));
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new ArrayList<>());
+                listener.onError(e);
             }
         });
 
@@ -558,14 +622,17 @@ public class CFApi {
     public static void getOriginCertificates(Context context, String zoneId, OriginCertificateListener listener) {
         final String url = String.format("%s/certificates?zone_id=%s", API_URL, zoneId);
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
-                ArrayList<OriginCertificate> certificates = OriginCertificate.parse(body.getJSONArray("result"));
-                listener.onResult(true, certificates);
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(OriginCertificate.parse(body.getJSONArray("result")));
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new ArrayList<>());
+                listener.onError(e);
             }
         });
 

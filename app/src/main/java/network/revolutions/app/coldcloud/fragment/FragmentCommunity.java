@@ -160,10 +160,17 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
 
     private void refreshLatest() {
         setLoading(true);
-        CFCommunity.getLatest(getContext(), pageLatest, (success, topics) -> {
-            setLoading(false);
-            if (!success) return;
-            showLatest(topics);
+        CFCommunity.getLatest(getContext(), pageLatest, new CFCommunity.TopicListener() {
+            @Override
+            public void onResult(ArrayList<Topic> topics) {
+                showLatest(topics);
+                setLoading(false);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+            }
         });
     }
 
@@ -197,11 +204,18 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
 
     private void refreshCategories() {
         setLoading(true);
-        CFCommunity.getCategories(getContext(), (success, categories) -> {
-            setLoading(false);
-            if (!success) return;
-            FragmentCommunity.this.categories = categories;
-            updateView();
+        CFCommunity.getCategories(getContext(), new CFCommunity.CategoryListener() {
+            @Override
+            public void onResult(ArrayList<Category> categories) {
+                FragmentCommunity.this.categories = categories;
+                updateView();
+                setLoading(false);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+            }
         });
     }
 
@@ -219,10 +233,17 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
 
     private void refreshTop() {
         setLoading(true);
-        CFCommunity.getTop(getContext(), pageTop, (success, topics) -> {
-            setLoading(false);
-            if (!success) return;
-            showTop(topics);
+        CFCommunity.getTop(getContext(), pageTop, new CFCommunity.TopicListener() {
+            @Override
+            public void onResult(ArrayList<Topic> topics) {
+                showTop(topics);
+                setLoading(false);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+            }
         });
     }
 
@@ -270,10 +291,17 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
         if (actualView != SEARCH) lastView = actualView;
         actualView = SEARCH;
 
-        CFCommunity.search(requireContext(), searchInput.getText().toString(), (success, topics) -> {
-            if (!success) return;
-            searchResult = topics;
-            updateView();
+        CFCommunity.search(requireContext(), searchInput.getText().toString(), new CFCommunity.TopicListener() {
+            @Override
+            public void onResult(ArrayList<Topic> topics) {
+                searchResult = topics;
+                updateView();
+            }
+
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+            }
         });
     }
 

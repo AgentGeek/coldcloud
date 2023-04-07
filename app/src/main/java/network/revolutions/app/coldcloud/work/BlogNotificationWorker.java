@@ -41,16 +41,19 @@ public class BlogNotificationWorker extends Worker {
     }
 
     private void run() {
-        CFApi.getBlogPosts(1, (success, html) -> {
-            if (!success) {
-                Log.d(TAG, "run: Error fetching blog data");
-                return;
+        CFApi.getBlogPosts(context, 1, new CFApi.HTMLListener() {
+            @Override
+            public void onResult(String html) {
+                Log.d(TAG, "run: blog get");
+                ArrayList<CFPost> posts = CFPost.parseMultiple(html);
+                Log.d(TAG, "run: post parsed");
+                sendNotification(compare(posts));
             }
 
-            Log.d(TAG, "run: blog get");
-            ArrayList<CFPost> posts = CFPost.parseMultiple(html);
-            Log.d(TAG, "run: post parsed");
-            sendNotification(compare(posts));
+            @Override
+            public void onError(Exception e) {
+                Log.d(TAG, "run: Error fetching blog data");
+            }
         });
     }
 

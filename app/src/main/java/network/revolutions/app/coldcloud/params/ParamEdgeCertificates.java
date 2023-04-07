@@ -36,14 +36,18 @@ public class ParamEdgeCertificates extends network.revolutions.app.coldcloud.obj
     public void refresh() {
         setLoading(true);
 
-        CFApi.getEdgeCertificates(context, zone.zoneId, (success, certificates) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        CFApi.getEdgeCertificates(context, zone.zoneId, new CFApi.CertificateListener() {
+            @Override
+            public void onResult(ArrayList<Certificate> certificates) {
+                buildView(certificates);
+                setLoading(false);
             }
 
-            buildView(certificates);
+            @Override
+            public void onError(Exception e) {
+                setError(true);
+                setLoading(false);
+            }
         });
     }
 

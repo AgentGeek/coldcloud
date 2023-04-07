@@ -9,6 +9,8 @@ import android.widget.Toast;
 
 import com.google.android.material.button.MaterialButton;
 
+import org.json.JSONObject;
+
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Zone;
@@ -40,16 +42,20 @@ public class ParamPurgeCache extends network.revolutions.app.coldcloud.object.Pa
         btnPurgeEverything.setOnClickListener(null);
         setLoading(true);
 
-        CFApi.purgeCache(context, zone.zoneId, (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        CFApi.purgeCache(context, zone.zoneId, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                Log.d(TAG, "onChange: "+body.toString());
+                Toast.makeText(context, R.string.cache_purged, Toast.LENGTH_SHORT).show();
+                btnPurgeEverything.setOnClickListener(ParamPurgeCache.this);
+                setLoading(false);
             }
 
-            Log.d(TAG, "onChange: "+body.toString());
-            Toast.makeText(context, R.string.cache_purged, Toast.LENGTH_SHORT).show();
-            btnPurgeEverything.setOnClickListener(ParamPurgeCache.this);
+            @Override
+            public void onError(Exception e) {
+                setError(true);
+                setLoading(false);
+            }
         });
     }
 }

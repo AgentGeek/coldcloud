@@ -10,8 +10,10 @@ import android.widget.RadioButton;
 import android.widget.Toast;
 
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Param;
 import network.revolutions.app.coldcloud.object.Zone;
 
@@ -56,19 +58,23 @@ public class ParamEncryptionMode extends Param implements CompoundButton.OnCheck
     public void refresh() {
         setLoading(true);
 
-        getSetting(KEY, (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        getSetting(KEY, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                Log.d(TAG, "onResult: "+body.toString());
+                try {
+                    String state = body.getString("value");
+                    setSelected(state);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                    setError(true);
+                }
+                setLoading(false);
             }
 
-            Log.d(TAG, "onResult: "+body.toString());
-            try {
-                String state = body.getString("value");
-                setSelected(state);
-            } catch (JSONException e) {
-                e.printStackTrace();
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
                 setError(true);
             }
         });
@@ -167,16 +173,20 @@ public class ParamEncryptionMode extends Param implements CompoundButton.OnCheck
 
         Log.d(TAG, "onCheckedChanged: " + newState);
         setLoading(true);
-        setSetting(KEY, newState, (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        setSetting(KEY, newState, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                Log.d(TAG, "onChange: "+body.toString());
+                // arrived here it should be good;
+                setSelected(newState);
+                setLoading(false);
             }
 
-            Log.d(TAG, "onChange: "+body.toString());
-            // arrived here it should be good;
-            setSelected(newState);
+            @Override
+            public void onError(Exception e) {
+                setError(true);
+                setLoading(false);
+            }
         });
     }
 

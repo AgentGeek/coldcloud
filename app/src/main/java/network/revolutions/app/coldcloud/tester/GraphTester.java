@@ -35,18 +35,23 @@ public class GraphTester extends Tester {
                     TimeRange.TIME_24HOURS
             );
 
-            CFApi.graphql(context, data, (success, body) -> {
-                if (!success) {
-                    this.icon = ERROR;
-                    this.result = "No analytics permission";
-                    setLayout(key, false);
-                } else {
-                    this.icon = SUCCESS;
-                    this.result = "Analytics can be read";
+            CFApi.graphql(context, data, new CFApi.JSONListener() {
+                @Override
+                public void onResult(JSONObject body) {
+                    GraphTester.this.icon = SUCCESS;
+                    GraphTester.this.result = "Analytics can be read";
+                    setLoading(false);
+                    listener.onFinish(zone);
                 }
 
-                setLoading(false);
-                listener.onFinish(zone);
+                @Override
+                public void onError(Exception e) {
+                    GraphTester.this.icon = ERROR;
+                    GraphTester.this.result = "No analytics permission";
+                    setLayout(key, false);
+                    setLoading(false);
+                    listener.onFinish(zone);
+                }
             });
         } catch (Exception e) {
             e.printStackTrace();

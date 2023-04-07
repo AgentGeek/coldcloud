@@ -13,6 +13,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Zone;
 
@@ -44,21 +45,25 @@ public class ParamAutoMinify extends network.revolutions.app.coldcloud.object.Pa
         setLoading(true);
         unregisterAll();
 
-        getSetting(KEY, (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        getSetting(KEY, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                Log.d(TAG, "onResult: "+body.toString());
+                try {
+                    JSONObject values = body.getJSONObject("value");
+                    updateSwitchStatus(values);
+                    registerAll();
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                    setError(true);
+                }
+                setLoading(false);
             }
 
-            Log.d(TAG, "onResult: "+body.toString());
-            try {
-                JSONObject values = body.getJSONObject("value");
-                updateSwitchStatus(values);
-                registerAll();
-            } catch (JSONException e) {
-                e.printStackTrace();
+            @Override
+            public void onError(Exception e) {
                 setError(true);
+                setLoading(false);
             }
         });
     }
@@ -94,17 +99,10 @@ public class ParamAutoMinify extends network.revolutions.app.coldcloud.object.Pa
         unregisterAll();
         setLoading(true);
 
-        try {
-            JSONObject newValues = getSwitchValues();
-
-            setSetting(KEY, newValues, (success, body) -> {
-                setLoading(false);
-                if (!success) {
-                    setError(true);
-                    return;
-                }
-
-                Log.d(TAG, "onChange: "+body.toString());
+        CFApi.JSONListener listener = new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                Log.d(TAG, "onChange: " + body.toString());
                 try {
                     JSONObject values = body.getJSONObject("value");
                     updateSwitchStatus(values);
@@ -113,7 +111,19 @@ public class ParamAutoMinify extends network.revolutions.app.coldcloud.object.Pa
                     e.printStackTrace();
                     setError(true);
                 }
-            });
+                setLoading(false);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                setError(true);
+                setLoading(false);
+            }
+        };
+
+        try {
+            JSONObject newValues = getSwitchValues();
+            setSetting(KEY, newValues, listener);
         } catch (JSONException e) {
             e.printStackTrace();
             setError(true);

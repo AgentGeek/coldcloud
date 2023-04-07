@@ -5,6 +5,8 @@ import android.content.Context;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
+
 import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.DNSRecord;
@@ -26,45 +28,50 @@ public class DNSTester extends Tester {
         super.runTest(position, adapter, zone, listener);
         setLoading(true);
 
-        CFApi.getDNSRecords(context, zone, (success, records) -> {
-            if (!success) {
-                this.icon = ERROR;
-                this.result = "Error reading dns records";
-                setLayout(key, keyEdit, false);
-                setLoading(false);
-                listener.onFinish(zone);
-                return;
-            } else if (records.size() <= 0) {
-                this.icon = WARNING;
-                this.result = "Can read dns records";
+        CFApi.getDNSRecords(context, zone, new CFApi.DNSListener() {
+            @Override
+            public void onResult(ArrayList<DNSRecord> records) {
+                DNSTester.this.icon = WARNING;
+                DNSTester.this.result = "Can read dns records";
                 setLayout(keyEdit, false);
                 setLoading(false);
                 listener.onFinish(zone);
-                return;
+                if (records.size() <= 0) return;
+                tryEdit(zone, listener);
             }
 
-            tryEdit(zone, listener);
+            @Override
+            public void onError(Exception e) {
+                DNSTester.this.icon = ERROR;
+                DNSTester.this.result = "Error reading dns records";
+                setLayout(key, keyEdit, false);
+                setLoading(false);
+                listener.onFinish(zone);
+            }
         });
     }
 
     private void tryEdit(String zone, TestListener listener) {
         try {
-            CFApi.addDNSRecords(context, zone, getData(), (success, body) -> {
-                if (!success) {
-                    this.icon = WARNING;
-                    this.result = "Can read dns records, no edit permission";
-                    setLayout(keyEdit, false);
-                    setLoading(false);
-                    listener.onFinish(zone);
-                    return;
+            CFApi.addDNSRecords(context, zone, getData(), new CFApi.JSONListener() {
+                @Override
+                public void onResult(JSONObject body) {
+                    try {
+                        removeRecord(zone, listener, body.getJSONObject("result").getString("id"));
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                        DNSTester.this.icon = ERROR;
+                        DNSTester.this.result = "Can read dns records, error removing test cname";
+                        setLayout(keyEdit, false);
+                        setLoading(false);
+                        listener.onFinish(zone);
+                    }
                 }
 
-                try {
-                    removeRecord(zone, listener, body.getJSONObject("result").getString("id"));
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                    this.icon = ERROR;
-                    this.result = "Can read dns records, error removing test cname";
+                @Override
+                public void onError(Exception e) {
+                    DNSTester.this.icon = WARNING;
+                    DNSTester.this.result = "Can read dns records, no edit permission";
                     setLayout(keyEdit, false);
                     setLoading(false);
                     listener.onFinish(zone);
@@ -85,18 +92,22 @@ public class DNSTester extends Tester {
         DNSRecord record = new DNSRecord();
         record.recordId = recordId;
 
-        CFApi.deleteDNSRecord(context, zone, record, (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                this.icon = ERROR;
-                this.result = "Can read dns records, error removing test cname";
-            } else {
-                this.icon = SUCCESS;
-                this.result = "Can read and edit dns records";
+        CFApi.deleteDNSRecord(context, zone, record, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                DNSTester.this.icon = SUCCESS;
+                DNSTester.this.result = "Can read and edit dns records";
+                setLoading(false);
+                listener.onFinish(zone);
             }
 
-            setLoading(false);
-            listener.onFinish(zone);
+            @Override
+            public void onError(Exception e) {
+                DNSTester.this.icon = ERROR;
+                DNSTester.this.result = "Can read dns records, error removing test cname";
+                setLoading(false);
+                listener.onFinish(zone);
+            }
         });
     }
 

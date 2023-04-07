@@ -10,8 +10,10 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Param;
 import network.revolutions.app.coldcloud.object.Zone;
 
@@ -44,23 +46,27 @@ public class ParamMinimumTLS extends Param implements AdapterView.OnItemSelected
     public void refresh() {
         setLoading(true);
 
-        getSetting(KEY, (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        getSetting(KEY, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                Log.d(TAG, "onResult: "+body.toString());
+                try {
+                    String value = body.getString("value");
+                    int pos = adapter.getPosition(value);
+                    spinner.setOnItemSelectedListener(null);
+                    spinner.setSelection(pos);
+                    spinner.setOnItemSelectedListener(ParamMinimumTLS.this);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                    setError(true);
+                }
+                setLoading(false);
             }
 
-            Log.d(TAG, "onResult: "+body.toString());
-            try {
-                String value = body.getString("value");
-                int pos = adapter.getPosition(value);
-                spinner.setOnItemSelectedListener(null);
-                spinner.setSelection(pos);
-                spinner.setOnItemSelectedListener(this);
-            } catch (JSONException e) {
-                e.printStackTrace();
+            @Override
+            public void onError(Exception e) {
                 setError(true);
+                setLoading(false);
             }
         });
     }
@@ -71,16 +77,20 @@ public class ParamMinimumTLS extends Param implements AdapterView.OnItemSelected
         spinner.setOnItemSelectedListener(null);
         setLoading(true);
 
-        setSetting(KEY, spinner.getSelectedItem().toString(), (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        setSetting(KEY, spinner.getSelectedItem().toString(), new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                Log.d(TAG, "onChange: "+body.toString());
+                spinner.setSelection(position);
+                spinner.setOnItemSelectedListener(ParamMinimumTLS.this);
+                setLoading(false);
             }
 
-            Log.d(TAG, "onChange: "+body.toString());
-            spinner.setSelection(position);
-            spinner.setOnItemSelectedListener(ParamMinimumTLS.this);
+            @Override
+            public void onError(Exception e) {
+                setError(true);
+                setLoading(false);
+            }
         });
     }
 

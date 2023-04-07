@@ -2,8 +2,11 @@ package network.revolutions.app.coldcloud.tester;
 
 import android.content.Context;
 
+import java.util.ArrayList;
+
 import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
 import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.object.FirewallRule;
 import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class FirewallTester extends Tester {
@@ -22,18 +25,23 @@ public class FirewallTester extends Tester {
         super.runTest(position, adapter, zone, listener);
         setLoading(true);
 
-        CFApi.getFirewallRules(context, zone, (success, rules) -> {
-            if (!success) {
-                this.icon = WARNING;
-                this.result = "Can't read firewall rules";
-                setLayout(key, keyEdit, false);
-            } else {
-                this.icon = SUCCESS;
-                this.result = "Can read firewall rules";
+        CFApi.getFirewallRules(context, zone, new CFApi.RuleListener() {
+            @Override
+            public void onResult(ArrayList<FirewallRule> rules) {
+                FirewallTester.this.icon = SUCCESS;
+                FirewallTester.this.result = "Can read firewall rules";
+                setLoading(false);
+                listener.onFinish(zone);
             }
 
-            setLoading(false);
-            listener.onFinish(zone);
+            @Override
+            public void onError(Exception e) {
+                FirewallTester.this.icon = WARNING;
+                FirewallTester.this.result = "Can't read firewall rules";
+                setLayout(key, keyEdit, false);
+                setLoading(false);
+                listener.onFinish(zone);
+            }
         });
     }
 

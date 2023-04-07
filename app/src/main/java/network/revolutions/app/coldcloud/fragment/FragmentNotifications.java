@@ -53,20 +53,32 @@ public class FragmentNotifications extends FragmentCC {
 
         String accountId = User.getAccountId(getContext());
         if (accountId.isEmpty()) {
-            CFApi.getAccountId(getMain(), (success, result) -> {
-                setLoading(false);
-                if (!success) return;
-                updateList();
+            CFApi.getAccountId(getMain(), new CFApi.StringListener() {
+                @Override
+                public void onResult(String result) {
+                    updateList();
+                    setLoading(false);
+                }
+
+                @Override
+                public void onError(Exception e) {
+                    setLoading(false);
+                }
             });
             return;
         }
 
-        CFApi.getNotifications(getMain(), (success, notifications) -> {
-            setLoading(false);
-            if (!success) return;
+        CFApi.getNotifications(getMain(), new CFApi.NotificationListener() {
+            @Override
+            public void onResult(ArrayList<Notification> notifications) {
+                displayList(notifications);
+                setLoading(false);
+            }
 
-            //Log.d("HERE", "onResult: size notifications list: "+notifications.size());
-            displayList(notifications);
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+            }
         });
     }
 

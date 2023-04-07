@@ -36,14 +36,18 @@ public class ParamOriginCertificates extends network.revolutions.app.coldcloud.o
     public void refresh() {
         setLoading(true);
 
-        CFApi.getOriginCertificates(context, zone.zoneId, (success, certificates) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        CFApi.getOriginCertificates(context, zone.zoneId, new CFApi.OriginCertificateListener() {
+            @Override
+            public void onResult(ArrayList<OriginCertificate> certificates) {
+                buildView(certificates);
+                setLoading(false);
             }
 
-            buildView(certificates);
+            @Override
+            public void onError(Exception e) {
+                setError(true);
+                setLoading(false);
+            }
         });
     }
 

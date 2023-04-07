@@ -70,20 +70,22 @@ public class FragmentCloudflarePost extends FragmentCC {
 
     public void updatePost() {
         setLoading(true);
-
         final String url = post != null ? post.url : postToLoad;
-
         Log.d("HERE", "updatePost: load: "+url);
 
-        CFApi.getBlogPost(url, (success, html) -> {
-            if (!success) {
+        CFApi.getBlogPost(requireContext(), url, new CFApi.HTMLListener() {
+            @Override
+            public void onResult(String html) {
+                parse(html, url);
+                showPost();
                 setLoading(false);
-                Toast.makeText(getContext(), "Error loading post", Toast.LENGTH_LONG).show();
-                return;
             }
 
-            parse(html, url);
-            showPost();
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+                Toast.makeText(getContext(), e.getLocalizedMessage(), Toast.LENGTH_LONG).show();
+            }
         });
     }
 

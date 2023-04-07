@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.tabs.TabLayout;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.InputStream;
@@ -27,6 +28,7 @@ import network.revolutions.app.coldcloud.adapter.FirewallRuleAdapter;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.FirewallEvent;
 import network.revolutions.app.coldcloud.object.FirewallRule;
+import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.Parser;
 
 public class FragmentFirewall extends FragmentCC {
@@ -82,32 +84,51 @@ public class FragmentFirewall extends FragmentCC {
     }
 
     private void updateList() {
-        try {
-            setLoading(true);
-            JSONObject data = getFirewallPostData();
-
-            CFApi.graphql(getMain(), data, (success, body) -> {
+        CFApi.JSONListener graphqlListener = new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
                 try {
-                    if (!success) return;
                     JSONArray values = body.getJSONObject("data").getJSONObject("viewer").getJSONArray("zones").getJSONObject(0).getJSONArray("activity");
                     events = FirewallEvent.parse(values);
                     showEvents();
                     setLoading(false);
-                } catch (Exception e) {
-                    e.printStackTrace();
+                } catch (JSONException e) {
+                    setLoading(false);
+                    Logger.error(e);
                     drawError(R.drawable.ic_error_parsing, R.string.error_parsing_graphql);
                 }
-            });
+            }
 
-            CFApi.getFirewallRules(getMain(), zone.zoneId, (success, rules) -> {
-               if (!success) return;
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+                drawError(R.drawable.ic_error_parsing, e.getLocalizedMessage());
+            }
+        };
 
-               FragmentFirewall.this.rules = rules;
-               if (tabs.getSelectedTabPosition() == 1) showRules();
-            });
+        CFApi.RuleListener firewallListener = new CFApi.RuleListener() {
+            @Override
+            public void onResult(ArrayList<FirewallRule> rules) {
+                FragmentFirewall.this.rules = rules;
+                if (tabs.getSelectedTabPosition() == 1) showRules();
+            }
+
+            @Override
+            public void onError(Exception e) {
+            }
+        };
+
+
+        try {
+            setLoading(true);
+            JSONObject data = getFirewallPostData();
+
+            CFApi.graphql(getMain(), data, graphqlListener);
+            CFApi.getFirewallRules(getMain(), zone.zoneId, firewallListener);
         } catch (Exception e) {
-            e.printStackTrace();
-            drawError(R.drawable.ic_error_large, e.getMessage());
+            setLoading(false);
+            Logger.error(e);
+            drawError(R.drawable.ic_error_large, e.getLocalizedMessage());
         }
 
     }

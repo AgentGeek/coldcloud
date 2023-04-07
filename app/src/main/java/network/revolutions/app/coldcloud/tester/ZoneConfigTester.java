@@ -3,6 +3,7 @@ package network.revolutions.app.coldcloud.tester;
 import android.content.Context;
 
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
 import network.revolutions.app.coldcloud.module.DevMode;
@@ -27,22 +28,25 @@ public class ZoneConfigTester extends Tester {
         super.runTest(position, adapter, zone, listener);
         setLoading(true);
 
-        CFApi.getSetting(context, zone, DevMode.KEY, (success, body) -> {
-            if (!success) {
-                this.icon = ERROR;
-                this.result = "No read permission";
-                setLayout(key, keyEdit, false);
-                setLoading(false);
-                listener.onFinish(zone);
-                return;
+        CFApi.getSetting(context, zone, DevMode.KEY, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                try {
+                    boolean value = Parser.parseBoolean(body.getString("value"));
+                    tryEdit(zone, listener, value);
+                } catch (JSONException e) {
+                    ZoneConfigTester.this.icon = ERROR;
+                    ZoneConfigTester.this.result = "Error reading config";
+                    setLayout(key, keyEdit, false);
+                    setLoading(false);
+                    listener.onFinish(zone);
+                }
             }
 
-            try {
-                boolean value = Parser.parseBoolean(body.getString("value"));
-                tryEdit(zone, listener, value);
-            } catch (JSONException e) {
-                this.icon = ERROR;
-                this.result = "Error reading config";
+            @Override
+            public void onError(Exception e) {
+                ZoneConfigTester.this.icon = ERROR;
+                ZoneConfigTester.this.result = "No read permission";
                 setLayout(key, keyEdit, false);
                 setLoading(false);
                 listener.onFinish(zone);
@@ -55,33 +59,41 @@ public class ZoneConfigTester extends Tester {
         z.zoneId = zone;
         z.planId = Zone.PLAN_FREE;
 
-        CFApi.setSetting(context, z, DevMode.KEY, Parser.convertBoolean(!value), (success, body) -> {
-            if (!success) {
-                this.icon = WARNING;
-                this.result = "Can read config, no edit permission";
+        CFApi.setSetting(context, z, DevMode.KEY, Parser.convertBoolean(!value), new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                reverseChange(z, listener, value);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                ZoneConfigTester.this.icon = WARNING;
+                ZoneConfigTester.this.result = "Can read config, no edit permission";
                 setLayout(keyEdit, false);
                 setLoading(false);
                 listener.onFinish(zone);
-                return;
             }
-
-            reverseChange(z, listener, value);
         }, "value", Zone.PLAN_FREE);
     }
 
     private void reverseChange(Zone zone, TestListener listener, boolean value) {
-        CFApi.setSetting(context, zone, DevMode.KEY, Parser.convertBoolean(value), (success, body) -> {
-            if (!success) {
-                this.icon = ERROR;
-                this.result = "Can read config, error reversing value";
-                setLayout(keyEdit, false);
-            } else {
-                this.icon = SUCCESS;
-                this.result = "Can read and edit config";
+        CFApi.setSetting(context, zone, DevMode.KEY, Parser.convertBoolean(value), new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                ZoneConfigTester.this.icon = SUCCESS;
+                ZoneConfigTester.this.result = "Can read and edit config";
+                setLoading(false);
+                listener.onFinish(zone.zoneId);
             }
 
-            setLoading(false);
-            listener.onFinish(zone.zoneId);
+            @Override
+            public void onError(Exception e) {
+                ZoneConfigTester.this.icon = ERROR;
+                ZoneConfigTester.this.result = "Can read config, error reversing value";
+                setLayout(keyEdit, false);
+                setLoading(false);
+                listener.onFinish(zone.zoneId);
+            }
         }, "value", Zone.PLAN_FREE);
     }
 

@@ -79,14 +79,18 @@ public class FragmentCloudflareStatus extends FragmentCC {
         refreshing = true;
         setLoading(true);
         recycler.setVisibility(View.GONE);
-        CFApi.getStatus(getContext(), (success, html) -> {
-            if (!success) {
+        CFApi.getStatus(getContext(), new CFApi.HTMLListener() {
+            @Override
+            public void onResult(String html) {
+                parse(html);
                 setLoading(false);
-                Toast.makeText(getContext(), "Error getting status", Toast.LENGTH_LONG).show();
-                return;
             }
 
-            parse(html);
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+                Toast.makeText(getContext(), e.getLocalizedMessage(), Toast.LENGTH_LONG).show();
+            }
         });
     }
 

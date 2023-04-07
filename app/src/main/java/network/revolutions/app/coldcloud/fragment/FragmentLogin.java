@@ -100,28 +100,35 @@ public class FragmentLogin extends Fragment {
         String email = emailInput.getText().toString();
         String apikey = keyInput.getText().toString();
 
-        CFApi.testAndSave(requireContext(), email, apikey, (connected, error) -> {
-            if (!connected) {
-                setLoading(false);
-                if (error != null) showError(error);
-                return;
+        CFApi.testAndSave(requireContext(), email, apikey, new CFApi.TestListener() {
+            @Override
+            public void onResult(boolean connected) {
+                Intent intent = new Intent(requireContext(), MainActivity.class);
+                startActivity(intent);
             }
 
-            Intent intent = new Intent(requireContext(), MainActivity.class);
-            startActivity(intent);
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+                showError(e);
+            }
         });
     }
 
     private void testAndLoginToken() {
         String token = keyInput.getText().toString();
 
-        CFApi.verifyToken(requireContext(), token, (result, exception) -> {
-            if (!result) {
-                setLoading(false);
-                return;
+        CFApi.verifyToken(requireContext(), token, new CFApi.TestListener() {
+            @Override
+            public void onResult(boolean connected) {
+                runTokenTest();
             }
 
-            runTokenTest();
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+                showError(e);
+            }
         });
     }
 

@@ -64,10 +64,17 @@ public class FragmentTopic extends FragmentCC {
 
     private void updateContent() {
         setLoading(true);
-        CFCommunity.getContent(requireContext(), topic, success -> {
-            setLoading(false);
-            if (!success) return;
-            drawContent();
+        CFCommunity.getContent(requireContext(), topic, new CFCommunity.ResultListener() {
+            @Override
+            public void onResult() {
+                drawContent();
+                setLoading(false);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+            }
         });
     }
 
@@ -87,11 +94,18 @@ public class FragmentTopic extends FragmentCC {
     private void loadNextTopic() {
         int start = topic.posts.size();
         setLoading(true);
-        CFCommunity.getNextContent(requireContext(), topic, success -> {
-            setLoading(false);
-            if (!success) return;
-            if (adapter == null) return;
-            adapter.notifyItemRangeInserted(start, topic.posts.size());
+        CFCommunity.getNextContent(requireContext(), topic, new CFCommunity.ResultListener() {
+            @Override
+            public void onResult() {
+                if (adapter == null) return;
+                adapter.notifyItemRangeInserted(start, topic.posts.size());
+                setLoading(false);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+            }
         });
     }
 

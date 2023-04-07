@@ -10,8 +10,10 @@ import android.widget.TextView;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Param;
 import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Zone;
@@ -40,21 +42,25 @@ public class ParamEarlyHints extends Param implements CompoundButton.OnCheckedCh
     public void refresh() {
         setLoading(true);
 
-        getSetting(KEY, (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        getSetting(KEY, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                try {
+                    Log.d(TAG, "onResult: "+body.toString());
+                    paramSwitch.setOnCheckedChangeListener(null);
+                    boolean enable = Parser.parseBoolean(body.getString("value"));
+                    paramSwitch.setChecked(enable);
+                    paramSwitch.setOnCheckedChangeListener(ParamEarlyHints.this);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                    setError(true);
+                }
+                setLoading(false);
             }
 
-            Log.d(TAG, "onResult: "+body.toString());
-            try {
-                paramSwitch.setOnCheckedChangeListener(null);
-                boolean enable = Parser.parseBoolean(body.getString("value"));
-                paramSwitch.setChecked(enable);
-                paramSwitch.setOnCheckedChangeListener(this);
-            } catch (JSONException e) {
-                e.printStackTrace();
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
                 setError(true);
             }
         });
@@ -66,17 +72,21 @@ public class ParamEarlyHints extends Param implements CompoundButton.OnCheckedCh
         paramSwitch.setOnCheckedChangeListener(null);
         setLoading(true);
 
-        setSetting(KEY, Parser.convertBoolean(isChecked), (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        setSetting(KEY, Parser.convertBoolean(isChecked), new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                Log.d(TAG, "onChange: "+body.toString());
+                // arrived here it should be good;
+                paramSwitch.setChecked(isChecked);
+                paramSwitch.setOnCheckedChangeListener(ParamEarlyHints.this);
+                setLoading(false);
             }
 
-            Log.d(TAG, "onChange: "+body.toString());
-            // arrived here it should be good;
-            paramSwitch.setChecked(isChecked);
-            paramSwitch.setOnCheckedChangeListener(ParamEarlyHints.this);
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+                setError(true);
+            }
         }, "value");
     }
 }

@@ -11,6 +11,7 @@ import android.widget.Toast;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
@@ -58,27 +59,29 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
     public void refresh() {
         progress.setVisibility(View.VISIBLE);
 
-        CFApi.getSetting(parent.getMain(), parent.zone.zoneId, KEY, (success, body) -> {
-            progress.setVisibility(View.INVISIBLE);
-            if (!success) {
-                //setError(true);
-                devMode.setEnabled(false);
-                errorImage.setVisibility(View.VISIBLE);
-                return;
+        CFApi.getSetting(parent.getMain(), parent.zone.zoneId, KEY, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                try {
+                    devMode.setEnabled(verifyLayout(true));
+                    devMode.setOnCheckedChangeListener(null);
+                    boolean enable = Parser.parseBoolean(body.getString("value"));
+                    devMode.setChecked(enable);
+                    devMode.setOnCheckedChangeListener(DevMode.this);
+                    errorImage.setVisibility(View.INVISIBLE);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                    Toast.makeText(parent.getContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
+                    errorImage.setVisibility(View.INVISIBLE);
+                }
+                progress.setVisibility(View.INVISIBLE);
             }
 
-            try {
-                devMode.setEnabled(verifyLayout(true));
-
-                devMode.setOnCheckedChangeListener(null);
-                boolean enable = Parser.parseBoolean(body.getString("value"));
-                devMode.setChecked(enable);
-                devMode.setOnCheckedChangeListener(this);
-                errorImage.setVisibility(View.INVISIBLE);
-            } catch (JSONException e) {
-                e.printStackTrace();
-                Toast.makeText(parent.getContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
-                errorImage.setVisibility(View.INVISIBLE);
+            @Override
+            public void onError(Exception e) {
+                progress.setVisibility(View.INVISIBLE);
+                devMode.setEnabled(false);
+                errorImage.setVisibility(View.VISIBLE);
             }
         });
     }
@@ -89,16 +92,19 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
         devMode.setOnCheckedChangeListener(null);
         progress.setVisibility(View.VISIBLE);
 
-        CFApi.setSetting(parent.getMain(), parent.zone, KEY, Parser.convertBoolean(isChecked), (success, body) -> {
-            progress.setVisibility(View.INVISIBLE);
-            if (!success) {
-                //setError(true);
-                parent.alert(new Alert(Alert.ERROR, "Error change dev mode"));
-                return;
+        CFApi.setSetting(parent.getMain(), parent.zone, KEY, Parser.convertBoolean(isChecked), new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                devMode.setChecked(isChecked);
+                devMode.setOnCheckedChangeListener(DevMode.this);
+                progress.setVisibility(View.INVISIBLE);
             }
 
-            devMode.setChecked(isChecked);
-            devMode.setOnCheckedChangeListener(DevMode.this);
+            @Override
+            public void onError(Exception e) {
+                progress.setVisibility(View.INVISIBLE);
+                parent.alert(new Alert(Alert.ERROR, "Error changing dev mode"));
+            }
         }, "value", Zone.PLAN_FREE);
     }
 }

@@ -1,7 +1,6 @@
 package network.revolutions.app.coldcloud.fragment;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -140,11 +139,18 @@ public class FragmentAddDNS extends FragmentCC {
     }
 
     private void send(JSONObject data) {
-        CFApi.JSONListener listener = (success, body) -> {
-            Log.d("HERE", "onResult: "+ body.toString());
-            setLoading(false);
-            if (success) alert(new Alert(Alert.SUCCESS, record == null ? R.string.dns_record_added : R.string.dns_record_edited));
-            //if (success) Toast.makeText(getContext(), record == null ? R.string.dns_record_added : R.string.dns_record_edited, Toast.LENGTH_LONG).show();
+        CFApi.JSONListener listener = new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                setLoading(false);
+                new Alert(Alert.SUCCESS, record == null ? R.string.dns_record_added : R.string.dns_record_edited);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+                new Alert(Alert.ERROR, e.getLocalizedMessage());
+            }
         };
 
         if (record == null)

@@ -166,26 +166,34 @@ public class DailyStatsWorker extends Worker {
         try {
             JSONObject data = getDashboardData(handler.zoneId, today);
 
-            CFApi.graphql(context, data, (success, body) -> {
-                try {
-                    if (!success) return;
-                    JSONObject values = body.getJSONObject("data").getJSONObject("viewer").getJSONArray("zones").getJSONObject(0).getJSONArray("zones").getJSONObject(0);
+            CFApi.graphql(context, data, new CFApi.JSONListener() {
+                @Override
+                public void onResult(JSONObject body) {
+                    try {
+                        JSONObject values = body.getJSONObject("data").getJSONObject("viewer").getJSONArray("zones").getJSONObject(0).getJSONArray("zones").getJSONObject(0);
 
-                    if (today) {
-                        handler.today = DailStat.parse(values);
-                        contactGraphQL(handler, listener, false);
-                    } else {
-                        handler.yesterday = DailStat.parse(values);
-                        //handler.printDiff();
-                        listener.onFinish(handler);
+                        if (today) {
+                            handler.today = DailStat.parse(values);
+                            contactGraphQL(handler, listener, false);
+                        } else {
+                            handler.yesterday = DailStat.parse(values);
+                            //handler.printDiff();
+                            listener.onFinish(handler);
+                        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        Log.d(TAG, "getValue: error fetching data: "+handler.zoneId);
+                        listener.onError(handler);
                     }
-                } catch (Exception e) {
+                }
+
+                @Override
+                public void onError(Exception e) {
                     e.printStackTrace();
                     Log.d(TAG, "getValue: error fetching data: "+handler.zoneId);
                     listener.onError(handler);
                 }
             });
-
         } catch (Exception e) {
             e.printStackTrace();
             Log.d(TAG, "getValue: error fetching data: "+handler.zoneId);

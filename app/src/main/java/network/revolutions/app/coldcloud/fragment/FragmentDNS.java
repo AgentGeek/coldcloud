@@ -13,6 +13,8 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 
 import network.revolutions.app.coldcloud.R;
@@ -114,12 +116,17 @@ public class FragmentDNS extends FragmentCC {
         setLoading(true);
         DNSRecord record = records.get(position);
 
-        CFApi.deleteDNSRecord(getMain(), zone.zoneId, record, (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                adapter.notifyItemChanged(position);
-            } else {
+        CFApi.deleteDNSRecord(getMain(), zone.zoneId, record, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                setLoading(false);
                 adapter.remove(position);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+                adapter.notifyItemChanged(position);
             }
         });
     }
@@ -131,14 +138,17 @@ public class FragmentDNS extends FragmentCC {
 
     private void updateList() {
         setLoading(true);
-        CFApi.getDNSRecords(getMain(), zone.zoneId, (success, records) -> {
-            if (!success) {
-                setLoading(false);
-                return;
+        CFApi.getDNSRecords(getMain(), zone.zoneId, new CFApi.DNSListener() {
+            @Override
+            public void onResult(ArrayList<DNSRecord> records) {
+                FragmentDNS.this.records = records;
+                displayList();
             }
 
-            FragmentDNS.this.records = records;
-            displayList();
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+            }
         });
     }
 

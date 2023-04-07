@@ -163,6 +163,32 @@ public class FragmentDashboard extends FragmentCC {
     }
 
     public void refreshAnalytic() {
+        CFApi.JSONListener listener = new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                try {
+                    lastUpdate = new Date();
+                    JSONArray values = body.getJSONObject("data").getJSONObject("viewer").getJSONArray("zones").getJSONObject(0).getJSONArray("zones");
+                    chartStats = ChartStat.parse(values);
+                    worldStat = CountryStat.parse(values);
+
+                    displayChart(chartStats);
+                    displayMap(worldStat);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    if (getContext() == null) return;
+                    alert(new Alert(Alert.ERROR, R.string.error_parsing_analytic));
+                }
+            }
+
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+                e.printStackTrace();
+                alert(new Alert(Alert.ERROR, e.getMessage()));
+            }
+        };
+
         try {
             setModuleLoading(R.id.bandwidth_progress, true);
             setModuleLoading(R.id.visitors_progress, true);
@@ -177,22 +203,7 @@ public class FragmentDashboard extends FragmentCC {
                     moduleTimeRange.selected
             );
 
-            CFApi.graphql(getMain(), data, (success, body) -> {
-                try {
-                    if (!success) return;
-                    lastUpdate = new Date();
-                    JSONArray values = body.getJSONObject("data").getJSONObject("viewer").getJSONArray("zones").getJSONObject(0).getJSONArray("zones");
-                    chartStats = ChartStat.parse(values);
-                    worldStat = CountryStat.parse(values);
-
-                    displayChart(chartStats);
-                    displayMap(worldStat);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    if (getContext() == null) return;
-                    alert(new Alert(Alert.ERROR, R.string.error_parsing_analytic));
-                }
-            });
+            CFApi.graphql(getMain(), data, listener);
         } catch (Exception e) {
             setLoading(false);
             e.printStackTrace();

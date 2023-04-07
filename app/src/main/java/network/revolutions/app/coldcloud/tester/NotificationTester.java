@@ -2,8 +2,11 @@ package network.revolutions.app.coldcloud.tester;
 
 import android.content.Context;
 
+import java.util.ArrayList;
+
 import network.revolutions.app.coldcloud.adapter.TokenTestAdapter;
 import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.object.Notification;
 import network.revolutions.app.coldcloud.ui.LayoutManager;
 
 public class NotificationTester extends Tester {
@@ -47,17 +50,22 @@ public class NotificationTester extends Tester {
     }
 
     private void getNotifications(String zone, TestListener listener) {
-        CFApi.getNotifications(context, (success, notifications) -> {
-            if (!success) {
-                this.icon = WARNING;
-                this.result = "Can't read notifications";
-            } else {
-                this.icon = SUCCESS;
-                this.result = "Can read notifications";
+        CFApi.getNotifications(context, new CFApi.NotificationListener() {
+            @Override
+            public void onResult(ArrayList<Notification> notifications) {
+                NotificationTester.this.icon = SUCCESS;
+                NotificationTester.this.result = "Can read notifications";
+                setLoading(false);
+                listener.onFinish(zone);
             }
 
-            setLoading(false);
-            listener.onFinish(zone);
+            @Override
+            public void onError(Exception e) {
+                NotificationTester.this.icon = WARNING;
+                NotificationTester.this.result = "Can't read notifications";
+                setLoading(false);
+                listener.onFinish(zone);
+            }
         });
     }
 }

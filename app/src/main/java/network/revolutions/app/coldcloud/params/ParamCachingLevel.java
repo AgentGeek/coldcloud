@@ -11,8 +11,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Zone;
 
 public class ParamCachingLevel extends network.revolutions.app.coldcloud.object.Param implements AdapterView.OnItemSelectedListener {
@@ -49,21 +51,24 @@ public class ParamCachingLevel extends network.revolutions.app.coldcloud.object.
         setLoading(true);
         spinner.setOnItemSelectedListener(null);
 
-        getSetting(KEY, (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        getSetting(KEY, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                try {
+                    String value = body.getString("value");
+                    spinner.setOnItemSelectedListener(null);
+                    spinner.setSelection(getPosition(value));
+                    spinner.setOnItemSelectedListener(ParamCachingLevel.this);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                    setError(true);
+                }
+                setLoading(false);
             }
 
-            //Log.d(TAG, "onResult: "+body.toString());
-            try {
-                String value = body.getString("value");
-                spinner.setOnItemSelectedListener(null);
-                spinner.setSelection(getPosition(value));
-                spinner.setOnItemSelectedListener(this);
-            } catch (JSONException e) {
-                e.printStackTrace();
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
                 setError(true);
             }
         });
@@ -107,15 +112,19 @@ public class ParamCachingLevel extends network.revolutions.app.coldcloud.object.
         if (newValue.equals("0")) return;
 
         setLoading(true);
-        setSetting(KEY, newValue, (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        setSetting(KEY, newValue, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                Log.d(TAG, "onChange: "+body.toString());
+                spinner.setOnItemSelectedListener(ParamCachingLevel.this);
+                setLoading(false);
             }
 
-            Log.d(TAG, "onChange: "+body.toString());
-            spinner.setOnItemSelectedListener(this);
+            @Override
+            public void onError(Exception e) {
+                setError(true);
+                setLoading(false);
+            }
         });
     }
 

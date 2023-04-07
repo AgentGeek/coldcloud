@@ -10,8 +10,10 @@ import android.widget.TextView;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Zone;
 
@@ -38,21 +40,25 @@ public class ParamHotlinkProtection extends network.revolutions.app.coldcloud.ob
     public void refresh() {
         setLoading(true);
 
-        getSetting(KEY, (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        getSetting(KEY, new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                Log.d(TAG, "onResult: "+body.toString());
+                try {
+                    paramSwitch.setOnCheckedChangeListener(null);
+                    boolean enable = Parser.parseBoolean(body.getString("value"));
+                    paramSwitch.setChecked(enable);
+                    paramSwitch.setOnCheckedChangeListener(ParamHotlinkProtection.this);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                    setError(true);
+                }
+                setLoading(false);
             }
 
-            Log.d(TAG, "onResult: "+body.toString());
-            try {
-                paramSwitch.setOnCheckedChangeListener(null);
-                boolean enable = Parser.parseBoolean(body.getString("value"));
-                paramSwitch.setChecked(enable);
-                paramSwitch.setOnCheckedChangeListener(this);
-            } catch (JSONException e) {
-                e.printStackTrace();
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
                 setError(true);
             }
         });
@@ -64,17 +70,21 @@ public class ParamHotlinkProtection extends network.revolutions.app.coldcloud.ob
         paramSwitch.setOnCheckedChangeListener(null);
         setLoading(true);
 
-        setSetting(KEY, Parser.convertBoolean(isChecked), (success, body) -> {
-            setLoading(false);
-            if (!success) {
-                setError(true);
-                return;
+        setSetting(KEY, Parser.convertBoolean(isChecked), new CFApi.JSONListener() {
+            @Override
+            public void onResult(JSONObject body) {
+                Log.d(TAG, "onChange: "+body.toString());
+                // arrived here it should be good;
+                paramSwitch.setChecked(isChecked);
+                paramSwitch.setOnCheckedChangeListener(ParamHotlinkProtection.this);
+                setLoading(false);
             }
 
-            Log.d(TAG, "onChange: "+body.toString());
-            // arrived here it should be good;
-            paramSwitch.setChecked(isChecked);
-            paramSwitch.setOnCheckedChangeListener(ParamHotlinkProtection.this);
+            @Override
+            public void onError(Exception e) {
+                setError(true);
+                setLoading(false);
+            }
         });
     }
 

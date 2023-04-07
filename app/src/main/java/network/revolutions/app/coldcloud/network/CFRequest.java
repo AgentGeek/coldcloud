@@ -10,11 +10,13 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.HttpHeaderParser;
 import com.android.volley.toolbox.JsonObjectRequest;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import io.sentry.Sentry;
 import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.User;
@@ -30,13 +32,22 @@ public class CFRequest extends JsonObjectRequest {
     public HashMap<String, String> addedHeader = new HashMap<>();
 
     public interface Listener {
-        void onResult(boolean result, JSONObject body, @Nullable Exception error);
+        void onResult(JSONObject body) throws JSONException;
+        void onError(Exception e);
     }
     public CFRequest(Context context, int method, String url, @Nullable JSONObject data, Listener listener) {
-        super(method, url, data, response -> listener.onResult(true, response, null), (error) -> {
+        super(method, url, data, response -> {
+            try {
+                listener.onResult(response);
+            } catch (JSONException e) {
+                Sentry.captureException(e);
+                listener.onError(e);
+            }
+        }, (error) -> {
             Logger.error(error);
+            Sentry.captureException(error);
+            listener.onError(error);
             if (context instanceof MainActivity) ((MainActivity) context).showAlert(new Alert(Alert.ERROR, error.getMessage()));
-            listener.onResult(false, new JSONObject(), error);
         });
         Logger.network(TAG, url);
         this.listener = listener;
@@ -81,14 +92,21 @@ public class CFRequest extends JsonObjectRequest {
         } catch (Exception e) {
             // handle parsing error
             e.printStackTrace();
+            Sentry.captureException(e);
             return Response.error(new VolleyError(e.getMessage()));
         }
     }
 
     @Override
     protected void deliverResponse(JSONObject response) {
-        Logger.network(TAG, "Deliver body: "+response.toString());
-        listener.onResult(true, response, null);
+        try {
+            Logger.network(TAG, "Deliver body: "+response.toString());
+            listener.onResult(response);
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Sentry.captureException(e);
+            listener.onError(e);
+        }
     }
 
     @Override

@@ -11,6 +11,9 @@ import com.android.volley.toolbox.BasicNetwork;
 import com.android.volley.toolbox.HurlStack;
 import com.android.volley.toolbox.NoCache;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 
 import network.revolutions.app.coldcloud.object.Category;
@@ -28,9 +31,18 @@ public class CFCommunity {
         Listener
      */
 
-    public interface TopicListener { void onResult(boolean success, ArrayList<Topic> topics); }
-    public interface CategoryListener { void onResult(boolean success, ArrayList<Category> categories); }
-    public interface ResultListener { void onResult(boolean success); }
+    public interface TopicListener {
+        void onResult(ArrayList<Topic> topics);
+        void onError(Exception e);
+    }
+    public interface CategoryListener {
+        void onResult(ArrayList<Category> categories);
+        void onError(Exception e);
+    }
+    public interface ResultListener {
+        void onResult();
+        void onError(Exception e);
+    }
 
     /*
         Core
@@ -49,14 +61,17 @@ public class CFCommunity {
     public static void getLatest(Context context, int page, TopicListener listener) {
         @SuppressLint("DefaultLocale") final String url = String.format("%s/latest.json?ascending=false&page=%d", BASE_URL, page);
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
-                ArrayList<Topic> topics = Topic.parse(body.getJSONObject("topic_list").getJSONArray("topics"), body.getJSONArray("users"), context);
-                listener.onResult(true, topics);
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(Topic.parse(body.getJSONObject("topic_list").getJSONArray("topics"), body.getJSONArray("users"), context));
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new ArrayList<>());
+                listener.onError(e);
             }
         });
         requestQ.add(r);
@@ -65,14 +80,17 @@ public class CFCommunity {
     public static void getTop(Context context, int page, TopicListener listener) {
         @SuppressLint("DefaultLocale") final String url = String.format("%s/top.json?ascending=false&page=%d", BASE_URL, page);
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
-                ArrayList<Topic> topics = Topic.parse(body.getJSONObject("topic_list").getJSONArray("topics"), body.getJSONArray("users"), context);
-                listener.onResult(true, topics);
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(Topic.parse(body.getJSONObject("topic_list").getJSONArray("topics"), body.getJSONArray("users"), context));
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new ArrayList<>());
+                listener.onError(e);
             }
         });
         requestQ.add(r);
@@ -81,14 +99,17 @@ public class CFCommunity {
     public static void getCategories(Context context, CategoryListener listener) {
         final String url = String.format("%s/categories_and_latest", BASE_URL);
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
-                ArrayList<Category> categories = Category.parse(body.getJSONObject("category_list").getJSONArray("categories"), context);
-                listener.onResult(true, categories);
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(Category.parse(body.getJSONObject("category_list").getJSONArray("categories"), context));
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new ArrayList<>());
+                listener.onError(e);
             }
         });
         requestQ.add(r);
@@ -98,16 +119,20 @@ public class CFCommunity {
     public static void getContent(Context context, Topic topic, ResultListener listener) {
         final String url = String.format("%s/t/%d.json?track_visit=false", BASE_URL, topic.id);
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
                 topic.streams = Parser.parseIntList(body.getJSONObject("post_stream").getJSONArray("stream"));
                 topic.posts = Topic.Post.parse(body.getJSONObject("post_stream").getJSONArray("posts"));
                 if (body.has("accepted_answer") && !body.isNull("accepted_answer")) topic.solution = body.getJSONObject("accepted_answer").getInt("post_number");
-                listener.onResult(true);
-            } catch (Exception e) {
+                listener.onResult();
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false);
+                listener.onError(e);
             }
         });
         requestQ.add(r);
@@ -118,14 +143,18 @@ public class CFCommunity {
         final String url = String.format("%s/t/%d/posts.json?%s", BASE_URL, topic.id, createUrlArgument(topic));
         Log.d("HERE", "getNextContent: "+url);
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
                 topic.posts.addAll(Topic.Post.parse(body.getJSONObject("post_stream").getJSONArray("posts")));
-                listener.onResult(true);
-            } catch (Exception e) {
+                listener.onResult();
+            }
+
+            @Override
+            public void onError(Exception e) {
                 Logger.error(e);
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false);
+                listener.onError(e);
             }
         });
         requestQ.add(r);
@@ -150,14 +179,17 @@ public class CFCommunity {
     public static void search(Context context, String search, TopicListener listener) {
         @SuppressLint("DefaultLocale") final String url = String.format("%s/search?q=%s&page=1", BASE_URL, search);
 
-        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, (result, body, error) -> {
-            try {
-                ArrayList<Topic> topics = Topic.parse(body.getJSONArray("topics"), body.getJSONArray("users"), context);
-                listener.onResult(true, topics);
-            } catch (Exception e) {
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(Topic.parse(body.getJSONArray("topics"), body.getJSONArray("users"), context));
+            }
+
+            @Override
+            public void onError(Exception e) {
                 e.printStackTrace();
                 Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
-                listener.onResult(false, new ArrayList<>());
+                listener.onError(e);
             }
         });
         r.addedHeader.put("Accept", "application/json");
