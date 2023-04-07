@@ -1,13 +1,17 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+- [!] Create firewall rule
+- [!] Handle Application Update
+- [!] Handle Table on blog post
+
 ## [0.1.8] - 2022
 - Change layout depending on token permissions
 - Refresh Token Permissions
 - ImageDownloader Settings
-- [!] Create firewall rule
-- [!] Handle Application Update
-- [!] Handle Table on blog post
+- Improve Error Handling
+- Review all listener
+- Better back handler
 
 ## [0.1.7] - 2022-08-29
 - Add the possibility to use revocable token
