@@ -23,7 +23,7 @@ public class FragmentCC extends Fragment {
 
     public void setLoading(boolean loading) {
         if (!isVisible()) return;
-        ((MainActivity) getActivity()).setLoading(loading);
+        ((MainActivity) requireActivity()).setLoading(loading);
     }
 
     public void setZone(Zone zone) {
@@ -33,7 +33,7 @@ public class FragmentCC extends Fragment {
     public void changeZone(Zone zone) {
         ((MainActivity) requireActivity()).zoneManager.setZone(zone);
         this.zone = zone;
-        AppParameter.setLastZone(getContext(), zone);
+        AppParameter.setLastZone(requireContext(), zone);
     }
 
     public void setView(String view, Object data) {

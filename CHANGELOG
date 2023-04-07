@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 - Improve Error Handling
 - Review all listener
 - Better back handler
+- Fix some bug (specially on start)
 
 ## [0.1.7] - 2022-08-29
 - Add the possibility to use revocable token

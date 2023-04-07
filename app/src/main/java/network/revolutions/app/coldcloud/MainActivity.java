@@ -148,7 +148,7 @@ public class MainActivity extends AppCompatActivity {
         if (extras == null) return false;
 
         String view = extras.getString("view");
-        if (view.isEmpty()) return false;
+        if (view == null || view.isEmpty()) return false;
 
         if (view.equals(ViewManager.VIEW_CLOUDFLARE_POST)) {
             Logger.info("Load Cloudflare post: "+extras.getString("post-url"));
