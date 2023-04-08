@@ -8,6 +8,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -18,7 +19,8 @@ import android.widget.TextView;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-import io.sentry.Sentry;
+import java.util.Objects;
+
 import network.revolutions.app.coldcloud.activity.LoginActivity;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflarePost;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflareStatus;
@@ -92,7 +94,6 @@ public class MainActivity extends AppCompatActivity {
         }
 
         runView();
-        Sentry.captureMessage("ColdCloud init OK");
     }
 
     private void runView() {
@@ -110,7 +111,7 @@ public class MainActivity extends AppCompatActivity {
 
         // run home
         viewManager.setView(viewHome, null);
-        if (viewHome == ViewManager.VIEW_ZONE_SELECTOR) setLoading(true);
+        if (Objects.equals(viewHome, ViewManager.VIEW_ZONE_SELECTOR)) setLoading(true);
     }
 
     private String getHomeView() {
@@ -126,21 +127,20 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void buildBottomNav() {
-        bottomNav.getMenu().clear();
-        Menu menu = bottomNav.getMenu();
+        try {
+            bottomNav.getMenu().clear();
+            Menu menu = bottomNav.getMenu();
 
-        if (LayoutManager.hasDashboard()) {
-            menu.add(Menu.NONE, R.id.nav_dashboard, Menu.NONE, getString(R.string.dashboard)).setIcon(R.drawable.ic_dashboard);
-        }
-        if (LayoutManager.get(LayoutManager.DNS)) {
-            menu.add(Menu.NONE, R.id.nav_dns, Menu.NONE, getString(R.string.dns)).setIcon(R.drawable.ic_dns);
-        }
-        if (LayoutManager.get(LayoutManager.FIREWALL)) {
-            menu.add(Menu.NONE, R.id.nav_firewall, Menu.NONE, getString(R.string.firewall)).setIcon(R.drawable.ic_firewall);
-        }
+            if (LayoutManager.hasDashboard()) menu.add(Menu.NONE, R.id.nav_dashboard, Menu.NONE, getString(R.string.dashboard)).setIcon(R.drawable.ic_dashboard);
+            if (LayoutManager.get(LayoutManager.DNS)) menu.add(Menu.NONE, R.id.nav_dns, Menu.NONE, getString(R.string.dns)).setIcon(R.drawable.ic_dns);
+            if (LayoutManager.get(LayoutManager.FIREWALL)) menu.add(Menu.NONE, R.id.nav_firewall, Menu.NONE, getString(R.string.firewall)).setIcon(R.drawable.ic_firewall);
 
-        menu.add(Menu.NONE, R.id.nav_community, Menu.NONE, getString(R.string.community)).setIcon(R.drawable.ic_community);
-        menu.add(Menu.NONE, R.id.nav_settings, Menu.NONE, getString(R.string.settings)).setIcon(R.drawable.ic_settings);
+            menu.add(Menu.NONE, R.id.nav_community, Menu.NONE, getString(R.string.community)).setIcon(R.drawable.ic_community);
+            menu.add(Menu.NONE, R.id.nav_settings, Menu.NONE, getString(R.string.settings)).setIcon(R.drawable.ic_settings);
+        } catch (Exception e) {
+            Log.d("UI", "Error configuring menu");
+            e.printStackTrace();
+        }
     }
 
     private boolean shouldDoSpecificView(String homeView) {
