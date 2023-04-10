@@ -1,7 +1,4 @@
 <resources>
-    <string name="mapbox_access_token">${{ MAPBOX_ACCESS_TOKEN }}</string>
-    <string name="hamac_url">https://coldcloud.app/app_token/key</string>
-
     <string name="app_name">ColdCloud</string>
     <string name="dashboard">Dashboard</string>
     <string name="firewall">Firewall</string>
@@ -299,5 +296,8 @@
     <string name="token_empty">Empty Token</string>
     <string name="image_compression">Image Compression</string>
     <string name="image_compression_desc">Set the quality when image are downloaded, higher value result to better image quality</string>
+    <string name="error_stat_null">Error: Stat is null</string>
+    <string name="null_or_zero">\? or 0</string>
+    <string name="percentage">Percentage</string>
 
 </resources>
