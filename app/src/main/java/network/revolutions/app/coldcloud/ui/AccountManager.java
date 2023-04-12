@@ -79,4 +79,8 @@ public class AccountManager {
         AppParameter.setLastAccount(activity, account);
         activity.bottomNav.setSelectedItemId(activity.bottomNav.getMenu().getItem(0).getItemId());
     }
+
+    public boolean isAccountSelected() {
+        return selected != null;
+    }
 }

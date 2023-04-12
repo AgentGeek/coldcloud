@@ -110,7 +110,7 @@ public class MainActivity extends AppCompatActivity {
         int home = bottomNav.getMenu().getItem(0).getItemId();
         if (home == R.id.nav_dashboard) return ViewManager.VIEW_DASHBOARD;
         if (home == R.id.nav_dns) return ViewManager.VIEW_DNS;
-        if (home == R.id.nav_firewall) return ViewManager.VIEW_FIREWALL;
+        if (home == R.id.nav_apps) return ViewManager.VIEW_APPS;
         if (home == R.id.nav_community) return ViewManager.VIEW_COMMUNITY;
         if (home == R.id.nav_settings) return ViewManager.VIEW_SETTINGS;
 
@@ -125,8 +125,8 @@ public class MainActivity extends AppCompatActivity {
 
             if (LayoutManager.hasDashboard()) menu.add(Menu.NONE, R.id.nav_dashboard, Menu.NONE, getString(R.string.dashboard)).setIcon(R.drawable.ic_dashboard);
             if (LayoutManager.get(LayoutManager.DNS)) menu.add(Menu.NONE, R.id.nav_dns, Menu.NONE, getString(R.string.dns)).setIcon(R.drawable.ic_dns);
-            if (LayoutManager.get(LayoutManager.FIREWALL)) menu.add(Menu.NONE, R.id.nav_firewall, Menu.NONE, getString(R.string.firewall)).setIcon(R.drawable.ic_firewall);
 
+            menu.add(Menu.NONE, R.id.nav_apps, Menu.NONE, getString(R.string.apps)).setIcon(R.drawable.ic_apps);
             menu.add(Menu.NONE, R.id.nav_community, Menu.NONE, getString(R.string.community)).setIcon(R.drawable.ic_community);
             menu.add(Menu.NONE, R.id.nav_settings, Menu.NONE, getString(R.string.settings)).setIcon(R.drawable.ic_settings);
         } catch (Exception e) {

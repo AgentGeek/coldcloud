@@ -16,6 +16,7 @@ import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.fragment.FragmentAccountSelector;
 import network.revolutions.app.coldcloud.fragment.FragmentAddDNS;
+import network.revolutions.app.coldcloud.fragment.FragmentApps;
 import network.revolutions.app.coldcloud.fragment.FragmentCC;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflareBlog;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflarePost;
@@ -40,6 +41,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     private static final String TAG = "ViewManager";
     public static final String VIEW_DASHBOARD = "dashboard";
     public static final String VIEW_SETTINGS = "settings";
+    public static final String VIEW_APPS = "apps";
     public static final String VIEW_DNS = "dns";
     public static final String VIEW_ADD_DNS_RECORD = "add-dns-record";
     public static final String VIEW_FIREWALL = "firewall";
@@ -61,6 +63,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     private final Object actualData = null;
     public FragmentCC actualFragment = null;
 
+    public FragmentApps fragmentApps = new FragmentApps();
     private FragmentDNS fragmentDNS = new FragmentDNS();
     private FragmentAddDNS fragmentAddDNS = new FragmentAddDNS();
     private FragmentWorld fragmentWorld = new FragmentWorld();
@@ -70,7 +73,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     private FragmentSettings fragmentSettings = new FragmentSettings();
     private FragmentDashboard fragmentDashboard = new FragmentDashboard();
     private FragmentZoneSelector zoneSelector = new FragmentZoneSelector();
-    private FragmentAccountSelector accountSelector = new FragmentAccountSelector();
+    private final FragmentAccountSelector accountSelector = new FragmentAccountSelector();
     private FragmentCloudflareStatus cloudflareStatus = new FragmentCloudflareStatus();
     private FragmentCloudflareBlog cloudflareBlog = new FragmentCloudflareBlog();
     private FragmentCloudflarePost cloudflarePost = new FragmentCloudflarePost();
@@ -135,9 +138,13 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
                 fragmentAddDNS.record = (DNSRecord) data;
                 return fragmentAddDNS;
 
+            case VIEW_APPS:
+                setBottomNavSelection(R.id.nav_apps);
+                return fragmentApps;
+
             case VIEW_FIREWALL:
                 fragmentFirewall.setZone(zoneManager.selected);
-                setBottomNavSelection(R.id.nav_firewall);
+                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
                 return fragmentFirewall;
 
             case VIEW_COMMUNITY:
@@ -229,8 +236,8 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
         } else if (item.getItemId() == R.id.nav_community) {
             setView(VIEW_COMMUNITY, null);
             return true;
-        } else if (item.getItemId() == R.id.nav_firewall) {
-            setView(VIEW_FIREWALL, null);
+        } else if (item.getItemId() == R.id.nav_apps) {
+            setView(VIEW_APPS, null);
             return true;
         } else if (item.getItemId() == R.id.nav_settings) {
             setView(VIEW_SETTINGS, null);

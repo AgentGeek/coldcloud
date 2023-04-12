@@ -1,0 +1,49 @@
+package network.revolutions.app.coldcloud.fragment;
+
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.adapter.AppAdapter;
+import network.revolutions.app.coldcloud.object.App;
+import network.revolutions.app.coldcloud.ui.Alert;
+
+public class FragmentApps extends FragmentCC implements AppAdapter.AppListener {
+
+    private RecyclerView recycler;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View root = inflater.inflate(R.layout.recycler, container, false);
+        recycler = (RecyclerView) root;
+        recycler.setLayoutManager(new GridLayoutManager(requireContext(), 4));
+        return root;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        AppAdapter adapter = new AppAdapter(requireContext(), App.getList());
+        adapter.setListener(this);
+        recycler.setAdapter(adapter);
+    }
+
+    @Override
+    public void onAppSelected(App app) {
+        if (app.requireAccount) {
+            if (!getAccountManager().isAccountSelected()) {
+                alert(new Alert(Alert.INFO, R.string.account_select_require));
+                return;
+            }
+        }
+
+        setView(app.view, null);
+    }
+}

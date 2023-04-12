@@ -304,5 +304,8 @@
     <string name="percentage">Percentage</string>
     <string name="no_account_selected">No Account Selected</string>
     <string name="select_account">Select Account</string>
+    <string name="apps">Apps</string>
+    <string name="whois">WHOIS</string>
+    <string name="account_select_require">A account is required, please select one</string>
 
 </resources>
