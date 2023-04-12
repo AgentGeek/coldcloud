@@ -318,5 +318,9 @@
     <string name="domain_not_register">Domain not found, is it register ?</string>
     <string name="not_valid_domain">Not a valid domain</string>
     <string name="error_get_input_text">Error: input text is null</string>
+    <string name="history">History</string>
+    <string name="metadata">MetaData</string>
+    <string name="no_metadata">No Metadata</string>
+    <string name="no_value_changed">No Value Changed</string>
 
 </resources>

@@ -17,6 +17,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 
 import io.sentry.Sentry;
+import network.revolutions.app.coldcloud.object.AuditLog;
 import network.revolutions.app.coldcloud.object.CFAccount;
 import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.OriginCertificate;
@@ -98,6 +99,11 @@ public class CFApi {
 
     public interface WhoisListener {
         void onResult(Whois whois);
+        void onError(Exception e);
+    }
+
+    public interface AuditLogListener {
+        void onResult(ArrayList<AuditLog> logs);
         void onError(Exception e);
     }
 
@@ -685,6 +691,31 @@ public class CFApi {
             @Override
             public void onResult(JSONObject body) throws JSONException {
                 listener.onResult(Whois.parse(body.getJSONObject("result")));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Logger.error(e);
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onError(e);
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    /*
+        Audit Logs
+     */
+
+    public static void getAuditLogs(Context context, String accountId, AuditLogListener listener) {
+        final String url = String.format("%s/accounts/%s/audit_logs", API_URL, accountId);
+
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(AuditLog.parse(body.getJSONArray("result")));
             }
 
             @Override

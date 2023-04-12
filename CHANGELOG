@@ -8,6 +8,9 @@ All notable changes to this project will be documented in this file.
 ## [0.1.9] - 2022
 - Add World Map Visualization
 - Add Account Manager
+- Add Apps View
+- Add Whois
+- Add History (Audit Log)
 
 ## [0.1.8] - 2023-04-09
 - Change layout depending on token permissions

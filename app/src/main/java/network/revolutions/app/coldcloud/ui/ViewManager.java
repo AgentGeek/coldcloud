@@ -25,6 +25,7 @@ import network.revolutions.app.coldcloud.fragment.FragmentCommunity;
 import network.revolutions.app.coldcloud.fragment.FragmentDNS;
 import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
 import network.revolutions.app.coldcloud.fragment.FragmentFirewall;
+import network.revolutions.app.coldcloud.fragment.FragmentHistory;
 import network.revolutions.app.coldcloud.fragment.FragmentNotifications;
 import network.revolutions.app.coldcloud.fragment.FragmentSettings;
 import network.revolutions.app.coldcloud.fragment.FragmentTopic;
@@ -43,8 +44,9 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     public static final String VIEW_DASHBOARD = "dashboard";
     public static final String VIEW_SETTINGS = "settings";
     public static final String VIEW_APPS = "apps";
-    public static final String VIEW_DNS = "dns";
     public static final String VIEW_WHOIS = "whois";
+    public static final String VIEW_HISTORY = "history";
+    public static final String VIEW_DNS = "dns";
     public static final String VIEW_ADD_DNS_RECORD = "add-dns-record";
     public static final String VIEW_FIREWALL = "firewall";
     public static final String VIEW_COMMUNITY = "community";
@@ -65,8 +67,9 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     private final Object actualData = null;
     public FragmentCC actualFragment = null;
 
-    private FragmentApps fragmentApps = new FragmentApps();
-    private FragmentWhois fragmentWhois = new FragmentWhois();
+    private final FragmentApps fragmentApps = new FragmentApps();
+    private final FragmentWhois fragmentWhois = new FragmentWhois();
+    private final FragmentHistory fragmentHistory = new FragmentHistory();
     private FragmentDNS fragmentDNS = new FragmentDNS();
     private FragmentAddDNS fragmentAddDNS = new FragmentAddDNS();
     private FragmentWorld fragmentWorld = new FragmentWorld();
@@ -149,6 +152,11 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
                 activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
                 activity.setTitle(R.string.whois);
                 return fragmentWhois;
+
+            case VIEW_HISTORY:
+                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
+                activity.setTitle(R.string.history);
+                return fragmentHistory;
 
             case VIEW_FIREWALL:
                 fragmentFirewall.setZone(zoneManager.selected);
