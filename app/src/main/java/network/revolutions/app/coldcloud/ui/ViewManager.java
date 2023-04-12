@@ -26,6 +26,7 @@ import network.revolutions.app.coldcloud.fragment.FragmentDNS;
 import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
 import network.revolutions.app.coldcloud.fragment.FragmentFirewall;
 import network.revolutions.app.coldcloud.fragment.FragmentHistory;
+import network.revolutions.app.coldcloud.fragment.FragmentIPS;
 import network.revolutions.app.coldcloud.fragment.FragmentNotifications;
 import network.revolutions.app.coldcloud.fragment.FragmentSettings;
 import network.revolutions.app.coldcloud.fragment.FragmentTopic;
@@ -46,6 +47,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     public static final String VIEW_APPS = "apps";
     public static final String VIEW_WHOIS = "whois";
     public static final String VIEW_HISTORY = "history";
+    public static final String VIEW_IPS = "ips";
     public static final String VIEW_DNS = "dns";
     public static final String VIEW_ADD_DNS_RECORD = "add-dns-record";
     public static final String VIEW_FIREWALL = "firewall";
@@ -70,6 +72,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     private final FragmentApps fragmentApps = new FragmentApps();
     private final FragmentWhois fragmentWhois = new FragmentWhois();
     private final FragmentHistory fragmentHistory = new FragmentHistory();
+    private final FragmentIPS fragmentIPS = new FragmentIPS();
     private FragmentDNS fragmentDNS = new FragmentDNS();
     private FragmentAddDNS fragmentAddDNS = new FragmentAddDNS();
     private FragmentWorld fragmentWorld = new FragmentWorld();
@@ -149,19 +152,20 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
                 return fragmentApps;
 
             case VIEW_WHOIS:
-                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
                 activity.setTitle(R.string.whois);
                 return fragmentWhois;
 
             case VIEW_HISTORY:
-                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
                 activity.setTitle(R.string.history);
                 return fragmentHistory;
 
             case VIEW_FIREWALL:
                 fragmentFirewall.setZone(zoneManager.selected);
-                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
                 return fragmentFirewall;
+
+            case VIEW_IPS:
+                activity.setTitle(R.string.cloudflare_ips);
+                return fragmentIPS;
 
             case VIEW_COMMUNITY:
                 setBottomNavSelection(R.id.nav_community);

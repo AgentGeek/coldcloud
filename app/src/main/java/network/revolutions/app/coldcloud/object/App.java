@@ -10,6 +10,7 @@ public class App {
     public static final int WHOIS = 0;
     public static final int FIREWALL = 1;
     public static final int HISTORY = 2;
+    public static final int IPS = 3;
 
     public int id;
     public int icon;
@@ -22,6 +23,7 @@ public class App {
            add(App.from(WHOIS));
            add(App.from(FIREWALL));
            add(App.from(HISTORY));
+           add(App.from(IPS));
         }};
     }
 
@@ -49,6 +51,7 @@ public class App {
             case WHOIS: return R.drawable.ic_whois;
             case FIREWALL: return R.drawable.ic_firewall;
             case HISTORY: return R.drawable.ic_history;
+            case IPS: return R.drawable.ic_ips;
             default: return R.drawable.ic_question;
         }
     }
@@ -58,6 +61,7 @@ public class App {
             case WHOIS: return R.string.whois;
             case FIREWALL: return R.string.firewall;
             case HISTORY: return R.string.history;
+            case IPS: return R.string.ip;
             default: return R.string.question;
         }
     }
@@ -67,6 +71,7 @@ public class App {
             case WHOIS: return ViewManager.VIEW_WHOIS;
             case FIREWALL: return ViewManager.VIEW_FIREWALL;
             case HISTORY: return ViewManager.VIEW_HISTORY;
+            case IPS: return ViewManager.VIEW_IPS;
             default: return ViewManager.VIEW_APPS;
         }
     }

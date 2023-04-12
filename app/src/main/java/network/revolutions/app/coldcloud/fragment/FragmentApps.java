@@ -48,6 +48,7 @@ public class FragmentApps extends FragmentCC implements AppAdapter.AppListener {
         }
 
         setView(app.view, null);
+        ((MainActivity) requireActivity()).setToolbarIcon(R.drawable.ic_arrow_left, null);
         ((MainActivity) requireActivity()).viewManager.actualFragment.enableBackView = true;
         ((MainActivity) requireActivity()).viewManager.actualFragment.lastView = ViewManager.VIEW_APPS;
     }

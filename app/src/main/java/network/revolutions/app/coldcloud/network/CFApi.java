@@ -76,7 +76,7 @@ public class CFApi {
         void onError(Exception e);
     }
     public interface JSONListener {
-        void onResult(JSONObject body);
+        void onResult(JSONObject body) throws JSONException;
         void onError(Exception e);
     }
     public interface HTMLListener {
@@ -716,6 +716,31 @@ public class CFApi {
             @Override
             public void onResult(JSONObject body) throws JSONException {
                 listener.onResult(AuditLog.parse(body.getJSONArray("result")));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Logger.error(e);
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onError(e);
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    /*
+        Cloudflare IP
+     */
+
+    public static void getCloudflareIPs(Context context, JSONListener listener) {
+        final String url = String.format("%s/ips", API_URL);
+
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(body);
             }
 
             @Override
