@@ -4,14 +4,22 @@ import android.annotation.SuppressLint;
 
 import org.json.JSONArray;
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.GregorianCalendar;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.TimeZone;
 
+import io.sentry.Sentry;
 import network.revolutions.app.coldcloud.network.CFCommunity;
 
 public class Parser {
@@ -112,9 +120,16 @@ public class Parser {
 
     @SuppressLint("SimpleDateFormat")
     public static Calendar parseDate(String date) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            Instant instant = Instant.parse(date);
+            ZonedDateTime zdt = ZonedDateTime.ofInstant(instant, ZoneId.systemDefault());
+            return GregorianCalendar.from(zdt);
+        }
+
+
         SimpleDateFormat format = new SimpleDateFormat( "yyyy-MM-dd'T'HH:mm:ssz" );
 
-        //this is zero time so we need to add that TZ indicator for
+        // this is zero time so we need to add that TZ indicator for
         if ( date.endsWith( "Z" ) ) {
             date = date.substring( 0, date.length() - 1) + "GMT-00:00";
         } else {
@@ -133,6 +148,7 @@ public class Parser {
             return calendar;
         } catch (ParseException e) {
             Logger.error(e);
+            Sentry.captureException(e);
             return Calendar.getInstance();
         }
     }
@@ -153,5 +169,17 @@ public class Parser {
             }
         }
         return done;
+    }
+
+    public static HashMap<String, String> jsonToHashMap(JSONObject json) throws JSONException {
+        HashMap<String, String> map = new HashMap<>();
+
+        Iterator<String> keys = json.keys();
+        while (keys.hasNext()) {
+            String key = keys.next();
+            String value = json.get(key).toString();
+            map.put(key, value);
+        }
+        return map;
     }
 }
