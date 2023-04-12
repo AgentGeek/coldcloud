@@ -10,10 +10,12 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.adapter.AppAdapter;
 import network.revolutions.app.coldcloud.object.App;
 import network.revolutions.app.coldcloud.ui.Alert;
+import network.revolutions.app.coldcloud.ui.ViewManager;
 
 public class FragmentApps extends FragmentCC implements AppAdapter.AppListener {
 
@@ -33,6 +35,7 @@ public class FragmentApps extends FragmentCC implements AppAdapter.AppListener {
         AppAdapter adapter = new AppAdapter(requireContext(), App.getList());
         adapter.setListener(this);
         recycler.setAdapter(adapter);
+        setLoading(false);
     }
 
     @Override
@@ -45,5 +48,7 @@ public class FragmentApps extends FragmentCC implements AppAdapter.AppListener {
         }
 
         setView(app.view, null);
+        ((MainActivity) requireActivity()).viewManager.actualFragment.enableBackView = true;
+        ((MainActivity) requireActivity()).viewManager.actualFragment.lastView = ViewManager.VIEW_APPS;
     }
 }
