@@ -25,6 +25,12 @@ public class Param {
 
     public Context context;
     public Zone zone = null;
+    public CFAccount account = null;
+
+    public void onDraw(LayoutInflater inflater, LinearLayout parent, Zone zone, CFAccount account) {
+        this.account = account;
+        onDraw(inflater, parent, zone);
+    }
 
     public void onDraw(LayoutInflater inflater, LinearLayout parent, Zone zone) {
         this.zone = zone;

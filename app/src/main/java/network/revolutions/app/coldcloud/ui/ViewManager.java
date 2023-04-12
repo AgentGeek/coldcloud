@@ -14,6 +14,7 @@ import com.google.android.material.navigation.NavigationBarView;
 
 import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.R;
+import network.revolutions.app.coldcloud.fragment.FragmentAccountSelector;
 import network.revolutions.app.coldcloud.fragment.FragmentAddDNS;
 import network.revolutions.app.coldcloud.fragment.FragmentCC;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflareBlog;
@@ -45,6 +46,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     public static final String VIEW_COMMUNITY = "community";
     public static final String VIEW_COMMUNITY_TOPIC = "community-topic";
     public static final String VIEW_ZONE_SELECTOR = "zone-selector";
+    public static final String VIEW_ACCOUNT_SELECTOR = "account-selector";
     public static final String VIEW_CLOUDFLARE_STATUS = "cloudflare-status";
     public static final String VIEW_CLOUDFLARE_BLOG = "cloudflare-blog";
     public static final String VIEW_CLOUDFLARE_POST = "cloudflare-post";
@@ -68,6 +70,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     private FragmentSettings fragmentSettings = new FragmentSettings();
     private FragmentDashboard fragmentDashboard = new FragmentDashboard();
     private FragmentZoneSelector zoneSelector = new FragmentZoneSelector();
+    private FragmentAccountSelector accountSelector = new FragmentAccountSelector();
     private FragmentCloudflareStatus cloudflareStatus = new FragmentCloudflareStatus();
     private FragmentCloudflareBlog cloudflareBlog = new FragmentCloudflareBlog();
     private FragmentCloudflarePost cloudflarePost = new FragmentCloudflarePost();
@@ -166,6 +169,12 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
                 activity.setToolbarIcon(-1, null);
                 activity.setTitle(R.string.select_zone);
                 return zoneSelector;
+
+            case VIEW_ACCOUNT_SELECTOR:
+                activity.bottomNav.setVisibility(View.GONE);
+                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
+                activity.setTitle(R.string.select_account);
+                return accountSelector;
 
             case VIEW_CLOUDFLARE_STATUS:
                 activity.bottomNav.setVisibility(View.GONE);

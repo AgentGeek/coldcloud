@@ -9,14 +9,17 @@ import androidx.fragment.app.Fragment;
 
 import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.R;
-import network.revolutions.app.coldcloud.object.AppParameter;
+import network.revolutions.app.coldcloud.object.CFAccount;
 import network.revolutions.app.coldcloud.object.Zone;
+import network.revolutions.app.coldcloud.ui.AccountManager;
 import network.revolutions.app.coldcloud.ui.Alert;
+import network.revolutions.app.coldcloud.ui.ZoneManager;
 
 public class FragmentCC extends Fragment {
 
     public ViewGroup root = null;
     public Zone zone = null;
+    public CFAccount account = null;
 
     public boolean enableBackView = false;
     public String lastView = "";
@@ -31,9 +34,13 @@ public class FragmentCC extends Fragment {
     }
 
     public void changeZone(Zone zone) {
-        ((MainActivity) requireActivity()).zoneManager.setZone(zone);
+        getZoneManager().setZone(zone);
         this.zone = zone;
-        AppParameter.setLastZone(requireContext(), zone);
+    }
+
+    public void changeAccount(CFAccount account) {
+        getAccountManager().setAccount(account);
+        this.account = account;
     }
 
     public void setView(String view, Object data) {
@@ -60,6 +67,10 @@ public class FragmentCC extends Fragment {
     public MainActivity getMain() {
         return ((MainActivity) requireActivity());
     }
+
+    public AccountManager getAccountManager() { return ((MainActivity) requireActivity()).accountManager; }
+
+    public ZoneManager getZoneManager() { return ((MainActivity) requireActivity()).zoneManager; }
 
     public void alert(Alert alert) {
         getMain().showAlert(alert);

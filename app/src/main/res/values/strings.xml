@@ -123,6 +123,8 @@
     <string name="sync_chart_description">If enable chart will show the same highlight</string>
     <string name="remember_zone">Remember Zone</string>
     <string name="remember_zone_description">If enable the application will start on the last selected zone</string>
+    <string name="remember_account">Remember Account</string>
+    <string name="remember_account_description">If enable the application will start with the last account selected</string>
     <string name="daily_stats">Daily Statistics</string>
     <string name="daily_stats_description">Receive daily stats for this zone, handle visitor, bandwidth, and cached bandwidth</string>
     <string name="coldcloud_dash">ColdCloud -</string>
@@ -145,7 +147,8 @@
     <string name="_24_hours">24 Hours</string>
     <string name="_7_days">7 Days</string>
     <string name="_30_days">30 Days</string>
-    <string name="enable_load_last_zone">Enable to load remembered Zone</string>
+    <string name="unable_load_last_zone">Unable to load remembered Zone</string>
+    <string name="unable_load_last_account">Unable to load remembered Account</string>
     <string name="failed_load_previous_status">Failed to load previous zone security setting</string>
     <string name="zone">Zone</string>
     <string name="invalid_value">Invalid Value</string>
@@ -299,5 +302,7 @@
     <string name="error_stat_null">Error: Stat is null</string>
     <string name="null_or_zero">\? or 0</string>
     <string name="percentage">Percentage</string>
+    <string name="no_account_selected">No Account Selected</string>
+    <string name="select_account">Select Account</string>
 
 </resources>

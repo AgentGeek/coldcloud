@@ -30,8 +30,8 @@ import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.NotificationManager;
 import network.revolutions.app.coldcloud.object.User;
-import network.revolutions.app.coldcloud.object.Zone;
 import network.revolutions.app.coldcloud.params.AppParamTheme;
+import network.revolutions.app.coldcloud.ui.AccountManager;
 import network.revolutions.app.coldcloud.ui.Alert;
 import network.revolutions.app.coldcloud.ui.LayoutManager;
 import network.revolutions.app.coldcloud.ui.ViewManager;
@@ -49,6 +49,7 @@ public class MainActivity extends AppCompatActivity {
 
     public ZoneManager zoneManager;
     public ViewManager viewManager;
+    public AccountManager accountManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -81,17 +82,8 @@ public class MainActivity extends AppCompatActivity {
         setLoading(false);
 
         zoneManager = new ZoneManager(this);
+        accountManager = new AccountManager(this);
         viewManager = new ViewManager(this, zoneManager);
-
-        // load last zone if enable
-        if (AppParameter.getBoolean(this, AppParameter.REMEMBER_ZONE, false)) {
-            Zone last = AppParameter.getLastZone(this);
-            if (last == null) {
-                Logger.info("Enable to load remembered Zone, load null");
-                showAlert(new Alert(Alert.ERROR, R.string.enable_load_last_zone));
-            }
-            zoneManager.selected = last;
-        }
 
         runView();
     }

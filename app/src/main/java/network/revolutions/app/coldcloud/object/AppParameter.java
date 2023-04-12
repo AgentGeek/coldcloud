@@ -16,8 +16,10 @@ public class AppParameter {
     public static final String THEME = "theme";
     public static final String SYNC_CHART = "sync_chart";
     public static final String REMEMBER_ZONE = "remember";
+    public static final String REMEMBER_ACCOUNT = "remember_account";
     public static final String LAST_ZONE = "last_zone";
     public static final String LAST_POST = "last_post";
+    public static final String LAST_ACCOUNT = "last_account";
     public static final String IMAGE_COMPRESSION = "image_compression";
     public static final String BLOG_NOTIFICATION = "blog_notification";
 
@@ -83,12 +85,9 @@ public class AppParameter {
         return sharedP.getString(String.format("last-zone-security-%s", zone.zoneId), "null");
     }
 
-    public static void setLastZone(Context context, Zone zone) {
-        Logger.info(TAG, String.format("Update Last zone: %s", zone.zoneId));
-        SharedPreferences.Editor editor = context.getSharedPreferences(KEY, Context.MODE_PRIVATE).edit();
-        editor.putString(LAST_ZONE, zone.raw);
-        editor.apply();
-    }
+    /*
+        Zone
+     */
 
     @Nullable
     public static Zone getLastZone(Context context) {
@@ -98,7 +97,38 @@ public class AppParameter {
             return Zone.parse(new JSONObject(zone));
         } catch (JSONException e) {
             Logger.error(e);
-            return new Zone();
+            return null;
         }
     }
+
+    public static void setLastZone(Context context, Zone zone) {
+        Logger.info(TAG, String.format("Update Last zone: %s", zone.zoneId));
+        SharedPreferences.Editor editor = context.getSharedPreferences(KEY, Context.MODE_PRIVATE).edit();
+        editor.putString(LAST_ZONE, zone.raw);
+        editor.apply();
+    }
+
+    /*
+        Account
+     */
+
+    @Nullable
+    public static CFAccount getLastAccount(Context context) {
+        try {
+            String account = context.getSharedPreferences(KEY, Context.MODE_PRIVATE).getString(LAST_ACCOUNT, "");
+            if (account.isEmpty()) return null;
+            return CFAccount.parse(new JSONObject(account));
+        } catch (JSONException e) {
+            Logger.error(e);
+            return null;
+        }
+    }
+
+    public static void setLastAccount(Context context, CFAccount account) {
+        Logger.info(TAG, String.format("Update Last account: %s", account.name));
+        SharedPreferences.Editor editor = context.getSharedPreferences(KEY, Context.MODE_PRIVATE).edit();
+        editor.putString(LAST_ACCOUNT, account.raw);
+        editor.apply();
+    }
+
 }

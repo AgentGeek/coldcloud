@@ -15,7 +15,6 @@ import androidx.annotation.Nullable;
 
 
 import java.util.ArrayList;
-import java.util.Locale;
 
 import network.revolutions.app.coldcloud.MainActivity;
 import network.revolutions.app.coldcloud.R;
@@ -35,14 +34,12 @@ public class FragmentSettings extends FragmentCC  {
     public int actualView = VIEW_MENU;
     private int actualCategory = -1;
     private ArrayList<Integer> categories;
-    private boolean avatarMale = true;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.fragment_settings, container, false);
         this.container = root.findViewById(R.id.settings_container);
-        this.avatarMale = User.getAvatar(requireActivity());
 
         categories = Parameter.getCategories();
         buildView();
@@ -66,7 +63,7 @@ public class FragmentSettings extends FragmentCC  {
         ((MainActivity) requireActivity()).zoneManager.updateLabel();
 
         container.removeAllViews();
-        buildHeader();
+        getAccountManager().buildHeader(container, getLayoutInflater());
         for (int cat : categories) {
             View view = getLayoutInflater().inflate(R.layout.row_setting_category, container, false);
             ((TextView) view.findViewById(R.id.category_name)).setText(Parameter.getName(cat));
@@ -87,22 +84,6 @@ public class FragmentSettings extends FragmentCC  {
         }
         buildTokenRefresh();
         buildSwapZone();
-    }
-
-    private void buildHeader() {
-        View view = getLayoutInflater().inflate(R.layout.row_user, container, false);
-
-        ((TextView) view.findViewById(R.id.user_email)).setText(User.getEmail(getContext()).toLowerCase(Locale.ROOT));
-        ((TextView) view.findViewById(R.id.user_plan)).setText(zone.plan);
-        ((ImageView) view.findViewById(R.id.user_avatar)).setImageResource(avatarMale ? R.drawable.ic_avatar : R.drawable.ic_avatar_female);
-        view.findViewById(R.id.user_avatar).setOnClickListener(v -> {
-            avatarMale = !avatarMale;
-            ((ImageView) v).setImageResource(avatarMale ? R.drawable.ic_avatar : R.drawable.ic_avatar_female);
-            User.setAvatar(requireActivity(), avatarMale);
-        });
-
-
-        container.addView(view);
     }
 
     private void buildSwapZone() {
@@ -142,7 +123,7 @@ public class FragmentSettings extends FragmentCC  {
         ArrayList<Param> params = Parameter.getParams(actualCategory, getMain());
 
         for (Param p : params) {
-            p.onDraw(getLayoutInflater(), container, zone);
+            p.onDraw(getLayoutInflater(), container, zone, getAccountManager().selected);
             p.refresh();
         }
     }

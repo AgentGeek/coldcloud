@@ -17,6 +17,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 
 import io.sentry.Sentry;
+import network.revolutions.app.coldcloud.object.CFAccount;
 import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.OriginCertificate;
 import network.revolutions.app.coldcloud.object.User;
@@ -26,6 +27,7 @@ import network.revolutions.app.coldcloud.object.FirewallRule;
 import network.revolutions.app.coldcloud.object.Mode;
 import network.revolutions.app.coldcloud.object.Notification;
 import network.revolutions.app.coldcloud.object.Zone;
+import network.revolutions.app.coldcloud.ui.AccountManager;
 
 public class CFApi {
 
@@ -88,6 +90,12 @@ public class CFApi {
         void onResult(String result);
         void onError(Exception e);
     }
+
+    public interface AccountListener {
+        void onResult(ArrayList<CFAccount> accounts);
+        void onError(Exception e);
+    }
+
     /*
         Core
      */
@@ -176,6 +184,27 @@ public class CFApi {
             @Override
             public void onResult(JSONObject body) throws JSONException {
                 listener.onResult(User.parseAccountId(body, context));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Logger.error(e);
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onError(e);
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    public static void getAccounts(Context context, CFApi.AccountListener listener) {
+        final String url = API_URL + "/accounts";
+
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(CFAccount.parse(body.getJSONArray("result")));
             }
 
             @Override
