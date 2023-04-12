@@ -70,6 +70,8 @@ public class FragmentCC extends Fragment {
 
     public AccountManager getAccountManager() { return ((MainActivity) requireActivity()).accountManager; }
 
+    public String getAccountId() { return getAccountManager().selected == null ? "" : getAccountManager().selected.id; }
+
     public ZoneManager getZoneManager() { return ((MainActivity) requireActivity()).zoneManager; }
 
     public void alert(Alert alert) {

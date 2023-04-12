@@ -28,6 +28,7 @@ import network.revolutions.app.coldcloud.fragment.FragmentFirewall;
 import network.revolutions.app.coldcloud.fragment.FragmentNotifications;
 import network.revolutions.app.coldcloud.fragment.FragmentSettings;
 import network.revolutions.app.coldcloud.fragment.FragmentTopic;
+import network.revolutions.app.coldcloud.fragment.FragmentWhois;
 import network.revolutions.app.coldcloud.fragment.FragmentWorld;
 import network.revolutions.app.coldcloud.fragment.FragmentZoneSelector;
 import network.revolutions.app.coldcloud.object.CFPost;
@@ -43,6 +44,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     public static final String VIEW_SETTINGS = "settings";
     public static final String VIEW_APPS = "apps";
     public static final String VIEW_DNS = "dns";
+    public static final String VIEW_WHOIS = "whois";
     public static final String VIEW_ADD_DNS_RECORD = "add-dns-record";
     public static final String VIEW_FIREWALL = "firewall";
     public static final String VIEW_COMMUNITY = "community";
@@ -63,7 +65,8 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     private final Object actualData = null;
     public FragmentCC actualFragment = null;
 
-    public FragmentApps fragmentApps = new FragmentApps();
+    private FragmentApps fragmentApps = new FragmentApps();
+    private FragmentWhois fragmentWhois = new FragmentWhois();
     private FragmentDNS fragmentDNS = new FragmentDNS();
     private FragmentAddDNS fragmentAddDNS = new FragmentAddDNS();
     private FragmentWorld fragmentWorld = new FragmentWorld();
@@ -141,6 +144,11 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
             case VIEW_APPS:
                 setBottomNavSelection(R.id.nav_apps);
                 return fragmentApps;
+
+            case VIEW_WHOIS:
+                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
+                activity.setTitle(R.string.whois);
+                return fragmentWhois;
 
             case VIEW_FIREWALL:
                 fragmentFirewall.setZone(zoneManager.selected);

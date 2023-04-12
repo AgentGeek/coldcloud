@@ -26,8 +26,8 @@ import network.revolutions.app.coldcloud.object.DNSRecord;
 import network.revolutions.app.coldcloud.object.FirewallRule;
 import network.revolutions.app.coldcloud.object.Mode;
 import network.revolutions.app.coldcloud.object.Notification;
+import network.revolutions.app.coldcloud.object.Whois;
 import network.revolutions.app.coldcloud.object.Zone;
-import network.revolutions.app.coldcloud.ui.AccountManager;
 
 public class CFApi {
 
@@ -93,6 +93,11 @@ public class CFApi {
 
     public interface AccountListener {
         void onResult(ArrayList<CFAccount> accounts);
+        void onError(Exception e);
+    }
+
+    public interface WhoisListener {
+        void onResult(Whois whois);
         void onError(Exception e);
     }
 
@@ -655,6 +660,31 @@ public class CFApi {
             @Override
             public void onResult(JSONObject body) throws JSONException {
                 listener.onResult(OriginCertificate.parse(body.getJSONArray("result")));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Logger.error(e);
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onError(e);
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    /*
+        WHOIS
+     */
+
+    public static void whois(Context context, String accountId, String domain, WhoisListener listener) {
+        final String url = String.format("%s/accounts/%s/intel/whois?domain=%s", API_URL, accountId, domain);
+
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(Whois.parse(body.getJSONObject("result")));
             }
 
             @Override

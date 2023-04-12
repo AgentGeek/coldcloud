@@ -307,5 +307,16 @@
     <string name="apps">Apps</string>
     <string name="whois">WHOIS</string>
     <string name="account_select_require">A account is required, please select one</string>
+    <string name="domain">Domain</string>
+    <string name="domain_example">example.com</string>
+    <string name="creation_date">Creation Date</string>
+    <string name="organisation">Organisation</string>
+    <string name="registrant">Registrant</string>
+    <string name="registrar">Registrar</string>
+    <string name="nameservers">NameServers</string>
+    <string name="update_date">Update Date</string>
+    <string name="domain_not_register">Domain not found, is it register ?</string>
+    <string name="not_valid_domain">Not a valid domain</string>
+    <string name="error_get_input_text">Error: input text is null</string>
 
 </resources>

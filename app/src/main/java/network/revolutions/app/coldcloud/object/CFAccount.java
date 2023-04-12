@@ -8,7 +8,7 @@ import java.util.ArrayList;
 
 public class CFAccount {
 
-    private String id;
+    public String id;
     public String name;
     public String type;
     public String creation;

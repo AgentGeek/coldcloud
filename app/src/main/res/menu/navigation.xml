@@ -9,9 +9,9 @@
         android:title="@string/dns"
         android:icon="@drawable/ic_dns"/>
 
-    <item android:id="@+id/nav_firewall"
-        android:title="@string/firewall"
-        android:icon="@drawable/ic_firewall"/>
+    <item android:id="@+id/nav_apps"
+        android:title="@string/apps"
+        android:icon="@drawable/ic_apps"/>
 
     <item android:id="@+id/nav_community"
         android:title="@string/community"

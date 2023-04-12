@@ -58,7 +58,7 @@ public class App {
 
     private static String getView(int id) {
         switch (id) {
-            //case WHOIS: return ViewManager.VIEW_WHOIS;
+            case WHOIS: return ViewManager.VIEW_WHOIS;
             case FIREWALL: return ViewManager.VIEW_FIREWALL;
             default: return ViewManager.VIEW_APPS;
         }
