@@ -68,7 +68,9 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
 
                     actualStatus = body.getString("value");
                     // save last security status
-                    if (!actualStatus.equals("under_attack")) AppParameter.saveLastZoneSecurity(parent.requireActivity(), parent.zone, actualStatus);
+                    if (parent.isAdded()) {
+                        if (!actualStatus.equals("under_attack")) AppParameter.saveLastZoneSecurity(parent.requireContext(), parent.zone, actualStatus);
+                    }
 
                     boolean enable = body.getString("value").equals("under_attack");
                     attackMode.setChecked(enable);
