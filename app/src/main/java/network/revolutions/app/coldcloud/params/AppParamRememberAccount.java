@@ -5,6 +5,7 @@ import android.view.View;
 import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
@@ -44,7 +45,15 @@ public class AppParamRememberAccount extends Param implements CompoundButton.OnC
         setLoading(true);
 
         AppParameter.setBoolean(context, AppParameter.REMEMBER_ACCOUNT, isChecked);
-        if (isChecked) AppParameter.setLastAccount(context, account);
+        if (isChecked) {
+            if (account == null) {
+                Toast.makeText(context, R.string.no_account_selected, Toast.LENGTH_SHORT).show();
+                paramSwitch.setEnabled(false);
+                paramSwitch.setChecked(false);
+                return;
+            }
+            AppParameter.setLastAccount(context, account);
+        }
         paramSwitch.setOnCheckedChangeListener(this);
         setLoading(false);
     }
