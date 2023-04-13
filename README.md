@@ -1,26 +1,23 @@
+[![pipeline status](https://gitlab.com/stevyneutron/coldcloud-android/badges/main/pipeline.svg)](https://gitlab.com/stevyneutron/coldcloud-android/-/commits/main)
+[![Latest Release](https://gitlab.com/stevyneutron/coldcloud-android/-/badges/release.svg)](https://gitlab.com/stevyneutron/coldcloud-android/-/releases)
+
 # ColdCloud
 ColdCloud is a powerful and simple to use application, allowing you to manage your Cloudflare domains
 
 ## Token Permissions
 
-Here the different token permissions that you can add to enable/disable some feature of the application
-> `Zone.Analytics`  
-> Allow graphql, display chart
-> 
-> `Zone.DNS`  
-> Read|Edit DNS Record  
-> 
-> `Zone.Zone Settings`  
-> Read|Edit "Under Attack", "Development Mode", Zone configuration, SSL/TLS configuration
->
-> `Zone.SSL and Certificates`  
-> Read Certificates  
-> 
-> `User.Memberships - ?`  
-> Notification not available yet with token  
-> 
-> `Zone.Zone - Zone.Firewall Services`  
-> Read Firewall Event & Rules  
+Here the different token permissions that you can add to enable/disable some feature of the application:
+`Zone.Analytics` Allow graphql, display chart
+
+`Zone.DNS` Read|Edit DNS Record
+
+`Zone.Zone Settings` Read|Edit "Under Attack", "Development Mode", Zone configuration, SSL/TLS configuration
+
+`Zone.SSL and Certificates` Read Certificates  
+
+`User.Memberships - ?` Notification not available yet with token  
+
+`Zone.Zone - Zone.Firewall Services` Read Firewall Event & Rules  
 
 ## RoadMap
 
