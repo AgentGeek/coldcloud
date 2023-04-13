@@ -18,6 +18,7 @@ import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.TimeZone;
+import java.util.regex.Pattern;
 
 import io.sentry.Sentry;
 import network.revolutions.app.coldcloud.network.CFCommunity;
@@ -28,6 +29,11 @@ public class Parser {
     public static final int KB = 1;
     public static final int MB = 2;
     public static final int GB = 3;
+
+    public static final String REGEXP_EMAIL = "^[a-zA-Z0-9_!#$%&amp;'*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+$";
+    public static final Pattern MATCHER_EMAIL = Pattern.compile(REGEXP_EMAIL);
+    public static final String REGEXP_TOKEN = "^[a-zA-Z0-9]$";
+    public static final Pattern MATCHER_TOKEN = Pattern.compile(REGEXP_TOKEN);
 
 
     public static ArrayList<String> parseStringList(JSONArray list) throws JSONException {
@@ -181,5 +187,13 @@ public class Parser {
             map.put(key, value);
         }
         return map;
+    }
+
+    public static boolean isEmail(String value) {
+        return MATCHER_EMAIL.matcher(value).matches();
+    }
+
+    public static boolean isValidToken(String value) {
+        return MATCHER_TOKEN.matcher(value).matches();
     }
 }

@@ -25,6 +25,7 @@ import network.revolutions.app.coldcloud.activity.LoginActivity;
 import network.revolutions.app.coldcloud.dialog.DialogHelper;
 import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.Logger;
+import network.revolutions.app.coldcloud.object.Parser;
 
 public class FragmentLogin extends Fragment {
 
@@ -59,7 +60,7 @@ public class FragmentLogin extends Fragment {
         root.findViewById(R.id.login_btn).setOnClickListener(v -> testAndLogin());
         root.findViewById(R.id.help_btn).setOnClickListener(view -> {
             DialogHelper helper = new DialogHelper();
-            helper.show(getActivity().getSupportFragmentManager(), DialogHelper.TAG);
+            helper.show(requireActivity().getSupportFragmentManager(), DialogHelper.TAG);
         });
 
         return root;
@@ -145,6 +146,10 @@ public class FragmentLogin extends Fragment {
             keyLayout.setError(getString(R.string.cant_be_empty));
             keyLayout.setErrorEnabled(true);
             exit = false;
+        } else if (!Parser.isValidToken(keyInput.getText().toString())) {
+            keyLayout.setError(getString(R.string.not_valid_token));
+            keyLayout.setErrorEnabled(true);
+            exit = false;
         } else {
             keyLayout.setErrorEnabled(false);
         }
@@ -155,6 +160,10 @@ public class FragmentLogin extends Fragment {
         if (emailInput.getText().toString().isEmpty()) {
             emailLayout.setErrorEnabled(true);
             emailLayout.setError(getString(R.string.cant_be_empty));
+            exit = false;
+        } else if (!Parser.isEmail(emailInput.getText().toString())) {
+            emailLayout.setErrorEnabled(true);
+            emailLayout.setError(getString(R.string.not_valid_email));
             exit = false;
         } else {
             emailLayout.setErrorEnabled(false);
