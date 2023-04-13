@@ -32,7 +32,7 @@ public class Parser {
 
     public static final String REGEXP_EMAIL = "^[a-zA-Z0-9_!#$%&amp;'*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+$";
     public static final Pattern MATCHER_EMAIL = Pattern.compile(REGEXP_EMAIL);
-    public static final String REGEXP_TOKEN = "^[a-zA-Z0-9]$";
+    public static final String REGEXP_TOKEN = "^[a-zA-Z0-9]+$";
     public static final Pattern MATCHER_TOKEN = Pattern.compile(REGEXP_TOKEN);
 
 

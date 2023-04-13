@@ -86,6 +86,11 @@ public class FragmentTokenTest extends Fragment {
 
     private void runTest() {
         if (exited) return;
+        if (position == 1 && list.get(0).icon == Tester.ERROR) {
+            stop();
+            return;
+        }
+
         if (position >= list.size()) {
             finished = true;
             requireActivity().invalidateMenu();

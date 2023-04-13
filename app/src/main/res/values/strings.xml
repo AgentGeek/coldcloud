@@ -326,5 +326,7 @@
     <string name="these_are_official_cloudflare_ip">These are official cloudflare ip</string>
     <string name="ip_v6">IP v6</string>
     <string name="cloudflare_ips">Cloudflare IPs</string>
+    <string name="not_valid_email">Not a valid email</string>
+    <string name="not_valid_token">Not a valid token</string>
 
 </resources>
