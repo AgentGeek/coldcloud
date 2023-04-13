@@ -1,10 +1,13 @@
 package network.revolutions.app.coldcloud.work;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.work.Worker;
@@ -66,16 +69,22 @@ public class BlogNotificationWorker extends Worker {
             toNotify.add(post);
         }
 
-        Log.d(TAG, "compare: "+toNotify.size());
+        Log.d(TAG, "compare: " + toNotify.size());
         return toNotify;
     }
 
     private void sendNotification(ArrayList<CFPost> posts) {
+        // check permission
+        if (ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            Log.d(TAG, "sendNotification: notification permission not granted, leaving");
+            return;
+        }
+
         NotificationManagerCompat notificationManager = NotificationManagerCompat.from(context);
         int notificationId = 2000;
 
         for (CFPost post : posts) {
-            Log.d(TAG, "sendNotification: "+post.title);
+            Log.d(TAG, "sendNotification: " + post.title);
             NotificationCompat.Builder builder = post.createNotification(context);
             notificationManager.notify(notificationId, builder.build());
             notificationId++;

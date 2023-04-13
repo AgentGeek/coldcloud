@@ -1,10 +1,13 @@
 package network.revolutions.app.coldcloud.work;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.work.Worker;
@@ -139,6 +142,12 @@ public class DailyStatsWorker extends Worker {
 
     @SuppressLint("DefaultLocale")
     private void makeNotifications(ArrayList<DailStat.DailyStatHandler> result) {
+        // check permission
+        if (ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            Log.d(TAG, "sendNotification: notification permission not granted, leaving");
+            return;
+        }
+
         NotificationManagerCompat notificationManager = NotificationManagerCompat.from(context);
         int notificationId = 1000;
 
