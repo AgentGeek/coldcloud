@@ -39,7 +39,7 @@
 
         <!-- Sentry Related -->
         <meta-data android:name="io.sentry.dsn" android:value="https://293b7ded8ddc44018268ee0ce0cbb171@report.revolutions.network/2" />
-        <meta-data android:name="io.sentry.attach-screenshot" android:value="true" />
+        <meta-data android:name="io.sentry.attach-screenshot" android:value="false" />
         <meta-data android:name="io.sentry.attach-view-hierarchy" android:value="true" />
         <!-- Google Maps -->
         <meta-data android:name="com.google.android.geo.API_KEY" android:value="${MAPS_API_KEY}" />
