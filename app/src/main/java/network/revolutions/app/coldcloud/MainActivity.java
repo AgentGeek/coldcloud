@@ -50,6 +50,7 @@ public class MainActivity extends AppCompatActivity {
     public ZoneManager zoneManager;
     public ViewManager viewManager;
     public AccountManager accountManager;
+    public boolean unlocked = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -100,6 +101,9 @@ public class MainActivity extends AppCompatActivity {
 
         // check for required view
         if (shouldDoSpecificView(viewHome)) return;
+
+        // check if biometric is enable
+        if (AppParameter.getBoolean(this, AppParameter.ENABLE_FINGERPRINT, false) && !unlocked) viewHome = ViewManager.VIEW_LOCK;
 
         // run home
         viewManager.setView(viewHome, null);
@@ -188,6 +192,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onPause() {
+        super.onPause();
+        this.unlocked = false;
+    }
+
+    @Override
     public void onBackPressed() {
         if (viewManager == null) super.onBackPressed();
         else viewManager.onBackPressed(this);
@@ -240,5 +250,11 @@ public class MainActivity extends AppCompatActivity {
     public void showAlert(Alert alert) {
         alert.setActivity(this);
         alert.show(alertContainer);
+    }
+
+    public void unlock() {
+        this.unlocked = true;
+        this.runView();
+        showAlert(new Alert(Alert.SUCCESS, R.string.authenticated));
     }
 }

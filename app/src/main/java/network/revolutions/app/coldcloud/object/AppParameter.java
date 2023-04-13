@@ -23,6 +23,7 @@ public class AppParameter {
     public static final String LAST_ACCOUNT = "last_account";
     public static final String IMAGE_COMPRESSION = "image_compression";
     public static final String BLOG_NOTIFICATION = "blog_notification";
+    public static final String ENABLE_FINGERPRINT = "enable_fingerprint";
 
     // BOOLEAN
     public static void setBoolean(Context context, String key, boolean value) {

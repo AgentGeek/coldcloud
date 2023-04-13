@@ -345,5 +345,18 @@
     <string name="cd_view_count">View Count</string>
     <string name="cd_list_dot">List Dot</string>
     <string name="cd_divider">Divider</string>
+    <string name="enable_lock">Enable Biometric</string>
+    <string name="enable_lock_description">When enable, the application will ask for biometrics authentication</string>
+    <string name="fingerprint_not_available">Fingerprint reader not available, feature disabled</string>
+    <string name="fingerprint_error">Fingerprint reader error, feature disabled</string>
+    <string name="fingerprint_not_enrolled">No fingerprint enrolled, please add at least on the android settings first</string>
+    <string name="fingerprint_internal_error">Fingerprint internal error: %s</string>
+    <string name="authentication_failed">Authentication Failed</string>
+    <string name="authentication_canceled">Authentication Canceled</string>
+    <string name="welcome_back">Welcome Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="fingerprint_prompt_description">Unlock the application using your biometric credential</string>
+    <string name="authenticated">Authenticated</string>
+    <string name="fingerprint_confirm">Please authenticate to confirm your choice</string>
 
 </resources>

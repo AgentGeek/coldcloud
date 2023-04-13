@@ -27,6 +27,7 @@ import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
 import network.revolutions.app.coldcloud.fragment.FragmentFirewall;
 import network.revolutions.app.coldcloud.fragment.FragmentHistory;
 import network.revolutions.app.coldcloud.fragment.FragmentIPS;
+import network.revolutions.app.coldcloud.fragment.FragmentLock;
 import network.revolutions.app.coldcloud.fragment.FragmentNotifications;
 import network.revolutions.app.coldcloud.fragment.FragmentSettings;
 import network.revolutions.app.coldcloud.fragment.FragmentTopic;
@@ -42,6 +43,7 @@ import network.revolutions.app.coldcloud.object.Topic;
 public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
     private static final String TAG = "ViewManager";
+    public static final String VIEW_LOCK = "lock";
     public static final String VIEW_DASHBOARD = "dashboard";
     public static final String VIEW_SETTINGS = "settings";
     public static final String VIEW_APPS = "apps";
@@ -69,6 +71,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     private final Object actualData = null;
     public FragmentCC actualFragment = null;
 
+    private final FragmentLock fragmentLock = new FragmentLock();
     private final FragmentApps fragmentApps = new FragmentApps();
     private final FragmentWhois fragmentWhois = new FragmentWhois();
     private final FragmentHistory fragmentHistory = new FragmentHistory();
@@ -111,7 +114,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
         fragmentManager.beginTransaction()
                 .replace(R.id.main_frame, fragment, view)
                 .addToBackStack(view)
-                .commitAllowingStateLoss();
+                .commit();
 
         if (!actualView.isEmpty() && addToHistory) historyManager.push(new HistoryManager.History(actualView, actualData));
 
@@ -125,6 +128,11 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
         chipBeta.setVisibility(View.GONE);
 
         switch (view) {
+
+            case VIEW_LOCK:
+                activity.bottomNav.setVisibility(View.GONE);
+                activity.toolbar.setVisibility(View.GONE);
+                return fragmentLock;
 
             case VIEW_DASHBOARD:
                 fragmentDashboard.setZone(zoneManager.selected);

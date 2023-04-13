@@ -9,6 +9,7 @@ import network.revolutions.app.coldcloud.params.AppParamDailyStats;
 import network.revolutions.app.coldcloud.params.AppParamFeedback;
 import network.revolutions.app.coldcloud.params.AppParamImageCompression;
 import network.revolutions.app.coldcloud.params.AppParamLinks;
+import network.revolutions.app.coldcloud.params.AppParamLocking;
 import network.revolutions.app.coldcloud.params.AppParamLogs;
 import network.revolutions.app.coldcloud.params.AppParamRememberAccount;
 import network.revolutions.app.coldcloud.params.AppParamRememberZone;
@@ -176,6 +177,7 @@ public class Parameter {
                 list.add(new AppParamSyncChart());
                 list.add(new AppParamRememberZone());
                 list.add(new AppParamRememberAccount());
+                list.add(new AppParamLocking().setActivity(main));
                 list.add(new AppParamBlogNotification());
                 list.add(new AppParamDailyStats());
                 list.add(new AppParamTheme().setActivity(main));
