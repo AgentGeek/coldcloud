@@ -25,18 +25,6 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name="network.revolutions.app.coldcloud.CrashActivity"
-            android:windowSoftInputMode="stateHidden"
-            android:exported="false"
-            android:launchMode="singleInstance">
-            <intent-filter>
-                <action android:name="network.revolutions.app.coldcloud.SEND_LOG" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-
-
         <!-- Sentry Related -->
         <meta-data android:name="io.sentry.dsn" android:value="https://293b7ded8ddc44018268ee0ce0cbb171@report.revolutions.network/2" />
         <meta-data android:name="io.sentry.attach-screenshot" android:value="false" />
@@ -44,7 +32,6 @@
         <!-- Google Maps -->
         <meta-data android:name="com.google.android.geo.API_KEY" android:value="${MAPS_API_KEY}" />
         <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
-
 
     </application>
 
