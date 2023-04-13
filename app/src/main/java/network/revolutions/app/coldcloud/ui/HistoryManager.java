@@ -10,12 +10,12 @@ import network.revolutions.app.coldcloud.object.Logger;
 
 public class HistoryManager {
 
-    ArrayList<History> histories = new ArrayList<>();
+    final ArrayList<History> histories = new ArrayList<>();
     private final ViewManager viewManager;
     private boolean nextBackExit = false;
 
     private static final String TAG = "HistoryManager";
-    public static int MAX = 7;
+    public static final int MAX = 7;
 
     public HistoryManager(ViewManager viewManager) {
         this.viewManager = viewManager;
@@ -70,7 +70,7 @@ public class HistoryManager {
 
     public static class History {
 
-        String view;
+        final String view;
         Object data = null;
 
         public History(String view) {

@@ -8,7 +8,7 @@ import java.util.ArrayList;
 
 public class CountryStat {
 
-    public ArrayList<Country> countries = new ArrayList<>();
+    public final ArrayList<Country> countries = new ArrayList<>();
     public float total = 0;
 
     public static CountryStat parse(JSONArray list) throws JSONException {

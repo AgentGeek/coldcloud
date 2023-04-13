@@ -26,6 +26,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:adjustViewBounds="true"
+                android:contentDescription="@string/cd_avatar"
                 android:id="@+id/quote_avatar"/>
 
             <TextView

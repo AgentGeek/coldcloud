@@ -43,6 +43,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
+        android:contentDescription="@string/cd_change_account"
         android:id="@+id/select_account"
         android:src="@drawable/ic_swap"
         android:padding="12dp"/>

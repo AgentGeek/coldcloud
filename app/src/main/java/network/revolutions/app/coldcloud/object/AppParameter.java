@@ -1,5 +1,6 @@
 package network.revolutions.app.coldcloud.object;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 
@@ -35,6 +36,7 @@ public class AppParameter {
     }
 
     // INTEGER
+    @SuppressLint("DefaultLocale")
     public static void setInt(Context context, String key, int value) {
         Logger.info(TAG, String.format("Update int: %s -> %d", key, value));
         SharedPreferences.Editor editor = context.getSharedPreferences(KEY, Context.MODE_PRIVATE).edit();

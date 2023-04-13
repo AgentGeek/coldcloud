@@ -29,11 +29,6 @@ public class AccountAdapter extends RecyclerView.Adapter<AccountAdapter.ViewHold
         this.accounts = accounts;
     }
 
-    public AccountAdapter(ArrayList<CFAccount> accounts, LayoutInflater inflater) {
-        this.inflater = inflater;
-        this.accounts = accounts;
-    }
-
     public void setListener(AccountListener listener) { this.listener = listener; }
 
     @NonNull

@@ -48,7 +48,6 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
     private ArrayList<Topic> tops = null;
     private TopicAdapter adapterTop = null;
     private ArrayList<Topic> searchResult = null;
-    private TopicAdapter adapterSearch = null;
 
     @Nullable
     @Override
@@ -308,7 +307,7 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
     private void showSearchResult() {
         if (!isVisible()) return;
         recycler.setLayoutManager(new LinearLayoutManager(getContext()));
-        adapterSearch = new TopicAdapter(requireActivity(), searchResult);
+        TopicAdapter adapterSearch = new TopicAdapter(requireActivity(), searchResult);
         adapterSearch.setListener(this);
         recycler.setAdapter(adapterSearch);
         setLoading(false);

@@ -12,7 +12,7 @@
 
 
         <item name="fontFamily">@font/lato_regular</item>
-        <item name="android:statusBarColor" tools:targetApi="l">@color/black</item>
+        <item name="android:statusBarColor" >@color/black</item>
         <item name="android:progressBarStyle">@style/Theme.ColdCloud.Progress</item>
         <item name="switchStyle">@style/Theme.ColdCloud.Switch</item>
         <item name="materialButtonStyle">@style/Theme.ColdCloud.Button</item>

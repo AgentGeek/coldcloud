@@ -18,6 +18,7 @@
             android:layout_height="24dp"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
+            android:contentDescription="@string/cd_delete"
             android:layout_margin="12dp"
             android:src="@drawable/ic_trash" />
 
@@ -44,6 +45,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_centerVertical="true"
+            android:contentDescription="@string/cd_edit"
             android:layout_margin="12dp"
             android:src="@drawable/ic_edit" />
 

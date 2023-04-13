@@ -96,9 +96,9 @@ public class Category {
 
     public static class SubCategory {
 
-        public int id;
-        public String name;
-        public String color;
+        public final int id;
+        public final String name;
+        public final String color;
 
         public SubCategory(int id, String name, String color) {
             this.id = id;

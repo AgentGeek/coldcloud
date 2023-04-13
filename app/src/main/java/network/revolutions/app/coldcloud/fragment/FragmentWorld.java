@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -18,8 +17,6 @@ import network.revolutions.app.coldcloud.object.CountryStat;
 
 public class FragmentWorld extends FragmentCC {
 
-    private TabLayout tabs;
-    private FrameLayout frame;
     private CountryStat stat = null;
     private FragmentMap mapFragment = null;
     private FragmentManager manager = null;
@@ -29,13 +26,11 @@ public class FragmentWorld extends FragmentCC {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         root = (ViewGroup)  inflater.inflate(R.layout.fragment_world, container, false);
-        tabs = root.findViewById(R.id.tabs_world);
-        frame = root.findViewById(R.id.frame_world);
         manager = requireActivity().getSupportFragmentManager();
         tableFragment = new WorldTableFragment();
         mapFragment = new FragmentMap();
 
-        tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+        ((TabLayout) root.findViewById(R.id.tabs_world)).addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
                 setLoading(true);

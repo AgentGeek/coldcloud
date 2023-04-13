@@ -15,6 +15,7 @@
             android:layout_width="12dp"
             android:layout_height="12dp"
             android:layout_marginStart="8dp"
+            android:contentDescription="@string/cd_pinned"
             android:src="@drawable/ic_pinned"
             android:id="@+id/topic_pinned"/>
 
@@ -22,6 +23,7 @@
             android:layout_width="12dp"
             android:layout_height="12dp"
             android:layout_marginStart="8dp"
+            android:contentDescription="@string/cd_locked"
             android:src="@drawable/ic_lock"
             android:id="@+id/topic_locked"/>
 
@@ -29,6 +31,7 @@
             android:layout_width="12dp"
             android:layout_height="12dp"
             android:layout_marginStart="8dp"
+            android:contentDescription="@string/cd_solved"
             android:src="@drawable/ic_solved"
             android:id="@+id/topic_solved"/>
 

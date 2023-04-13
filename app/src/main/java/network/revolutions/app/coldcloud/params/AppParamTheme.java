@@ -57,7 +57,7 @@ public class AppParamTheme extends Param implements AdapterView.OnItemSelectedLi
     @Override
     public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
         Log.d("HERE", "onItemSelected: pos: "+position);
-        Log.d("HERE", "onItemSelected: sharedpref: "+AppParameter.getInt(context, AppParameter.THEME, 0));
+        Log.d("HERE", "onItemSelected: SharedPref: "+AppParameter.getInt(context, AppParameter.THEME, 0));
 
 
         if (position == AppParameter.getInt(context, AppParameter.THEME, 0)) return;

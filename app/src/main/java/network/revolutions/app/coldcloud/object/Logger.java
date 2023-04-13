@@ -8,7 +8,7 @@ import java.util.Calendar;
 
 public class Logger {
 
-    public static ArrayList<String> logs = new ArrayList<>();
+    public static final ArrayList<String> logs = new ArrayList<>();
     private static long timeStart = 0;
 
     private static final String TAG = "LOGGER";

@@ -21,6 +21,7 @@
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:layout_gravity="center_vertical"
+                android:contentDescription="@string/cd_status"
                 android:id="@+id/alert_icon"/>
 
             <TextView
@@ -35,6 +36,7 @@
                 android:layout_height="20dp"
                 android:src="@drawable/ic_close"
                 android:layout_gravity="center_vertical"
+                android:contentDescription="@string/cd_close"
                 android:id="@+id/alert_close"/>
 
         </LinearLayout>

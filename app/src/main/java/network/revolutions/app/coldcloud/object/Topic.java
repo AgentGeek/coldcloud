@@ -144,7 +144,7 @@ public class Topic {
         public static final int ORDERED_LIST = 4;
         public static final int UNSORTED_LIST = 5;
 
-        public int type;
+        public final int type;
         public String content;
         public Quote quote;
         public Elements list;
@@ -195,7 +195,7 @@ public class Topic {
                 ((TextView) viewQuote.findViewById(R.id.quote_username)).setMovementMethod(LinkMovementMethod.getInstance());
                 ((TextView) viewQuote.findViewById(R.id.quote_content)).setText(Html.fromHtml(quote.content));
                 ((TextView) viewQuote.findViewById(R.id.quote_content)).setMovementMethod(LinkMovementMethod.getInstance());
-                ImageManager.with(context).load(quote.avatar).into((ImageView) viewQuote.findViewById(R.id.quote_avatar)).run();
+                ImageManager.with(context).load(quote.avatar).into(viewQuote.findViewById(R.id.quote_avatar)).run();
                 //new DownloadImageWork((ImageView) viewQuote.findViewById(R.id.quote_avatar)).execute(quote.avatar);
                 return viewQuote;
             }

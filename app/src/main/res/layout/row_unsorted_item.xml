@@ -9,6 +9,7 @@
     <ImageView
         android:layout_width="12dp"
         android:layout_height="12dp"
+        android:contentDescription="@string/cd_list_dot"
         android:src="@drawable/ic_circle"
         app:tint="@color/secondary" />
 

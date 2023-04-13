@@ -118,7 +118,7 @@ public class ImageManager {
         public String source = "";
         public ImageView imageView = null;
         public Bitmap bitmap = null;
-        public Activity activity;
+        public final Activity activity;
 
         public Builder(Activity activity) {
             this.activity = activity;

@@ -12,8 +12,6 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.android.material.chip.Chip;
-
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -34,7 +32,6 @@ public class WorldMap extends Module {
     private LayoutInflater inflater;
     private ProgressBar progress;
     private LinearLayout table;
-    private Chip showMore;
 
     public WorldMap(FragmentDashboard parent, ScrollView scrollView) {
         super(parent, scrollView);
@@ -47,8 +44,7 @@ public class WorldMap extends Module {
         this.inflater = inflater;
         progress = view.findViewById(R.id.map_progress);
         table = view.findViewById(R.id.world_table);
-        showMore = view.findViewById(R.id.world_show_more);
-        showMore.setOnClickListener(v -> showWorldView());
+        view.findViewById(R.id.world_show_more).setOnClickListener(v -> showWorldView());
 
         loadCountryList(parent.requireContext());
 

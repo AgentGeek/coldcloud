@@ -29,7 +29,7 @@ public class CFRequest extends JsonObjectRequest {
     public String apikey = "";
     public String email = "";
     public int mode = 0;
-    public HashMap<String, String> addedHeader = new HashMap<>();
+    public final HashMap<String, String> addedHeader = new HashMap<>();
 
     public interface Listener {
         void onResult(JSONObject body) throws JSONException;

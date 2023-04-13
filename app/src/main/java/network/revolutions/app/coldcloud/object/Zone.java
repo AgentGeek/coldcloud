@@ -32,6 +32,12 @@ public class Zone {
     public static final String PLAN_PRO = "pro";
     public static final String PLAN_BUSINESS = "business";
     public static final String PLAN_ENTERPRISE = "enterprise";
+    public static final ArrayList<String> PLAN_ORDER = new ArrayList<String>(){{
+        add(PLAN_FREE);
+        add(PLAN_PRO);
+        add(PLAN_BUSINESS);
+        add(PLAN_ENTERPRISE);
+    }};
 
     public static ArrayList<Zone> parse(JSONArray list) throws JSONException {
         ArrayList<Zone> done = new ArrayList<>();
@@ -69,15 +75,8 @@ public class Zone {
     }
 
     public boolean hasRequiredPlan(String askedPlan, Context context) {
-        ArrayList<String> order = new ArrayList<String>() {{
-            add(PLAN_FREE);
-            add(PLAN_PRO);
-            add(PLAN_BUSINESS);
-            add(PLAN_ENTERPRISE);
-        }};
-
-        int actual = order.indexOf(planId);
-        int asked = order.indexOf(askedPlan);
+        int actual = PLAN_ORDER.indexOf(planId);
+        int asked = PLAN_ORDER.indexOf(askedPlan);
 
         if (actual < asked) Toast.makeText(context, getRequiredPlanString(askedPlan), Toast.LENGTH_SHORT).show();
         return actual >= asked;

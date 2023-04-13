@@ -10,6 +10,7 @@
     <ImageView
         android:layout_width="18dp"
         android:layout_height="18dp"
+        android:contentDescription="@string/cd_view_count"
         android:src="@drawable/ic_eye"/>
 
     <TextView
@@ -25,6 +26,7 @@
     <ImageView
         android:layout_width="18dp"
         android:layout_height="18dp"
+        android:contentDescription="@string/cd_like"
         android:src="@drawable/ic_like"/>
 
     <TextView
@@ -40,6 +42,7 @@
     <ImageView
         android:layout_width="18dp"
         android:layout_height="18dp"
+        android:contentDescription="@string/cd_reply"
         android:src="@drawable/ic_reply"/>
 
     <TextView

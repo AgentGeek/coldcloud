@@ -44,7 +44,7 @@ public class Parser {
         return done;
     }
 
-    public static JSONArray toStringList(ArrayList<String> list) throws JSONException {
+    public static JSONArray toStringList(ArrayList<String> list) {
         JSONArray array = new JSONArray();
         for (String s : list) {
             array.put(s);

@@ -18,6 +18,7 @@
             android:layout_gravity="center"
             android:id="@+id/app_icon"
             android:layout_margin="8dp"
+            android:contentDescription="@string/cd_category_icon"
             app:tint="@color/secondary" />
 
         <TextView

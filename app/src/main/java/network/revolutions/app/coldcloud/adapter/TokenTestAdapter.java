@@ -45,10 +45,10 @@ public class TokenTestAdapter extends RecyclerView.Adapter<TokenTestAdapter.View
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
 
-        public ProgressBar progress;
-        public TextView title;
-        public TextView result;
-        public ImageView resultIcon;
+        public final ProgressBar progress;
+        public final TextView title;
+        public final TextView result;
+        public final ImageView resultIcon;
 
         ViewHolder(View itemView) {
             super(itemView);
