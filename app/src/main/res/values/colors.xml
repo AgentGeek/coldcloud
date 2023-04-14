@@ -9,7 +9,7 @@
     <color name="primary">#FDD835</color>
     <color name="secondary">#FBAD41</color>
     <color name="icon">#FFFFFF</color>
-    <color name="divider">#80FFFFFF</color>
+    <color name="divider">#373737</color>
     <color name="error">#f44336</color>
     <color name="info">#2196F3</color>
     <color name="network">#4CAF50</color>

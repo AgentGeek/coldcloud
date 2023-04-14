@@ -19,6 +19,7 @@
         <com.google.android.material.chip.ChipGroup
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
             android:id="@+id/ip_v4_group"/>
 
         <TextView
@@ -32,6 +33,7 @@
         <com.google.android.material.chip.ChipGroup
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
             android:id="@+id/ip_v6_group"/>
 
         <TextView

@@ -31,10 +31,12 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(null);
-        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-        setTheme(AppParamTheme.getTheme(AppParameter.getInt(this, AppParameter.THEME, 0)));
-        setContentView(R.layout.activity_login);
 
+        // define theme
+        int theme = AppParameter.getInt(this, AppParameter.THEME, 0);
+        AppCompatDelegate.setDefaultNightMode(AppParamTheme.getNightMode(theme));
+        setTheme(AppParamTheme.getTheme(theme));
+        setContentView(R.layout.activity_login);
 
         toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);

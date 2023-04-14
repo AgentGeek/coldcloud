@@ -40,7 +40,6 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
             android:textStyle="bold"
-            android:textColor="@color/white"
             android:id="@+id/topic_title"/>
 
     </LinearLayout>

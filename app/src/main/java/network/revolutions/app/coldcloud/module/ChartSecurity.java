@@ -1,6 +1,8 @@
 package network.revolutions.app.coldcloud.module;
 
 import android.annotation.SuppressLint;
+import android.util.Log;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -37,9 +39,12 @@ public class ChartSecurity extends Module implements OnChartValueSelectedListene
     private PieData chartDataThreats;
 
     private ArrayList<ChartStat> stats;
+    private final TypedValue textColor;
 
     public ChartSecurity(FragmentDashboard parent, ScrollView scrollView) {
         super(parent, scrollView);
+        textColor = new TypedValue();
+        parent.requireContext().getTheme().resolveAttribute(R.attr.chartTextColor, textColor, true);
     }
 
     @Override
@@ -105,11 +110,11 @@ public class ChartSecurity extends Module implements OnChartValueSelectedListene
         chart.getDescription().setEnabled(false);
         chart.getLegend().setEnabled(false);
         chart.setCenterText(parent.getString(R.string.threats));
-        chart.setCenterTextColor(parent.getContext().getColor(R.color.white));
+        chart.setCenterTextColor(textColor.data);
         chart.setCenterTextSize(22f);
         chart.setTransparentCircleRadius(0f);
         chart.setHoleRadius(60);
-        chart.setHoleColor(parent.getContext().getColor(android.R.color.transparent));
+        chart.setHoleColor(parent.requireContext().getColor(android.R.color.transparent));
         chart.setRotationEnabled(false);
         chart.setNoDataText(parent.getString(R.string.fetching_data));
     }
@@ -158,19 +163,19 @@ public class ChartSecurity extends Module implements OnChartValueSelectedListene
         ArrayList<PieEntry> entries = new ArrayList<>();
         if (tlsNone > 0) {
             entries.add(new PieEntry(tlsNone, "No TLS") );
-            colors.add(parent.getContext().getColor(R.color.tls_none));
+            colors.add(parent.requireContext().getColor(R.color.tls_none));
         }
         if (tls10 > 0) {
             entries.add(new PieEntry(tls10, "TLS 1.0"));
-            colors.add(parent.getContext().getColor(R.color.tls10));
+            colors.add(parent.requireContext().getColor(R.color.tls10));
         }
         if (tls12 > 0) {
             entries.add(new PieEntry(tls12, "TLS 1.2") );
-            colors.add(parent.getContext().getColor(R.color.tls12));
+            colors.add(parent.requireContext().getColor(R.color.tls12));
         }
         if (tls13 > 0) {
             entries.add(new PieEntry(tls13, "TLS 1.3") );
-            colors.add(parent.getContext().getColor(R.color.tls13));
+            colors.add(parent.requireContext().getColor(R.color.tls13));
         }
 
         // create dataset

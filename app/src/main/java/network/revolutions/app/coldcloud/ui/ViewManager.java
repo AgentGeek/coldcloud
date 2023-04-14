@@ -125,6 +125,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
     private FragmentCC getFragment(String view, @Nullable Object data) {
         activity.bottomNav.setVisibility(View.VISIBLE);
+        activity.toolbar.setVisibility(View.VISIBLE);
         chipBeta.setVisibility(View.GONE);
 
         switch (view) {

@@ -1,6 +1,7 @@
 package network.revolutions.app.coldcloud.module;
 
 import android.annotation.SuppressLint;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -37,9 +38,12 @@ public class ChartPerformance extends Module {
     private PieData chartDataTypes;
     private ArrayList<ChartStat> stats;
     private ArrayList<ContentType> contentTypes;
+    private final TypedValue textColor;
 
     public ChartPerformance(FragmentDashboard parent, ScrollView scrollView) {
         super(parent, scrollView);
+        textColor = new TypedValue();
+        parent.requireContext().getTheme().resolveAttribute(R.attr.chartTextColor, textColor, true);
     }
 
 
@@ -59,7 +63,7 @@ public class ChartPerformance extends Module {
         chartCached.getLegend().setEnabled(false);
         chartCached.setHoleRadius(80);
         chartCached.setHoleColor(android.R.color.transparent);
-        chartCached.setCenterTextColor(parent.getContext().getColor(R.color.white));
+        chartCached.setCenterTextColor(textColor.data);
         chartCached.setCenterTextSize(18);
         chartCached.setDrawEntryLabels(false);
         chartCached.setNoDataText(parent.getString(R.string.fetching_data));

@@ -55,8 +55,11 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(null);
-        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-        setTheme(AppParamTheme.getTheme(AppParameter.getInt(this, AppParameter.THEME, 0)));
+
+        // define theme
+        int theme = AppParameter.getInt(this, AppParameter.THEME, 0);
+        AppCompatDelegate.setDefaultNightMode(AppParamTheme.getNightMode(theme));
+        setTheme(AppParamTheme.getTheme(theme));
         setContentView(R.layout.activity_main);
 
         NotificationManager.verifyChannel(this);

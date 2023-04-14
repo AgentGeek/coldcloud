@@ -85,7 +85,6 @@ public class CFStatusAdapter extends RecyclerView.Adapter<CFStatusAdapter.ViewHo
         public void bind(CFStatusCategory category) {
             name.setText(category.name);
             name.setTextAlignment(View.TEXT_ALIGNMENT_TEXT_START);
-            card.setCardBackgroundColor(context.getColor(R.color.background_card));
             chevron.setVisibility(View.VISIBLE);
 
             container.removeAllViews();

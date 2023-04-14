@@ -11,6 +11,8 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AppCompatDelegate;
+
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.object.Param;
@@ -83,6 +85,14 @@ public class AppParamTheme extends Param implements AdapterView.OnItemSelectedLi
             case 1: return R.style.Theme_ColdCloud_Amoled;
             case 0: default: return R.style.Theme_ColdCloud;
         }
+    }
+
+    public static int getNightMode(int position) {
+        switch (position) {
+            case 2: return AppCompatDelegate.MODE_NIGHT_NO;
+            case 1: case 0: default: return AppCompatDelegate.MODE_NIGHT_YES;
+        }
+
     }
 
     @Override

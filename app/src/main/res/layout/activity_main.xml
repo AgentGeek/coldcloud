@@ -46,7 +46,6 @@
                     android:layout_weight="1"
                     android:id="@+id/toolbar_title"
                     android:textSize="20sp"
-                    android:textColor="@color/white"
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:layout_gravity="center"

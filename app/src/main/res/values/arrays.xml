@@ -4,6 +4,7 @@
     <string-array name="available_theme">
         <item>Dark</item>
         <item>Dark Amoled</item>
+        <item>Light</item>
     </string-array>
 
     <string-array name="firewall_action">
