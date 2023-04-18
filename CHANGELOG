@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file.
 - Add Biometric Authentication
 - Add Light Theme
 - Correct some bugs
+- Upgrade to Gradle 8 and to JDK 17
 
 ## [0.1.8] - 2023-04-09
 - Change layout depending on token permissions
