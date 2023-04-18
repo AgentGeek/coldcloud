@@ -7,6 +7,7 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
 import com.google.android.material.chip.Chip;
@@ -27,6 +28,7 @@ import network.revolutions.app.coldcloud.fragment.FragmentDashboard;
 import network.revolutions.app.coldcloud.fragment.FragmentFirewall;
 import network.revolutions.app.coldcloud.fragment.FragmentHistory;
 import network.revolutions.app.coldcloud.fragment.FragmentIPS;
+import network.revolutions.app.coldcloud.fragment.FragmentIntelligence;
 import network.revolutions.app.coldcloud.fragment.FragmentLock;
 import network.revolutions.app.coldcloud.fragment.FragmentNotifications;
 import network.revolutions.app.coldcloud.fragment.FragmentSettings;
@@ -50,6 +52,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     public static final String VIEW_WHOIS = "whois";
     public static final String VIEW_HISTORY = "history";
     public static final String VIEW_IPS = "ips";
+    public static final String VIEW_INTELLIGENCE = "intelligence";
     public static final String VIEW_DNS = "dns";
     public static final String VIEW_ADD_DNS_RECORD = "add-dns-record";
     public static final String VIEW_FIREWALL = "firewall";
@@ -76,6 +79,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     private final FragmentWhois fragmentWhois = new FragmentWhois();
     private final FragmentHistory fragmentHistory = new FragmentHistory();
     private final FragmentIPS fragmentIPS = new FragmentIPS();
+    private final FragmentIntelligence fragmentIntel = new FragmentIntelligence();
     private FragmentDNS fragmentDNS = new FragmentDNS();
     private FragmentAddDNS fragmentAddDNS = new FragmentAddDNS();
     private FragmentWorld fragmentWorld = new FragmentWorld();
@@ -175,6 +179,10 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
             case VIEW_IPS:
                 activity.setTitle(R.string.cloudflare_ips);
                 return fragmentIPS;
+
+            case VIEW_INTELLIGENCE:
+                activity.setTitle(R.string.intelligence);
+                return fragmentIntel;
 
             case VIEW_COMMUNITY:
                 setBottomNavSelection(R.id.nav_community);

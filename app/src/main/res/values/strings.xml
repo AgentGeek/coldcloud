@@ -358,5 +358,19 @@
     <string name="fingerprint_prompt_description">Unlock the application using your biometric credential</string>
     <string name="authenticated">Authenticated</string>
     <string name="fingerprint_confirm">Please authenticate to confirm your choice</string>
+    <string name="intelligence">Intelligence</string>
+    <string name="domain_ip">Domain / IP</string>
+    <string name="domain_ip_example">example.com or 192.0.0.1</string>
+    <string name="not_valid_domain_ip">Not a valid domain/ip</string>
+    <string name="asked">Asked</string>
+    <string name="popularity">Popularity</string>
+    <string name="risk_score">Risk Score</string>
+    <string name="application">Application</string>
+    <string name="risks">Risks</string>
+    <string name="references">References</string>
+    <string name="ptr_domains">PTR Domains</string>
+    <string name="iana_reservations">IANA Reservations</string>
+    <string name="type">Type</string>
+    <string name="description">Description</string>
 
 </resources>

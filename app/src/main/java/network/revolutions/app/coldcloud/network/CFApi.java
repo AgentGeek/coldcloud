@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import io.sentry.Sentry;
 import network.revolutions.app.coldcloud.object.AuditLog;
 import network.revolutions.app.coldcloud.object.CFAccount;
+import network.revolutions.app.coldcloud.object.Intelligence;
 import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.OriginCertificate;
 import network.revolutions.app.coldcloud.object.User;
@@ -104,6 +105,11 @@ public class CFApi {
 
     public interface AuditLogListener {
         void onResult(ArrayList<AuditLog> logs);
+        void onError(Exception e);
+    }
+
+    public interface IntelligenceListener {
+        void onResult(Intelligence intel);
         void onError(Exception e);
     }
 
@@ -741,6 +747,31 @@ public class CFApi {
             @Override
             public void onResult(JSONObject body) throws JSONException {
                 listener.onResult(body);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Logger.error(e);
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onError(e);
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    /*
+        Intelligence
+     */
+
+    public static void getIntelligence(Context context, String accountId, int type, String value, IntelligenceListener listener) {
+        final String url = String.format("%s/accounts/%s/intel/%s", API_URL, accountId, Intelligence.getEndURL(type, value));
+
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                listener.onResult(Intelligence.parse(type, body));
             }
 
             @Override

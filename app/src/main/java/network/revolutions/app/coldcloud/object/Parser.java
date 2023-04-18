@@ -32,8 +32,14 @@ public class Parser {
 
     public static final String REGEXP_EMAIL = "^[a-zA-Z0-9_!#$%&amp;'*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+$";
     public static final Pattern MATCHER_EMAIL = Pattern.compile(REGEXP_EMAIL);
+    public static final String REGEXP_DOMAIN = "^(?:[_a-z0-9](?:[_a-z0-9-]{0,61}[a-z0-9])?\\.)+(?:[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?)?$";
+    public static final Pattern MATCHER_DOMAIN = Pattern.compile(REGEXP_DOMAIN);
     public static final String REGEXP_TOKEN = "^[a-zA-Z0-9]+$";
     public static final Pattern MATCHER_TOKEN = Pattern.compile(REGEXP_TOKEN);
+    public static final String REGEXP_IP4 = "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.?\\b){4}$";
+    public static final Pattern MATCHER_IP4 = Pattern.compile(REGEXP_IP4);
+    public static final String REGEXP_IP6 = "^((([0-9A-Fa-f]{1,4}:){1,6}:)|(([0-9A-Fa-f]{1,4}:){7}))([0-9A-Fa-f]{1,4})$";
+    public static final Pattern MATCHER_IP6 = Pattern.compile(REGEXP_IP6);
 
 
     public static ArrayList<String> parseStringList(JSONArray list) throws JSONException {
@@ -193,7 +199,11 @@ public class Parser {
         return MATCHER_EMAIL.matcher(value).matches();
     }
 
-    public static boolean isValidToken(String value) {
-        return MATCHER_TOKEN.matcher(value).matches();
-    }
+    public static boolean isValidToken(String value) { return MATCHER_TOKEN.matcher(value).matches(); }
+
+    public static boolean isIPv4(String value) { return MATCHER_IP4.matcher(value).matches(); }
+
+    public static boolean isIPv6(String value) { return MATCHER_IP6.matcher(value).matches(); }
+
+    public static boolean isDomain(String value) { return MATCHER_DOMAIN.matcher(value).matches(); }
 }
