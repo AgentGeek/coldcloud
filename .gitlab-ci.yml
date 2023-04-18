@@ -8,7 +8,7 @@
 include:
 - template: Security/SAST.gitlab-ci.yml
 
-image: openjdk:11-jdk
+image: openjdk:17-jdk-oracle
 
 variables:
   ANDROID_COMPILE_SDK: "33"
