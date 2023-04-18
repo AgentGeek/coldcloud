@@ -18,10 +18,9 @@ import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
-import java.util.regex.Pattern;
-
 import network.revolutions.app.coldcloud.R;
 import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.object.Parser;
 import network.revolutions.app.coldcloud.object.Whois;
 
 public class FragmentWhois extends FragmentCC {
@@ -29,9 +28,6 @@ public class FragmentWhois extends FragmentCC {
     private LinearLayout container;
     private TextInputLayout domainLayout;
     private TextInputEditText domainInput;
-
-    private static final String DOMAIN_REGEXP = "^((?!-)[A-Za-z0-9-]{1,63}(?<!-)\\.)+[A-Za-z]{2,6}$";
-    public final Pattern validator = Pattern.compile(DOMAIN_REGEXP);
 
     @Nullable
     @Override
@@ -89,7 +85,7 @@ public class FragmentWhois extends FragmentCC {
             return false;
         }
 
-        if (!validator.matcher(domainInput.getText().toString()).find()) {
+        if (!Parser.isDomain(domainInput.getText().toString())) {
             domainLayout.setError(getString(R.string.not_valid_domain));
             domainLayout.setErrorEnabled(true);
             return false;
