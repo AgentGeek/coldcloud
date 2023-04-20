@@ -1,7 +1,7 @@
 package network.revolutions.app.coldcloud.fragment;
 
-import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,28 +12,136 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.tabs.TabLayout;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Date;
 
 import network.revolutions.app.coldcloud.R;
-import network.revolutions.app.coldcloud.adapter.FirewallEventAdapter;
-import network.revolutions.app.coldcloud.adapter.FirewallRuleAdapter;
+import network.revolutions.app.coldcloud.adapter.RuleAdapter;
+import network.revolutions.app.coldcloud.adapter.RuleSetAdapter;
 import network.revolutions.app.coldcloud.network.CFApi;
-import network.revolutions.app.coldcloud.object.FirewallEvent;
-import network.revolutions.app.coldcloud.object.FirewallRule;
-import network.revolutions.app.coldcloud.object.Logger;
-import network.revolutions.app.coldcloud.object.Parser;
+import network.revolutions.app.coldcloud.object.RuleSet;
+import network.revolutions.app.coldcloud.ui.ViewManager;
 
-public class FragmentFirewall extends FragmentCC {
+public class FragmentFirewall extends FragmentCC implements RuleSetAdapter.RuleSetListener {
 
-    private TabLayout tabs;
+    // General
+    private int actualView = VIEW_RULESET;
+    private RecyclerView recycler;
+
+    // View RuleSet
+    private static final int VIEW_RULESET = 0;
+    private RuleSetAdapter ruleSetAdapter = null;
+    private ArrayList<RuleSet> ruleSets = null;
+    private RuleSet selectedRuleSet = null;
+
+    // View Rules
+    private static final int VIEW_RULE = 1;
+    private RuleAdapter ruleAdapter = null;
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+    }
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View root = inflater.inflate(R.layout.recycler, container, false);
+        recycler = root.findViewById(R.id.recycler);
+        recycler.setLayoutManager(new LinearLayoutManager(requireContext()));
+        return root;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        draw();
+    }
+
+    private void draw() {
+        if (actualView == VIEW_RULESET) {
+            setTitle(R.string.firewall_ruleset);
+            if (ruleSets == null) {
+                getRuleSets();
+                return;
+            }
+            ruleSetAdapter = new RuleSetAdapter(requireContext(), ruleSets);
+            ruleSetAdapter.setListener(this);
+            recycler.setAdapter(ruleSetAdapter);
+        } else if (actualView == VIEW_RULE) {
+            if (selectedRuleSet == null) {
+                Toast.makeText(requireContext(), R.string.no_ruleset_selected, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            setTitle(String.format(getString(R.string.firewall_rules), selectedRuleSet.name));
+            if (selectedRuleSet.needUpdate) {
+                updateRules();
+                return;
+            }
+            ruleAdapter = new RuleAdapter(requireContext(), selectedRuleSet.rules);
+            recycler.setAdapter(ruleAdapter);
+        }
+
+        setLoading(false);
+    }
+
+    private void updateRules() {
+        setLoading(true);
+        selectedRuleSet.refreshRules(requireContext(), zone.zoneId, new RuleSet.RuleListener() {
+            @Override
+            public void onRuleRefreshed() {
+                draw();
+            }
+
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+            }
+        });
+    }
+
+    /*
+        RuleSet Related
+     */
+
+    private void getRuleSets() {
+        setLoading(true);
+
+        CFApi.getZoneRuleSet(requireContext(), zone.zoneId, new CFApi.RuleSetListener() {
+            @Override
+            public void onResult(ArrayList<RuleSet> ruleSets) {
+                FragmentFirewall.this.ruleSets = ruleSets;
+                draw();
+            }
+
+            @Override
+            public void onError(Exception e) {
+                setLoading(false);
+            }
+        });
+    }
+
+    @Override
+    public void onRuleSetSelected(RuleSet ruleSet) {
+        selectedRuleSet = ruleSet;
+        actualView = VIEW_RULE;
+        draw();
+    }
+
+    /*
+        Toolbar icon listener
+     */
+    public void onBack() {
+        Log.d("HERE", "onClick: RETURN: "+actualView);
+        if (actualView == VIEW_RULE) {
+            actualView = VIEW_RULESET;
+            draw();
+        } else {
+            setView(ViewManager.VIEW_APPS, null);
+        }
+    }
+
+
+    /*private TabLayout tabs;
     private RecyclerView recycler;
 
     private ArrayList<FirewallEvent> events = new ArrayList<>();
@@ -137,7 +245,7 @@ public class FragmentFirewall extends FragmentCC {
         Request generation
      */
 
-    private JSONObject getFirewallPostData() throws Exception {
+    /*private JSONObject getFirewallPostData() throws Exception {
         InputStream is = getResources().openRawResource(R.raw.graphql_firewall);
         byte[] b = new byte[is.available()];
         is.read(b);
@@ -214,7 +322,7 @@ public class FragmentFirewall extends FragmentCC {
         } else {
             return Parser.dateToString(date);
         }
-    }
+    }*/
 
 
 }

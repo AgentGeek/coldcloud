@@ -33,6 +33,10 @@ public class FragmentCC extends Fragment {
         this.zone = zone;
     }
 
+    public void setTitle(String title) { ((MainActivity) requireActivity()).setTitle(title); }
+
+    public void setTitle(int title) { ((MainActivity) requireActivity()).setTitle(title); }
+
     public void changeZone(Zone zone) {
         getZoneManager().setZone(zone);
         this.zone = zone;

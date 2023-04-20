@@ -174,6 +174,7 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
             case VIEW_FIREWALL:
                 fragmentFirewall.setZone(zoneManager.selected);
+                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
                 return fragmentFirewall;
 
             case VIEW_IPS:

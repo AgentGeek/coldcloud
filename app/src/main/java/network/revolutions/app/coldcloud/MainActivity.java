@@ -25,6 +25,7 @@ import network.revolutions.app.coldcloud.activity.LoginActivity;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflarePost;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflareStatus;
 import network.revolutions.app.coldcloud.fragment.FragmentCommunity;
+import network.revolutions.app.coldcloud.fragment.FragmentFirewall;
 import network.revolutions.app.coldcloud.fragment.FragmentTopic;
 import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.object.Logger;
@@ -160,6 +161,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void onToolbarIconClick() {
+        if (viewManager.actualView.equals(ViewManager.VIEW_FIREWALL)) {
+            ((FragmentFirewall) viewManager.actualFragment).onBack();
+            return;
+        }
         if (!viewManager.actualFragment.enableBackView) return;
 
         if (viewManager.actualView.equals(ViewManager.VIEW_CLOUDFLARE_STATUS)) {

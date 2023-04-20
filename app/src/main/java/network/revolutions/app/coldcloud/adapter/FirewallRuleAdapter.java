@@ -81,10 +81,10 @@ public class FirewallRuleAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
         }
 
         public void bind(FirewallRule rule) {
-            priority.setText(String.valueOf(rule.priority));
+            /*priority.setText(String.valueOf(rule.priority));
             action.setText(rule.action);
             name.setText(rule.description);
-            paused.setChecked(!rule.paused);
+            paused.setChecked(!rule.paused);*/
         }
     }
 

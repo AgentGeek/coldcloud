@@ -22,6 +22,7 @@ import network.revolutions.app.coldcloud.object.CFAccount;
 import network.revolutions.app.coldcloud.object.Intelligence;
 import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.OriginCertificate;
+import network.revolutions.app.coldcloud.object.RuleSet;
 import network.revolutions.app.coldcloud.object.User;
 import network.revolutions.app.coldcloud.object.Certificate;
 import network.revolutions.app.coldcloud.object.DNSRecord;
@@ -110,6 +111,11 @@ public class CFApi {
 
     public interface IntelligenceListener {
         void onResult(Intelligence intel);
+        void onError(Exception e);
+    }
+
+    public interface  RuleSetListener {
+        void onResult(ArrayList<RuleSet> ruleSets);
         void onError(Exception e);
     }
 
@@ -485,6 +491,50 @@ public class CFApi {
             public void onResult(JSONObject body) throws JSONException {
                 if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
                 else listener.onResult(body);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Logger.error(e);
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onError(e);
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    public static void getZoneRuleSet(Context context, String zoneId, RuleSetListener listener) {
+        final String url = String.format("%s/zones/%s/rulesets", API_URL, zoneId);
+
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
+                else listener.onResult(RuleSet.parse(body.getJSONArray("result")));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Logger.error(e);
+                Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+                listener.onError(e);
+            }
+        });
+
+        r.load(context);
+        requestQ.add(r);
+    }
+
+    public static void getZoneRuleDetail(Context context, String zoneId, String ruleSetId, RuleListener listener) {
+        final String url = String.format("%s/zones/%s/rulesets/%s", API_URL, zoneId, ruleSetId);
+
+        CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
+            @Override
+            public void onResult(JSONObject body) throws JSONException {
+                if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
+                else listener.onResult(FirewallRule.parse(body.getJSONObject("result").getJSONArray("rules")));
             }
 
             @Override
