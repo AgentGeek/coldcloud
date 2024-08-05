@@ -119,7 +119,7 @@ public class FragmentCommunity extends FragmentCC implements TopicAdapter.TopicL
 
     @Override
     public void onTopicSelected(Topic topic) {
-        setView(ViewManager.VIEW_COMMUNITY_TOPIC, topic);
+        //setView(ViewManager.VIEW_COMMUNITY_TOPIC, topic);
     }
 
     private void updateView() {

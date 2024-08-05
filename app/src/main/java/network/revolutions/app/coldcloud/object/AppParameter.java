@@ -130,7 +130,7 @@ public class AppParameter {
     public static void setLastAccount(Context context, CFAccount account) {
         Logger.info(TAG, String.format("Update Last account: %s", account.name));
         SharedPreferences.Editor editor = context.getSharedPreferences(KEY, Context.MODE_PRIVATE).edit();
-        editor.putString(LAST_ACCOUNT, account.raw);
+        //editor.putString(LAST_ACCOUNT, account.raw);
         editor.apply();
     }
 

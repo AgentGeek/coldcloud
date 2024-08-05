@@ -1,10 +1,17 @@
 package network.revolutions.app.coldcloud.object;
 
+import android.content.Context;
+
+import androidx.annotation.Nullable;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+
+import network.revolutions.app.coldcloud.network.CFApi;
+import network.revolutions.app.coldcloud.ui.AccountManager;
 
 public class CFAccount {
 
@@ -12,8 +19,10 @@ public class CFAccount {
     public String name;
     public String type;
     public String creation;
-    public Quota quota;
-    public String raw;
+    public String email;
+
+    public int selectedZone = -1;
+    public ArrayList<Zone> zones = new ArrayList<>();
 
     public static ArrayList<CFAccount> parse(JSONArray list) throws JSONException {
         ArrayList<CFAccount> done = new ArrayList<>();
@@ -28,30 +37,25 @@ public class CFAccount {
 
         account.id = data.getString("id");
         account.name = data.getString("name");
+        account.email = account.name.replace("'s Account", "").toLowerCase();
         account.type = data.getString("type");
         account.creation = data.getString("created_on");
-        account.quota = Quota.parse(data.getJSONObject("legacy_flags").getJSONObject("enterprise_zone_quota"));
-        account.raw = data.toString();
 
         return account;
     }
 
-    static class Quota {
+    public void refreshZone(Context context, @Nullable AccountManager.RefreshListener listener) {
+        CFApi.getZones(context, id, new CFApi.ZoneListener() {
+            @Override
+            public void onResult(ArrayList<Zone> zones) {
+                CFAccount.this.zones = zones;
+                if (!zones.isEmpty()) selectedZone = 0;
+                if (listener != null) listener.onRefresh();
+            }
 
-        public int max = 0;
-        public int current = 0;
-        public int available = 0;
-
-        public static Quota parse(JSONObject data) throws JSONException {
-            Quota q = new Quota();
-
-            q.max = data.getInt("maximum");
-            q.current = data.getInt("current");
-            q.available = data.getInt("available");
-
-            return q;
-        }
-
+            @Override
+            public void onError(Exception e) {
+            }
+        });
     }
-
 }

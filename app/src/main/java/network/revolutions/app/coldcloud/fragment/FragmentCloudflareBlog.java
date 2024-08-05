@@ -92,7 +92,7 @@ public class FragmentCloudflareBlog extends FragmentCC implements CFPostsAdapter
     @Override
     public void onPostClicked(CFPost post) {
         Log.d("HERE", "onPostClicked: CLICKED: "+ post.title);
-        ((MainActivity) requireActivity()).viewManager.setView(ViewManager.VIEW_CLOUDFLARE_POST, post);
+        //((MainActivity) requireActivity()).viewManager.setView(ViewManager.VIEW_CLOUDFLARE_POST, post);
     }
 
     /*

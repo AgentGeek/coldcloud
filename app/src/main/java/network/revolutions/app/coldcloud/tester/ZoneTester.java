@@ -21,7 +21,7 @@ public class ZoneTester extends Tester {
         super.runTest(position, adapter, zone, listener);
         setLoading(true);
 
-        CFApi.getZones(context, new CFApi.ZoneListener() {
+        /*CFApi.getZones(context, new CFApi.ZoneListener() {
             @Override
             public void onResult(ArrayList<Zone> zones) {
                 String zoneId = "";
@@ -44,6 +44,6 @@ public class ZoneTester extends Tester {
                 setLoading(false);
                 listener.onFinish("");
             }
-        });
+        });*/
     }
 }

@@ -35,7 +35,7 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
 
     @Override
     public void onDraw(LayoutInflater inflater, ViewGroup container) {
-        if (!verifyLayout(false)) return;
+        //if (!verifyLayout(false)) return;
         View view = inflater.inflate(R.layout.module_dev_mode, container, false);
 
         this.progress = view.findViewById(R.id.dev_mode_loading);
@@ -46,7 +46,8 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
     }
 
     public boolean verifyLayout(boolean edit) {
-        return LayoutManager.get(edit ? LayoutManager.ZONE_CONFIG_EDIT : LayoutManager.ZONE_CONFIG);
+        return true;
+        //return LayoutManager.get(edit ? LayoutManager.ZONE_CONFIG_EDIT : LayoutManager.ZONE_CONFIG);
     }
 
     public void refresh(FragmentDashboard parent) {
@@ -59,21 +60,15 @@ public class DevMode extends Module implements CompoundButton.OnCheckedChangeLis
     public void refresh() {
         progress.setVisibility(View.VISIBLE);
 
-        CFApi.getSetting(parent.getMain(), parent.zone.zoneId, KEY, new CFApi.JSONListener() {
+        CFApi.getSetting(parent.getMain(), parent.getZoneId(), KEY, new CFApi.JSONListener() {
             @Override
-            public void onResult(JSONObject body) {
-                try {
-                    devMode.setEnabled(verifyLayout(true));
-                    devMode.setOnCheckedChangeListener(null);
-                    boolean enable = Parser.parseBoolean(body.getString("value"));
-                    devMode.setChecked(enable);
-                    devMode.setOnCheckedChangeListener(DevMode.this);
-                    errorImage.setVisibility(View.INVISIBLE);
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                    Toast.makeText(parent.getContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
-                    errorImage.setVisibility(View.INVISIBLE);
-                }
+            public void onResult(JSONObject body) throws Exception {
+                devMode.setEnabled(verifyLayout(true));
+                devMode.setOnCheckedChangeListener(null);
+                boolean enable = Parser.parseBoolean(body.getString("value"));
+                devMode.setChecked(enable);
+                devMode.setOnCheckedChangeListener(DevMode.this);
+                errorImage.setVisibility(View.INVISIBLE);
                 progress.setVisibility(View.INVISIBLE);
             }
 

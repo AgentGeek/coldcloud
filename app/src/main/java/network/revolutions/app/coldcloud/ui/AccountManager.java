@@ -1,23 +1,82 @@
 package network.revolutions.app.coldcloud.ui;
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.content.Context;
 
-import java.util.Locale;
+import androidx.annotation.Nullable;
 
-import network.revolutions.app.coldcloud.MainActivity;
-import network.revolutions.app.coldcloud.R;
-import network.revolutions.app.coldcloud.object.AppParameter;
+import java.util.ArrayList;
+
+import network.revolutions.app.coldcloud.network.CFApi;
 import network.revolutions.app.coldcloud.object.CFAccount;
-import network.revolutions.app.coldcloud.object.Logger;
-import network.revolutions.app.coldcloud.object.User;
+import network.revolutions.app.coldcloud.object.Zone;
 
 public class AccountManager {
 
-    private final static String TAG = "AccountManager";
+    private ArrayList<CFAccount> accounts = new ArrayList<>();
+    private int selected = -1;
+    private int selectedZone = -1;
+
+    public int getCount() {
+        return accounts.size();
+    }
+
+    public ArrayList<Zone> getZones() {
+        return selected == -1 ? new ArrayList<>() : accounts.get(selected).zones;
+    }
+
+    public ArrayList<CFAccount> getAccounts() {
+        return accounts;
+    }
+
+    public void setSelected(Context context, int position, @Nullable RefreshListener refreshListener) {
+        selected = position;
+        if (refreshListener == null) return;
+        if (!accounts.get(selected).zones.isEmpty()) {
+            refreshListener.onRefresh();
+        } else {
+            accounts.get(selected).refreshZone(context, refreshListener);
+        }
+    }
+
+    public CFAccount getSelected() {
+        return accounts.get(selected);
+    }
+
+    public Zone getZone() {
+        return getSelected().zones.get(selectedZone);
+    }
+
+    public void setSelectedZone(int i) {
+        this.selectedZone = i;
+    }
+
+    public interface RefreshListener {
+        void onRefresh();
+        void onError(Exception e);
+    }
+
+    public void refresh(Context context, @Nullable RefreshListener listener) {
+        CFApi.getAccounts(context, new CFApi.AccountListener() {
+            @Override
+            public void onResult(ArrayList<CFAccount> accounts) {
+                AccountManager.this.accounts = accounts;
+                if (!accounts.isEmpty()) {
+                    selected = 0;
+                    selectedZone = 0;
+                    // refresh zone
+                    accounts.get(selected).refreshZone(context, listener);
+                    return;
+                }
+                if (listener != null) listener.onRefresh();
+            }
+
+            @Override
+            public void onError(Exception e) {}
+        });
+
+    }
+
+    /*private final static String TAG = "AccountManager";
     private final MainActivity activity;
     public CFAccount selected = null;
 
@@ -77,10 +136,9 @@ public class AccountManager {
         Logger.info(TAG, "Set account: "+account.name);
         selected = account;
         AppParameter.setLastAccount(activity, account);
-        activity.bottomNav.setSelectedItemId(activity.bottomNav.getMenu().getItem(0).getItemId());
     }
 
     public boolean isAccountSelected() {
         return selected != null;
-    }
+    }*/
 }

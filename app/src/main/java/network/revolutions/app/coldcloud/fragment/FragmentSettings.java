@@ -63,7 +63,7 @@ public class FragmentSettings extends FragmentCC  {
         ((MainActivity) requireActivity()).zoneManager.updateLabel();
 
         container.removeAllViews();
-        getAccountManager().buildHeader(container, getLayoutInflater());
+        //getAccountManager().buildHeader(container, getLayoutInflater());
         for (int cat : categories) {
             View view = getLayoutInflater().inflate(R.layout.row_setting_category, container, false);
             ((TextView) view.findViewById(R.id.category_name)).setText(Parameter.getName(cat));
@@ -123,7 +123,7 @@ public class FragmentSettings extends FragmentCC  {
         ArrayList<Param> params = Parameter.getParams(actualCategory, getMain());
 
         for (Param p : params) {
-            p.onDraw(getLayoutInflater(), container, zone, getAccountManager().selected);
+            //p.onDraw(getLayoutInflater(), container, zone, getAccountManager().selected);
             p.refresh();
         }
     }

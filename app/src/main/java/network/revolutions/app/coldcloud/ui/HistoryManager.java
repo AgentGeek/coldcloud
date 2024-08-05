@@ -54,7 +54,7 @@ public class HistoryManager {
         }
 
         History last = histories.get(histories.size()-1);
-        viewManager.setView(last.view, last.data, false);
+        //viewManager.setView(last.view, last.data, false);
         histories.remove(histories.size()-1);
         nextBackExit = false;
     }

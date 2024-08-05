@@ -32,14 +32,14 @@ public class CFRequest extends JsonObjectRequest {
     public final HashMap<String, String> addedHeader = new HashMap<>();
 
     public interface Listener {
-        void onResult(JSONObject body) throws JSONException;
+        void onResult(JSONObject body) throws Exception;
         void onError(Exception e);
     }
     public CFRequest(Context context, int method, String url, @Nullable JSONObject data, Listener listener) {
         super(method, url, data, response -> {
             try {
                 listener.onResult(response);
-            } catch (JSONException e) {
+            } catch (Exception e) {
                 Sentry.captureException(e);
                 listener.onError(e);
             }
@@ -102,7 +102,7 @@ public class CFRequest extends JsonObjectRequest {
         try {
             Logger.network(TAG, "Deliver body: "+response.toString());
             listener.onResult(response);
-        } catch (JSONException e) {
+        } catch (Exception e) {
             e.printStackTrace();
             Sentry.captureException(e);
             listener.onError(e);

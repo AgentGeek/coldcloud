@@ -61,7 +61,7 @@ public class ZoneManager {
         selected = zone;
         updateLabel();
         AppParameter.setLastZone(activity, zone);
-        activity.bottomNav.setSelectedItemId(activity.bottomNav.getMenu().getItem(0).getItemId());
+        //activity.bottomNav.setSelectedItemId(activity.bottomNav.getMenu().getItem(0).getItemId());
     }
 
     public void setIcon(int iconId, @Nullable View.OnClickListener listener) {

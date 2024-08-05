@@ -42,7 +42,7 @@ public class FragmentZoneSelector extends FragmentCC {
     private void updateList() {
         refreshing = true;
         setLoading(true);
-        CFApi.getZones(getMain(), new CFApi.ZoneListener() {
+        /*CFApi.getZones(getMain(), new CFApi.ZoneListener() {
             @Override
             public void onResult(ArrayList<Zone> zones) {
                 FragmentZoneSelector.this.zones = zones;
@@ -56,7 +56,7 @@ public class FragmentZoneSelector extends FragmentCC {
                 refreshing = false;
                 setLoading(false);
             }
-        });
+        });*/
     }
 
     private void displayList() {

@@ -78,7 +78,7 @@ public class CFApi {
         void onError(Exception e);
     }
     public interface JSONListener {
-        void onResult(JSONObject body) throws JSONException;
+        void onResult(JSONObject body) throws Exception;
         void onError(Exception e);
     }
     public interface HTMLListener {
@@ -114,7 +114,7 @@ public class CFApi {
         void onError(Exception e);
     }
 
-    public interface  RuleSetListener {
+    public interface RuleSetListener {
         void onResult(ArrayList<RuleSet> ruleSets);
         void onError(Exception e);
     }
@@ -285,8 +285,8 @@ public class CFApi {
         Zones
      */
 
-    public static void getZones(Context context, ZoneListener listener) {
-        final String url = API_URL + "/zones?per_page=200";
+    public static void getZones(Context context, String accountId, ZoneListener listener) {
+        final String url = API_URL + String.format("/zones?account.id=%s&per_page=200", accountId);
 
         CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
             @Override
@@ -336,7 +336,7 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.POST, url, record, new CFRequest.Listener() {
             @Override
-            public void onResult(JSONObject body) throws JSONException {
+            public void onResult(JSONObject body) throws Exception {
                 if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
                 else listener.onResult(body);
             }
@@ -358,7 +358,7 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.PATCH, url, record, new CFRequest.Listener() {
             @Override
-            public void onResult(JSONObject body) throws JSONException {
+            public void onResult(JSONObject body) throws Exception {
                 if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
                 else listener.onResult(body);
             }
@@ -380,7 +380,7 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.DELETE, url, null, new CFRequest.Listener() {
             @Override
-            public void onResult(JSONObject body) throws JSONException {
+            public void onResult(JSONObject body) throws Exception {
                 if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
                 else listener.onResult(body);
             }
@@ -431,7 +431,7 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.POST, url, data, new CFRequest.Listener() {
             @Override
-            public void onResult(JSONObject body) throws JSONException {
+            public void onResult(JSONObject body) throws Exception {
                 if (body.isNull("data")) {
                     Logger.warning(TAG, "Graphql data is null");
                     Toast.makeText(context, "Graphql data is null", Toast.LENGTH_LONG).show();
@@ -488,7 +488,7 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.POST, url, rule, new CFRequest.Listener() {
             @Override
-            public void onResult(JSONObject body) throws JSONException {
+            public void onResult(JSONObject body) throws Exception {
                 if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
                 else listener.onResult(body);
             }
@@ -558,7 +558,7 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
             @Override
-            public void onResult(JSONObject body) throws JSONException {
+            public void onResult(JSONObject body) throws Exception {
                 listener.onResult(body.getJSONObject("result"));
             }
 
@@ -638,7 +638,7 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.PATCH, url, data, new CFRequest.Listener() {
             @Override
-            public void onResult(JSONObject body) throws JSONException {
+            public void onResult(JSONObject body) throws Exception {
                 if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
                 else listener.onResult(body);
             }
@@ -668,7 +668,7 @@ public class CFApi {
 
             CFRequest r = new CFRequest(context, Request.Method.POST, url, data, new CFRequest.Listener() {
                 @Override
-                public void onResult(JSONObject body) throws JSONException {
+                public void onResult(JSONObject body) throws Exception {
                     if (!body.getBoolean("success")) listener.onError(new Exception(body.toString()));
                     else listener.onResult(body);
                 }
@@ -795,7 +795,7 @@ public class CFApi {
 
         CFRequest r = new CFRequest(context, Request.Method.GET, url, null, new CFRequest.Listener() {
             @Override
-            public void onResult(JSONObject body) throws JSONException {
+            public void onResult(JSONObject body) throws Exception {
                 listener.onResult(body);
             }
 

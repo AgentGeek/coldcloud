@@ -4,54 +4,63 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.appcompat.widget.PopupMenu;
 import androidx.appcompat.widget.Toolbar;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.ContextMenu;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-
-import com.google.android.material.bottomnavigation.BottomNavigationView;
+import android.widget.Toast;
 
 import java.util.Objects;
 
 import network.revolutions.app.coldcloud.activity.LoginActivity;
+import network.revolutions.app.coldcloud.fragment.FragmentCC;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflarePost;
 import network.revolutions.app.coldcloud.fragment.FragmentCloudflareStatus;
 import network.revolutions.app.coldcloud.fragment.FragmentCommunity;
 import network.revolutions.app.coldcloud.fragment.FragmentFirewall;
+import network.revolutions.app.coldcloud.fragment.FragmentPanic;
 import network.revolutions.app.coldcloud.fragment.FragmentTopic;
 import network.revolutions.app.coldcloud.object.AppParameter;
 import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.NotificationManager;
 import network.revolutions.app.coldcloud.object.User;
+import network.revolutions.app.coldcloud.object.Zone;
 import network.revolutions.app.coldcloud.params.AppParamTheme;
 import network.revolutions.app.coldcloud.ui.AccountManager;
 import network.revolutions.app.coldcloud.ui.Alert;
 import network.revolutions.app.coldcloud.ui.LayoutManager;
+import network.revolutions.app.coldcloud.ui.UIHandler;
 import network.revolutions.app.coldcloud.ui.ViewManager;
 import network.revolutions.app.coldcloud.ui.ZoneManager;
 import network.revolutions.app.coldcloud.work.WorkerManager;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements PopupMenu.OnMenuItemClickListener, AdapterView.OnItemSelectedListener {
 
     public Toolbar toolbar;
     private TextView toolbarTitle;
     public ImageView toolbarIcon;
     private ProgressBar progress;
     private LinearLayout alertContainer;
-    public BottomNavigationView bottomNav;
 
     public ZoneManager zoneManager;
     public ViewManager viewManager;
-    public AccountManager accountManager;
     public boolean unlocked = false;
+
+
+    public boolean ready = false;
+    public AccountManager accountManager;
+    UIHandler ui;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,13 +70,102 @@ public class MainActivity extends AppCompatActivity {
         int theme = AppParameter.getInt(this, AppParameter.THEME, 0);
         AppCompatDelegate.setDefaultNightMode(AppParamTheme.getNightMode(theme));
         setTheme(AppParamTheme.getTheme(theme));
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_main2);
 
-        NotificationManager.verifyChannel(this);
+        ui = new UIHandler(this);
+        accountManager = new AccountManager();
+        viewManager = new ViewManager(this);
+
+        refreshAccount(true);
+
+        /*NotificationManager.verifyChannel(this);
         start();
 
-        WorkerManager.init(this);
+        WorkerManager.init(this);*/
     }
+
+    private void refreshAccount(boolean firstRun) {
+        ready = false;
+        setLoading(true);
+        accountManager.refresh(this, new AccountManager.RefreshListener() {
+            @Override
+            public void onRefresh() {
+                ui.updateZones(MainActivity.this, accountManager.getZones());
+                ui.setLoading(false);
+                Log.d("HERE", "onRefresh: Accounts: "+accountManager.getCount());
+                if (firstRun) start2(); else refreshActualView();
+            }
+
+            @Override
+            public void onError(Exception e) {
+                panic(e);
+            }
+        });
+    }
+
+    private void refreshActualView() {
+        Toast.makeText(this, "REFRESH", Toast.LENGTH_LONG).show();
+    }
+
+    private void panic(Exception e) {
+        viewManager.setView(ViewManager.VIEW_PANIC, fragment -> ((FragmentPanic) fragment).setError(e.getMessage()));
+    }
+
+    public Zone getZone() {
+        return accountManager.getZone();
+    }
+
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+        super.onCreateContextMenu(menu, v, menuInfo);
+        ui.onCreateContextMenu(v, this, accountManager);
+    }
+
+    @Override
+    public boolean onMenuItemClick(MenuItem item) {
+        int size = accountManager.getCount();
+        if (item.getItemId() < size) {
+            Log.d("HERE", "onMenuItemClick: CHANGE ACCOUNT -> "+item.getItemId());
+            changeAccount(item.getItemId());
+        } else if (item.getItemId() == size+1) {
+            Log.d("HERE", "onMenuItemClick: SETTINGS");
+        } else if (item.getItemId() == size+2) {
+            Log.d("HERE", "onMenuItemClick: LOGOUT");
+        }
+
+
+        return false;
+    }
+
+    private void changeAccount(int position) {
+        // update avatar letter
+        ui.updateAvatarLetter(accountManager.getAccounts().get(position).email);
+        // change account, auto refresh zone if needed
+        ui.setLoading(true);
+        accountManager.setSelected(this, position, new AccountManager.RefreshListener() {
+            @Override
+            public void onRefresh() {
+                // update zone spinner
+                ui.updateZones(MainActivity.this, accountManager.getZones());
+                ui.setLoading(false);
+            }
+
+            @Override
+            public void onError(Exception e) {
+
+            }
+        });
+    }
+
+    public void setLoading(boolean show) {
+        ui.setLoading(show);
+    }
+
+    private void start2() {
+        viewManager.setView(ViewManager.VIEW_DASHBOARD);
+    }
+
+    /* OLD */
 
     private void start() {
         if (!User.isConnected(this)) {
@@ -82,13 +180,12 @@ public class MainActivity extends AppCompatActivity {
         toolbarIcon = findViewById(R.id.toolbar_icon);
         progress = findViewById(R.id.progress);
         alertContainer = findViewById(R.id.alert_container);
-        bottomNav = findViewById(R.id.bottom_nav);
         setSupportActionBar(toolbar);
         setLoading(false);
 
         zoneManager = new ZoneManager(this);
-        accountManager = new AccountManager(this);
-        viewManager = new ViewManager(this, zoneManager);
+        //accountManager = new AccountManager(this);
+        viewManager = new ViewManager(this);
 
         runView();
     }
@@ -115,20 +212,20 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private String getHomeView() {
-        int home = bottomNav.getMenu().getItem(0).getItemId();
+        /*int home = bottomNav.getMenu().getItem(0).getItemId();
         if (home == R.id.nav_dashboard) return ViewManager.VIEW_DASHBOARD;
         if (home == R.id.nav_dns) return ViewManager.VIEW_DNS;
         if (home == R.id.nav_apps) return ViewManager.VIEW_APPS;
         if (home == R.id.nav_community) return ViewManager.VIEW_COMMUNITY;
         if (home == R.id.nav_settings) return ViewManager.VIEW_SETTINGS;
 
-        showAlert(new Alert(Alert.ERROR, "Internal Error loading home view"));
+        showAlert(new Alert(Alert.ERROR, "Internal Error loading home view"));*/
         return ViewManager.VIEW_SETTINGS;
     }
 
     private void buildBottomNav() {
         try {
-            bottomNav.getMenu().clear();
+            /*bottomNav.getMenu().clear();
             Menu menu = bottomNav.getMenu();
 
             if (LayoutManager.hasDashboard()) menu.add(Menu.NONE, R.id.nav_dashboard, Menu.NONE, getString(R.string.dashboard)).setIcon(R.drawable.ic_dashboard);
@@ -136,7 +233,7 @@ public class MainActivity extends AppCompatActivity {
 
             menu.add(Menu.NONE, R.id.nav_apps, Menu.NONE, getString(R.string.apps)).setIcon(R.drawable.ic_apps);
             menu.add(Menu.NONE, R.id.nav_community, Menu.NONE, getString(R.string.community)).setIcon(R.drawable.ic_community);
-            menu.add(Menu.NONE, R.id.nav_settings, Menu.NONE, getString(R.string.settings)).setIcon(R.drawable.ic_settings);
+            menu.add(Menu.NONE, R.id.nav_settings, Menu.NONE, getString(R.string.settings)).setIcon(R.drawable.ic_settings);*/
         } catch (Exception e) {
             Log.d("UI", "Error configuring menu");
             e.printStackTrace();
@@ -153,7 +250,7 @@ public class MainActivity extends AppCompatActivity {
         if (view.equals(ViewManager.VIEW_CLOUDFLARE_POST)) {
             Logger.info("Load Cloudflare post: "+extras.getString("post-url"));
             viewManager.actualView = homeView;
-            viewManager.setView(ViewManager.VIEW_CLOUDFLARE_POST, extras.getString("post-url"));
+            //viewManager.setView(ViewManager.VIEW_CLOUDFLARE_POST, extras.getString("post-url"));
             return true;
         }
 
@@ -175,7 +272,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    public void setLoading(boolean loading) { progress.setVisibility(loading ? View.VISIBLE : View.GONE); }
+    //public void setLoading(boolean loading) { progress.setVisibility(loading ? View.VISIBLE : View.GONE); }
 
     public void setTitle(String title) { toolbarTitle.setText(title); }
     public void setTitle(int resId) { toolbarTitle.setText(resId); }
@@ -191,12 +288,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    public boolean onCreateOptionsMenu(Menu menu) { return viewManager.onCreateOptionsMenu(menu); }
+    public boolean onCreateOptionsMenu(Menu menu) { return viewManager.onCreateOptionsMenu(this, menu); }
 
     @Override
     protected void onResume() {
         super.onResume();
-        runView();
+        //runView();
     }
 
     @Override
@@ -264,5 +361,16 @@ public class MainActivity extends AppCompatActivity {
         this.unlocked = true;
         this.runView();
         showAlert(new Alert(Alert.SUCCESS, R.string.authenticated));
+    }
+
+    @Override
+    public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+        Log.d("HERE", "onItemSelected: SELECT ZONE: "+i);
+        accountManager.setSelectedZone(i);
+    }
+
+    @Override
+    public void onNothingSelected(AdapterView<?> adapterView) {
+
     }
 }

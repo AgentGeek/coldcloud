@@ -199,7 +199,11 @@ public class Parser {
         return MATCHER_EMAIL.matcher(value).matches();
     }
 
-    public static boolean isValidToken(String value) { return MATCHER_TOKEN.matcher(value).matches(); }
+    public static boolean isValidToken(String value) {
+        // not relevant anymore
+        return true;
+        //return MATCHER_TOKEN.matcher(value).matches();
+    }
 
     public static boolean isIPv4(String value) { return MATCHER_IP4.matcher(value).matches(); }
 

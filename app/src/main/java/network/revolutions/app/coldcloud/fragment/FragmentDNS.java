@@ -109,7 +109,7 @@ public class FragmentDNS extends FragmentCC {
 
     private void editDNSRecord(int position) {
         DNSRecord record = records.get(position);
-        setView(ViewManager.VIEW_ADD_DNS_RECORD, record);
+        //setView(ViewManager.VIEW_ADD_DNS_RECORD, record);
     }
 
     private void deleteDNSRecord(int position) {

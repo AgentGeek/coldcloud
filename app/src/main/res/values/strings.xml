@@ -405,5 +405,9 @@
     <string name="phase_http_request_sanitize">URL normalization</string>
     <string name="phase_magic_transit">Magic Firewall</string>
     <string name="phase_ddos_l4">Network-layer DDoS Attack Protection</string>
+    <string name="cd_open_menu">Open Menu</string>
+    <string name="coldcloud_subtitle">Your cloudflare companion</string>
+    <string name="applications">Applications</string>
+    <string name="zone_settings">Zone Settings</string>
 
 </resources>

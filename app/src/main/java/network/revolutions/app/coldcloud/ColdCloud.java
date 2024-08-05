@@ -15,11 +15,11 @@ public class ColdCloud extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        initCrashHandler();
+        /*initCrashHandler();
         Logger.init();
         Logger.info(String.format("Coldcloud %s [%d] Starting ...", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
         ImageManager.start(this);
-        LayoutManager.init(this);
+        LayoutManager.init(this);*/
     }
 
     private void initCrashHandler() {

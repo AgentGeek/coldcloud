@@ -57,7 +57,7 @@ public class WorldMap extends Module {
             return;
         }
 
-        parent.setView(ViewManager.VIEW_WORLD, stat);
+        //parent.setView(ViewManager.VIEW_WORLD, stat);
     }
 
 

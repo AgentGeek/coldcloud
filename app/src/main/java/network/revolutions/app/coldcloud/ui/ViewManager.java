@@ -1,5 +1,6 @@
 package network.revolutions.app.coldcloud.ui;
 
+import android.content.Context;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -31,6 +32,7 @@ import network.revolutions.app.coldcloud.fragment.FragmentIPS;
 import network.revolutions.app.coldcloud.fragment.FragmentIntelligence;
 import network.revolutions.app.coldcloud.fragment.FragmentLock;
 import network.revolutions.app.coldcloud.fragment.FragmentNotifications;
+import network.revolutions.app.coldcloud.fragment.FragmentPanic;
 import network.revolutions.app.coldcloud.fragment.FragmentSettings;
 import network.revolutions.app.coldcloud.fragment.FragmentTopic;
 import network.revolutions.app.coldcloud.fragment.FragmentWhois;
@@ -43,6 +45,10 @@ import network.revolutions.app.coldcloud.object.Logger;
 import network.revolutions.app.coldcloud.object.Topic;
 
 public class ViewManager implements NavigationBarView.OnItemSelectedListener {
+
+    /*
+        View TAG
+     */
 
     private static final String TAG = "ViewManager";
     public static final String VIEW_LOCK = "lock";
@@ -65,14 +71,11 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     public static final String VIEW_CLOUDFLARE_POST = "cloudflare-post";
     public static final String VIEW_NOTIFICATION = "notifications";
     public static final String VIEW_WORLD = "world";
+    public static final String VIEW_PANIC = "panic";
 
-    private final MainActivity activity;
-    private final ZoneManager zoneManager;
-    private final HistoryManager historyManager;
-    private final Chip chipBeta;
-    public String actualView = "";
-    private final Object actualData = null;
-    public FragmentCC actualFragment = null;
+    /*
+        Fragment List
+     */
 
     private final FragmentLock fragmentLock = new FragmentLock();
     private final FragmentApps fragmentApps = new FragmentApps();
@@ -95,27 +98,51 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
     private FragmentCloudflarePost cloudflarePost = new FragmentCloudflarePost();
     private FragmentNotifications fragmentNotifications = new FragmentNotifications();
 
-    public ViewManager(MainActivity activity, ZoneManager zoneManager) {
+    /*
+        Local Variables
+     */
+
+    private final HistoryManager historyManager;
+    public String actualView = "";
+    private final Object actualData = null;
+    public FragmentCC actualFragment = null;
+    // New
+    private final MainActivity activity;
+
+
+    public interface FragmentSwapListener {
+        void preFragmentChange(FragmentCC fragment);
+    }
+
+    public ViewManager(MainActivity activity) {
         this.activity = activity;
-        this.activity.bottomNav.setOnItemSelectedListener(this);
-        this.activity.bottomNav.setOnItemReselectedListener(this::onNavigationItemSelected);
-        this.chipBeta = activity.findViewById(R.id.toolbar_chip_beta);
-        this.zoneManager = zoneManager;
+        //this.activity.bottomNav.setOnItemSelectedListener(this);
+        //this.activity.bottomNav.setOnItemReselectedListener(this::onNavigationItemSelected);
+        //this.chipBeta = activity.findViewById(R.id.toolbar_chip_beta);
+        //this.zoneManager = zoneManager;
         this.historyManager = new HistoryManager(this);
     }
 
-    public void setView(String view, @Nullable Object data) {
-        setView(view, data, true);
+    public void setView(String view) {
+        setView(view, true, null);
     }
 
-    public void setView(String view, @Nullable Object data, boolean addToHistory) {
+    public void setView(String view, boolean addToHistory) {
+        setView(view, addToHistory, null);
+    }
+
+    public void setView(String view, @Nullable FragmentSwapListener listener) {
+        setView(view, true, listener);
+    }
+
+    public void setView(String view, boolean addToHistory, @Nullable FragmentSwapListener listener) {
         Logger.info(TAG, "Change view: "+view);
-        zoneManager.updateLabel();
-        FragmentManager fragmentManager = activity.getSupportFragmentManager();
+        //zoneManager.updateLabel();
 
-        FragmentCC fragment = getFragment(view, data);
+        FragmentCC fragment = getFragment(view);
+        if (listener != null) listener.preFragmentChange(fragment);
 
-        fragmentManager.beginTransaction()
+        activity.getSupportFragmentManager().beginTransaction()
                 .replace(R.id.main_frame, fragment, view)
                 .addToBackStack(view)
                 .commit();
@@ -124,154 +151,112 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
 
         this.actualView = view;
         this.actualFragment = fragment;
-        activity.invalidateOptionsMenu();
     }
 
-    private FragmentCC getFragment(String view, @Nullable Object data) {
-        activity.bottomNav.setVisibility(View.VISIBLE);
-        activity.toolbar.setVisibility(View.VISIBLE);
-        chipBeta.setVisibility(View.GONE);
-
+    private FragmentCC getFragment(String view) {
         switch (view) {
 
             case VIEW_LOCK:
-                activity.bottomNav.setVisibility(View.GONE);
-                activity.toolbar.setVisibility(View.GONE);
+                //activity.toolbar.setVisibility(View.GONE);
                 return fragmentLock;
 
             case VIEW_DASHBOARD:
-                fragmentDashboard.setZone(zoneManager.selected);
-                setBottomNavSelection(R.id.nav_dashboard);
                 return fragmentDashboard;
 
             case VIEW_WORLD:
-                activity.setToolbarIcon(R.drawable.ic_arrow_left, view1 -> setView(VIEW_DASHBOARD, null));
-                if (data != null) fragmentWorld.setStat((CountryStat) data);
+                //if (data != null) fragmentWorld.setStat((CountryStat) data);
                 return fragmentWorld;
 
             case VIEW_DNS:
-                fragmentDNS.setZone(zoneManager.selected);
-                setBottomNavSelection(R.id.nav_dns);
+                //fragmentDNS.setZone(zoneManager.selected);
                 return fragmentDNS;
 
             case VIEW_ADD_DNS_RECORD:
-                fragmentAddDNS.setZone(zoneManager.selected);
-                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
-                fragmentAddDNS.record = (DNSRecord) data;
+                //fragmentAddDNS.setZone(zoneManager.selected);
+                //fragmentAddDNS.record = (DNSRecord) data;
                 return fragmentAddDNS;
 
             case VIEW_APPS:
-                setBottomNavSelection(R.id.nav_apps);
                 return fragmentApps;
 
             case VIEW_WHOIS:
-                activity.setTitle(R.string.whois);
                 return fragmentWhois;
 
             case VIEW_HISTORY:
-                activity.setTitle(R.string.history);
                 return fragmentHistory;
 
             case VIEW_FIREWALL:
-                fragmentFirewall.setZone(zoneManager.selected);
-                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
+                //fragmentFirewall.setZone(zoneManager.selected);
                 return fragmentFirewall;
 
             case VIEW_IPS:
-                activity.setTitle(R.string.cloudflare_ips);
                 return fragmentIPS;
 
             case VIEW_INTELLIGENCE:
-                activity.setTitle(R.string.intelligence);
                 return fragmentIntel;
 
             case VIEW_COMMUNITY:
-                setBottomNavSelection(R.id.nav_community);
-                chipBeta.setVisibility(View.VISIBLE);
-                activity.setTitle(R.string.community);
-                activity.setToolbarIcon(-1, null);
                 return fragmentCommunity;
 
             case VIEW_COMMUNITY_TOPIC:
-                fragmentTopic.topic = (Topic) data;
-                if (data != null) activity.setTitle(((Topic) data).title);
-                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
+                //fragmentTopic.topic = (Topic) data;
+                //if (data != null) activity.setTitle(((Topic) data).title);
                 return fragmentTopic;
 
             case VIEW_SETTINGS:
-                fragmentSettings.setZone(zoneManager.selected);
+                //fragmentSettings.setZone(zoneManager.selected);
                 fragmentSettings.actualView = FragmentSettings.VIEW_MENU;
-                setBottomNavSelection(R.id.nav_settings);
                 return fragmentSettings;
 
             case VIEW_NOTIFICATION:
                 //fragmentNotifications.setZone(zoneManager.selected);
-                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
                 return fragmentNotifications;
 
             case VIEW_ZONE_SELECTOR:
-                activity.bottomNav.setVisibility(View.GONE);
-                activity.setToolbarIcon(-1, null);
-                activity.setTitle(R.string.select_zone);
                 return zoneSelector;
 
             case VIEW_ACCOUNT_SELECTOR:
-                activity.bottomNav.setVisibility(View.GONE);
-                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
-                activity.setTitle(R.string.select_account);
                 return accountSelector;
 
             case VIEW_CLOUDFLARE_STATUS:
-                activity.bottomNav.setVisibility(View.GONE);
-                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
-                activity.setTitle(R.string.cloudflare_status);
                 cloudflareStatus.lastView = actualView;
                 return cloudflareStatus;
 
             case VIEW_CLOUDFLARE_BLOG:
-                activity.bottomNav.setVisibility(View.GONE);
-                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
-                activity.setTitle(R.string.cloudflare_blog);
                 if (!actualView.equals(VIEW_CLOUDFLARE_POST)) cloudflareBlog.lastView = actualView;
                 return cloudflareBlog;
 
             case VIEW_CLOUDFLARE_POST:
-                activity.bottomNav.setVisibility(View.GONE);
-                activity.setToolbarIcon(R.drawable.ic_arrow_left, null);
                 cloudflarePost.lastView = actualView;
-                if (data instanceof CFPost) {
+                /*if (data instanceof CFPost) {
                     cloudflarePost.setPost((CFPost) data);
                 } else if (data instanceof String) {
                     cloudflarePost.setPost(null);
                     cloudflarePost.setPostToLoad((String) data);
-                }
+                }*/
                 return  cloudflarePost;
+
+            case VIEW_PANIC:
+                //if (data instanceof Exception) fragmentPanic.setError(((Exception) data).getMessage());
+                return new FragmentPanic();
 
             default:
                 return new FragmentCC();
         }
     }
 
-    private void setBottomNavSelection(int id) {
-        activity.bottomNav.setOnItemSelectedListener(null);
-        activity.bottomNav.setOnItemReselectedListener(null);
-        activity.bottomNav.setSelectedItemId(id);
-        activity.bottomNav.setOnItemSelectedListener(this);
-        activity.bottomNav.setOnItemReselectedListener(this::onNavigationItemSelected);
-    }
-
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-        if (zoneManager.selected == null) {
+        /*if (zoneManager.selected == null) {
             activity.showAlert(new Alert(Alert.INFO, R.string.select_zone_first));
             return false;
-        } else if (item.getItemId() == R.id.nav_dashboard) {
+        } else*/ if (item.getItemId() == R.id.nav_dashboard) {
             setView(VIEW_DASHBOARD, null);
             return true;
         } else if (item.getItemId() == R.id.nav_dns) {
             setView(VIEW_DNS, null);
             return true;
-        } else if (item.getItemId() == R.id.nav_community) {
+        }/* else if (item.getItemId() == R.id.nav_community) {
             setView(VIEW_COMMUNITY, null);
             return true;
         } else if (item.getItemId() == R.id.nav_apps) {
@@ -280,11 +265,11 @@ public class ViewManager implements NavigationBarView.OnItemSelectedListener {
         } else if (item.getItemId() == R.id.nav_settings) {
             setView(VIEW_SETTINGS, null);
             return true;
-        }
+        }*/
         return false;
     }
 
-    public boolean onCreateOptionsMenu(Menu menu) {
+    public boolean onCreateOptionsMenu(MainActivity activity, Menu menu) {
         MenuInflater inflater = activity.getMenuInflater();
 
         switch (actualView) {

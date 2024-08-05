@@ -41,10 +41,10 @@ public class FragmentApps extends FragmentCC implements AppAdapter.AppListener {
     @Override
     public void onAppSelected(App app) {
         if (app.requireAccount) {
-            if (!getAccountManager().isAccountSelected()) {
+            /*if (!getAccountManager().isAccountSelected()) {
                 alert(new Alert(Alert.INFO, R.string.account_select_require));
                 return;
-            }
+            }*/
         }
 
         setView(app.view, null);

@@ -15,6 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.InputStream;
@@ -74,11 +75,13 @@ public class FragmentDashboard extends FragmentCC {
         moduleAttackMode = new AttackMode(this);
         moduleAttackMode.onDraw(inflater, container);
 
-        initAnalytics(inflater, container);
+        //initAnalytics(inflater, container);
 
         this.view = root;
         return root;
     }
+
+    // OLD
 
     private void initAnalytics(LayoutInflater inflater, ViewGroup container) {
         if (!LayoutManager.get(LayoutManager.ANALYTICS)) return;
@@ -165,20 +168,14 @@ public class FragmentDashboard extends FragmentCC {
     public void refreshAnalytic() {
         CFApi.JSONListener listener = new CFApi.JSONListener() {
             @Override
-            public void onResult(JSONObject body) {
-                try {
-                    lastUpdate = new Date();
-                    JSONArray values = body.getJSONObject("data").getJSONObject("viewer").getJSONArray("zones").getJSONObject(0).getJSONArray("zones");
-                    chartStats = ChartStat.parse(values);
-                    worldStat = CountryStat.parse(values);
+            public void onResult(JSONObject body) throws Exception {
+                lastUpdate = new Date();
+                JSONArray values = body.getJSONObject("data").getJSONObject("viewer").getJSONArray("zones").getJSONObject(0).getJSONArray("zones");
+                chartStats = ChartStat.parse(values);
+                worldStat = CountryStat.parse(values);
 
-                    displayChart(chartStats);
-                    displayMap(worldStat);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    if (getContext() == null) return;
-                    alert(new Alert(Alert.ERROR, R.string.error_parsing_analytic));
-                }
+                displayChart(chartStats);
+                displayMap(worldStat);
             }
 
             @Override

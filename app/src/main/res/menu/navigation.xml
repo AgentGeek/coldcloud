@@ -3,22 +3,81 @@
 
     <item android:id="@+id/nav_dashboard"
         android:title="@string/dashboard"
-        android:icon="@drawable/ic_dashboard"/>
-
+        android:icon="@drawable/ic_dashboard"
+        android:checkable="true"/>
     <item android:id="@+id/nav_dns"
         android:title="@string/dns"
-        android:icon="@drawable/ic_dns"/>
+        android:icon="@drawable/ic_dns"
+        android:checkable="true"/>
+    <item android:id="@+id/nav_firewall"
+        android:title="@string/firewall"
+        android:icon="@drawable/ic_firewall_new"
+        android:checkable="true"/>
 
-    <item android:id="@+id/nav_apps"
-        android:title="@string/apps"
-        android:icon="@drawable/ic_apps"/>
-
-    <item android:id="@+id/nav_community"
-        android:title="@string/community"
-        android:icon="@drawable/ic_community"/>
-
-    <item android:id="@+id/nav_settings"
-        android:title="@string/settings"
-        android:icon="@drawable/ic_settings"/>
+    <item
+        android:id="@+id/nav_group_zone_settings"
+        android:title="@string/zone_settings">
+        <menu>
+            <item android:id="@+id/nav_zone_general"
+                android:title="@string/zone"
+                android:icon="@drawable/ic_globe"
+                android:checkable="true"/>
+            <item android:id="@+id/nav_zone_ssl_tls"
+                android:title="@string/ssl_tls"
+                android:icon="@drawable/ic_lock"
+                android:checkable="true"/>
+            <item android:id="@+id/nav_zone_network"
+                android:title="@string/network"
+                android:icon="@drawable/ic_network"
+                android:checkable="true"/>
+            <item android:id="@+id/nav_zone_caching"
+                android:title="@string/caching"
+                android:icon="@drawable/ic_cache"
+                android:checkable="true"/>
+            <item android:id="@+id/nav_zone_speed"
+                android:title="@string/speed"
+                android:icon="@drawable/ic_speed"
+                android:checkable="true"/>
+            <item android:id="@+id/nav_zone_scrape_shield"
+                android:title="@string/scrape_shield"
+                android:icon="@drawable/ic_scrape_shield"
+                android:checkable="true"/>
+            <item android:id="@+id/nav_zone_certificates"
+                android:title="@string/certificates"
+                android:icon="@drawable/ic_certificate"
+                android:checkable="true"/>
+        </menu>
+    </item>
+    <item
+        android:id="@+id/nav_group_app"
+        android:title="@string/applications">
+        <menu>
+            <item
+                android:id="@+id/nav_app_whois"
+                android:title="@string/whois"
+                android:icon="@drawable/ic_whois"
+                android:checkable="true"/>
+            <item
+                android:id="@+id/nav_app_history"
+                android:title="@string/history"
+                android:icon="@drawable/ic_history"
+                android:checkable="true"/>
+            <item
+                android:id="@+id/nav_app_ips"
+                android:title="@string/cloudflare_ips"
+                android:icon="@drawable/ic_ips"
+                android:checkable="true"/>
+            <item
+                android:id="@+id/nav_app_intelligence"
+                android:title="@string/intelligence"
+                android:icon="@drawable/ic_intelligence"
+                android:checkable="true"/>
+            <item
+                android:id="@+id/nav_app_cloudflare_status"
+                android:title="@string/cloudflare_status"
+                android:icon="@drawable/ic_cloudflare"
+                android:checkable="true"/>
+        </menu>
+    </item>
 
 </menu>

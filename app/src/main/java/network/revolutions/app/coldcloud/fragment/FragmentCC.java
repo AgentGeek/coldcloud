@@ -13,6 +13,7 @@ import network.revolutions.app.coldcloud.object.CFAccount;
 import network.revolutions.app.coldcloud.object.Zone;
 import network.revolutions.app.coldcloud.ui.AccountManager;
 import network.revolutions.app.coldcloud.ui.Alert;
+import network.revolutions.app.coldcloud.ui.ViewManager;
 import network.revolutions.app.coldcloud.ui.ZoneManager;
 
 public class FragmentCC extends Fragment {
@@ -29,9 +30,16 @@ public class FragmentCC extends Fragment {
         ((MainActivity) requireActivity()).setLoading(loading);
     }
 
-    public void setZone(Zone zone) {
+    public Zone getZone() { return ((MainActivity) requireActivity()).getZone(); }
+    public String getZoneId() { return getZone().zoneId; }
+
+    /*public void setZone(Zone zone) {
         this.zone = zone;
-    }
+    }*/
+
+    /* View Related */
+    public void setView(String view) { ((MainActivity) requireActivity()).viewManager.setView(view); }
+    public void setView(String view, ViewManager.FragmentSwapListener listener) { ((MainActivity) requireActivity()).viewManager.setView(view, listener); }
 
     public void setTitle(String title) { ((MainActivity) requireActivity()).setTitle(title); }
 
@@ -43,12 +51,8 @@ public class FragmentCC extends Fragment {
     }
 
     public void changeAccount(CFAccount account) {
-        getAccountManager().setAccount(account);
+        //getAccountManager().setAccount(account);
         this.account = account;
-    }
-
-    public void setView(String view, Object data) {
-        ((MainActivity) requireActivity()).viewManager.setView(view, data);
     }
 
     public void drawError(int img, int str) {
@@ -74,12 +78,14 @@ public class FragmentCC extends Fragment {
 
     public AccountManager getAccountManager() { return ((MainActivity) requireActivity()).accountManager; }
 
-    public String getAccountId() { return getAccountManager().selected == null ? "" : getAccountManager().selected.id; }
+    public String getAccountId() {
+        return "";
+        //return getAccountManager().selected == null ? "" : getAccountManager().selected.id;
+    }
 
     public ZoneManager getZoneManager() { return ((MainActivity) requireActivity()).zoneManager; }
 
     public void alert(Alert alert) {
         getMain().showAlert(alert);
     }
-
 }

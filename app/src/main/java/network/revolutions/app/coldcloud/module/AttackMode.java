@@ -35,7 +35,7 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
 
     @Override
     public void onDraw(LayoutInflater inflater, ViewGroup container) {
-        if (!verifyLayout(false)) return;
+        //if (!verifyLayout(false)) return;
         View view = inflater.inflate(R.layout.module_attack_mode, container, false);
 
         this.progress = view.findViewById(R.id.attack_mode_loading);
@@ -46,7 +46,8 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
     }
 
     public boolean verifyLayout(boolean edit) {
-        return LayoutManager.get(edit ? LayoutManager.ZONE_CONFIG_EDIT : LayoutManager.ZONE_CONFIG);
+        return true;
+        //return LayoutManager.get(edit ? LayoutManager.ZONE_CONFIG_EDIT : LayoutManager.ZONE_CONFIG);
     }
 
     public void refresh(FragmentDashboard parent) {
@@ -61,26 +62,20 @@ public class AttackMode extends Module implements CompoundButton.OnCheckedChange
 
         CFApi.getSetting(parent.getMain(), parent.zone.zoneId, KEY, new CFApi.JSONListener() {
             @Override
-            public void onResult(JSONObject body) {
-                try {
-                    attackMode.setEnabled(verifyLayout(true));
-                    attackMode.setOnCheckedChangeListener(null);
+            public void onResult(JSONObject body) throws Exception {
+                attackMode.setEnabled(verifyLayout(true));
+                attackMode.setOnCheckedChangeListener(null);
 
-                    actualStatus = body.getString("value");
-                    // save last security status
-                    if (parent.isAdded()) {
-                        if (!actualStatus.equals("under_attack")) AppParameter.saveLastZoneSecurity(parent.requireContext(), parent.zone, actualStatus);
-                    }
-
-                    boolean enable = body.getString("value").equals("under_attack");
-                    attackMode.setChecked(enable);
-                    attackMode.setOnCheckedChangeListener(AttackMode.this);
-                    errorImage.setVisibility(View.INVISIBLE);
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                    parent.alert(new Alert(Alert.ERROR, e.getMessage()));
-                    errorImage.setVisibility(View.VISIBLE);
+                actualStatus = body.getString("value");
+                // save last security status
+                if (parent.isAdded()) {
+                    if (!actualStatus.equals("under_attack")) AppParameter.saveLastZoneSecurity(parent.requireContext(), parent.zone, actualStatus);
                 }
+
+                boolean enable = body.getString("value").equals("under_attack");
+                attackMode.setChecked(enable);
+                attackMode.setOnCheckedChangeListener(AttackMode.this);
+                errorImage.setVisibility(View.INVISIBLE);
                 progress.setVisibility(View.INVISIBLE);
             }
 

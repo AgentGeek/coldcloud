@@ -4,6 +4,8 @@ import android.content.Context;
 import android.util.Log;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -95,5 +97,11 @@ public class Zone {
         Log.d("HERE", "print: id: "+zoneId);
         Log.d("HERE", "print: name: "+name);
         Log.d("HERE", "print: plan: "+plan);
+    }
+
+    @NonNull
+    @Override
+    public String toString() {
+        return name;
     }
 }
